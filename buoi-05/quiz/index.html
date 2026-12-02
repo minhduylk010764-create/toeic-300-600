@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 5 · Quiz · TOEIC 300→600</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd8; --blue-dark:#16379b; --blue-soft:#e8eefc;
+  --yellow:#ffc928; --yellow-soft:#fff6d6;
+  --ink:#1a2233; --muted:#5d6779; --line:#e3e7ef; --bg:#f6f8fc; --card:#ffffff;
+  --ok:#1a9b5b; --ok-soft:#e3f6ec; --bad:#d64545; --bad-soft:#fdeaea;
+  --t1:#1f4fd8; --t2:#e0a400; --t3:#0e8c8c; --t4:#d9572b;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{background:var(--blue);color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--yellow);opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--blue-dark);display:grid;place-items:center;font-weight:800}
+.hero h1{font-size:clamp(24px,4.4vw,36px);line-height:1.2;margin:18px 0 6px;max-width:640px}
+.hero p{margin:0;opacity:.92;max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 30px rgba(22,55,155,.10);padding:20px;margin:-44px 0 24px;position:relative;z-index:2}
+.student{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:end}
+.field label,.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.field input:focus{outline:none;border-color:var(--blue)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-big{padding:14px 26px;font-size:17px}
+.btn-print{background:var(--yellow);color:var(--ink)}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.secbox{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.secbox b{display:block;font-size:15px}.secbox span{font-size:13px;color:var(--muted)}
+.opts-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px dashed var(--line)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;cursor:pointer;user-select:none}
+.switch input{width:18px;height:18px;accent-color:var(--blue)}
+.best{font-size:14px;color:var(--muted)}
+.how{background:var(--yellow-soft);border-left:5px solid var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px}
+
+/* quiz */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font-size:12.5px;font-weight:700;background:var(--blue-soft);color:var(--blue-dark);padding:4px 11px;border-radius:99px}
+.pill.y{background:var(--yellow-soft);color:#7a5a00}
+.score{font-weight:800;color:var(--blue-dark)}
+.streak{font-weight:800;color:#c27c00}
+.prog{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.timer{height:6px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;background:var(--yellow);width:100%}
+.timer.low i{background:var(--bad)}
+.qtext{font-size:clamp(19px,3.2vw,24px);font-weight:700;line-height:1.4;margin:0 0 14px;white-space:pre-line}
+.listen{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(31,79,216,.25)}
+.play svg{width:22px;height:22px}
+.play.playing{background:var(--yellow);color:var(--ink)}
+.listen span{font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:16px;padding:18px 16px;color:#fff;font-weight:700;font-size:16.5px;text-align:left;min-height:84px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s,opacity .2s}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile .k{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px}
+.tile:nth-child(1){background:var(--t1)}.tile:nth-child(2){background:var(--t2)}.tile:nth-child(3){background:var(--t3)}.tile:nth-child(4){background:var(--t4)}
+.tiles.locked .tile{cursor:default}
+.tiles.locked .tile.dim{opacity:.35}
+.tile.right{background:var(--ok)!important;opacity:1!important;box-shadow:0 0 0 4px var(--ok-soft)}
+.tile.wrong{background:var(--bad)!important;opacity:1!important}
+.tiles.aural .tile{justify-content:center;min-height:70px}.tiles.aural .tile .k{width:44px;height:44px;font-size:22px}
+.tiles.locked.aural .tile{justify-content:flex-start}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft)} .fb.no{background:var(--bad-soft)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb.ok h3{color:var(--ok)} .fb.no h3{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.fb .pts{font-weight:800;color:var(--blue-dark)}
+.nextrow{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* result */
+.big{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--bg) 0)}
+.ring div{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:24px}
+.bigtxt b{font-size:28px;color:var(--blue-dark);display:block;line-height:1.1}
+.bigtxt span{color:var(--muted);font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.4px}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.rv{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;break-inside:avoid}
+.rv.no{border-color:#f2c1c1;background:#fffafa}
+.rv .q{font-weight:700}
+.rv .a{font-size:14px;margin-top:4px}
+.rv .a .y{color:var(--bad);text-decoration:line-through}
+.rv .a .c{color:var(--ok);font-weight:700}
+.rv .x{font-size:13.5px;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+h2{font-size:20px;margin:22px 0 8px}
+.print-only{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+.hide{display:none!important}
+@media (max-width:640px){
+  .tiles{grid-template-columns:1fr}
+  .tile{min-height:60px;padding:14px}
+  .student{grid-template-columns:1fr}
+  .hero{padding-bottom:58px}
+  .hero::after{width:150px;height:150px;right:-50px;top:-50px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10.5pt}
+  .hero,#start,#quiz,.actions,footer,.no-print{display:none!important}
+  .panel{box-shadow:none;margin:0;padding:0}
+  .print-only{display:block}
+  #result{display:block!important}
+  .rv{padding:6px 10px;margin-top:6px}
+  .ring{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot">T</span> TOEIC 300 → 600</div>
+    <h1>Buổi 5 · Quiz ôn tập</h1>
+    <p>Ôn lại từ vựng, Basic Points và bài luyện của Buổi 5 (Part 2 Why/How · Giới từ). Làm sau buổi học, trước buổi tiếp theo.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel" id="start">
+    <div class="student">
+      <div class="field"><label for="name">Họ và tên học viên</label><input id="name" placeholder="Nhập tên của bạn"></div>
+      <div class="field"><label for="date">Ngày làm bài</label><input id="date" type="date"></div>
+    </div>
+    <div class="secs" id="secs"></div>
+    <div class="opts-row">
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <label class="switch"><input type="checkbox" id="shuffle"> Xáo thứ tự câu</label>
+      </div>
+      <button class="btn btn-blue btn-big" id="startBtn">Bắt đầu ▶</button>
+    </div>
+    <div class="best" id="best"></div>
+    <div class="how"><b>Luật làm bài:</b> mỗi câu có <b>20 giây</b> (câu nghe thì tính từ lúc audio đọc xong). Hết giờ, câu đó tính là sai và bài tự chuyển sang câu tiếp theo. Kết quả tính bằng số câu đúng. Làm xong, bấm <b>In / Lưu PDF</b> và gửi file cho giáo viên. Bạn được làm lại bao nhiêu lần cũng được.</div>
+  </section>
+
+  <section class="panel hide" id="quiz">
+    <div class="topbar">
+      <span><span class="pill" id="qsec"></span> <span class="pill y" id="qnum"></span></span>
+      <span><span class="streak" id="qstreak"></span> &nbsp;<span class="score" id="qscore">Đúng 0</span></span>
+    </div>
+    <div class="prog"><i id="qprog"></i></div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <div class="listen hide" id="listen"><button class="play" id="playBtn" aria-label="Nghe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button><span id="listenTxt"></span></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="fb" id="fb"></div>
+    <div class="nextrow"><button class="btn btn-ok btn-big hide" id="nextBtn">Câu tiếp →</button></div>
+  </section>
+
+  <section class="panel hide" id="result">
+    <div class="print-only" id="printHead"></div>
+    <div class="big">
+      <div class="ring" id="ring"><div id="ringTxt"></div></div>
+      <div class="bigtxt"><b id="rScore"></b><span id="rLine"></span></div>
+    </div>
+    <table><thead><tr><th>Phần</th><th>Đúng</th><th style="width:40%"></th></tr></thead><tbody id="rSecs"></tbody></table>
+    <div class="actions">
+      <button class="btn btn-print" id="printBtn">🖨 In / Lưu PDF</button>
+      <button class="btn btn-blue" id="retryWrong">Làm lại câu sai</button>
+      <button class="btn btn-ghost" id="retryAll">Làm lại từ đầu</button>
+    </div>
+    <h2 id="rvTitle">Xem lại</h2>
+    <div id="review"></div>
+  </section>
+  <footer>Câu hỏi soạn từ Pre-Vocab, Hackers TOEIC Listening và Hackers TOEIC Start Reading</footer>
+</main>
+<script>
+const LESSON={"id": "buoi-05-quiz", "title": "Buổi 5 · Quiz ôn tập", "chips": ["Part 2 Why/How · Giới từ", "≈ 15 phút"]};
+const ITEMS=[{"sec": "Từ vựng", "q": "Nghĩa của “I have no idea” là gì?", "o": ["tuỳ bạn", "chuyển địa điểm", "bản đề xuất", "tôi hoàn toàn không biết"], "a": 3, "t": 20, "x": "I have no idea (phr.) = tôi hoàn toàn không biết. Ví dụ: I have no idea where he went.", "au": "b5-01-i-have-no-idea", "word": "I have no idea"}, {"sec": "Từ vựng", "q": "Nghĩa của “not that I'm aware of” là gì?", "o": ["chuyển địa điểm", "ước gì tôi biết (= tôi không biết)", "theo tôi biết thì không", "sự chỉnh sửa"], "a": 2, "t": 20, "x": "not that I'm aware of (phr.) = theo tôi biết thì không. Ví dụ: Not that I'm aware of, but I'll ask the manager.", "au": "b5-02-not-that-i-m-aware-of", "word": "not that I'm aware of"}, {"sec": "Từ vựng", "q": "Nghĩa của “it hasn't been decided yet” là gì?", "o": ["việc đó chưa được quyết định", "quyền ra vào, quyền truy cập", "chuyển địa điểm", "ước gì tôi biết (= tôi không biết)"], "a": 0, "t": 20, "x": "it hasn't been decided yet (phr.) = việc đó chưa được quyết định. Ví dụ: The date for the event hasn't been decided yet.", "au": "b5-03-it-hasn-t-been-decided-yet", "word": "it hasn't been decided yet"}, {"sec": "Từ vựng", "q": "Nghĩa của “it depends on” là gì?", "o": ["còn tuỳ vào", "hoãn, làm chậm trễ", "lo lắng về", "bài thuyết trình"], "a": 0, "t": 20, "x": "it depends on (phr.) = còn tuỳ vào. Ví dụ: It depends on the weather.", "au": "b5-04-it-depends-on", "word": "it depends on"}, {"sec": "Từ vựng", "q": "Nghĩa của “it's up to you” là gì?", "o": ["lo liệu, xử lý", "tuỳ bạn", "theo tôi biết thì không", "bị kẹt xe"], "a": 1, "t": 20, "x": "it's up to you (phr.) = tuỳ bạn. Ví dụ: It's up to you to choose the hotel.", "au": "b5-05-it-s-up-to-you", "word": "it's up to you"}, {"sec": "Từ vựng", "q": "Nghĩa của “I'll have to check” là gì?", "o": ["để tôi kiểm tra lại đã", "chuyển địa điểm", "ước gì tôi biết (= tôi không biết)", "quyền ra vào, quyền truy cập"], "a": 0, "t": 20, "x": "I'll have to check (phr.) = để tôi kiểm tra lại đã. Ví dụ: I'll have to check the schedule.", "au": "b5-06-i-ll-have-to-check", "word": "I'll have to check"}, {"sec": "Từ vựng", "q": "Nghĩa của “I wish I knew” là gì?", "o": ["lo liệu, xử lý", "bản đề xuất", "sự chỉnh sửa", "ước gì tôi biết (= tôi không biết)"], "a": 3, "t": 20, "x": "I wish I knew (phr.) = ước gì tôi biết (= tôi không biết). Ví dụ: I wish I knew the answer.", "au": "b5-07-i-wish-i-knew", "word": "I wish I knew"}, {"sec": "Từ vựng", "q": "Nghĩa của “halt” là gì?", "o": ["sự chỉnh sửa", "bị kẹt xe", "tạm dừng, đình chỉ", "chuyển địa điểm"], "a": 2, "t": 20, "x": "halt (v.) = tạm dừng, đình chỉ. Ví dụ: Production was halted for a week.", "au": "b5-08-halt", "word": "halt"}, {"sec": "Từ vựng", "q": "Nghĩa của “delay” là gì?", "o": ["tôi hoàn toàn không biết", "chuyển địa điểm", "hoãn, làm chậm trễ", "quyền ra vào, quyền truy cập"], "a": 2, "t": 20, "x": "delay (v.) = hoãn, làm chậm trễ. Ví dụ: The flight has been delayed.", "au": "b5-09-delay", "word": "delay"}, {"sec": "Từ vựng", "q": "Nghĩa của “get stuck in traffic” là gì?", "o": ["để tôi kiểm tra lại đã", "bị kẹt xe", "chuyển tiếp", "lô hàng"], "a": 1, "t": 20, "x": "get stuck in traffic (phr.) = bị kẹt xe. Ví dụ: I got stuck in traffic.", "au": "b5-10-get-stuck-in-traffic", "word": "get stuck in traffic"}, {"sec": "Từ vựng", "q": "Nghĩa của “revision” là gì?", "o": ["sự chỉnh sửa", "theo tôi biết thì không", "còn trống, có sẵn", "việc đó chưa được quyết định"], "a": 0, "t": 20, "x": "revision (n.) = sự chỉnh sửa. Ví dụ: Some revisions have to be made.", "au": "b5-11-revision", "word": "revision"}, {"sec": "Từ vựng", "q": "Nghĩa của “forward” là gì?", "o": ["tạm dừng, đình chỉ", "chuyển tiếp", "hoãn, làm chậm trễ", "chuyển địa điểm"], "a": 1, "t": 20, "x": "forward (v.) = chuyển tiếp. Ví dụ: Please forward this e-mail to Mr. Dall.", "au": "b5-12-forward", "word": "forward"}, {"sec": "Từ vựng", "q": "Nghĩa của “relocate” là gì?", "o": ["chuyển địa điểm", "bản đề xuất", "lo lắng về", "còn tuỳ vào"], "a": 0, "t": 20, "x": "relocate (v.) = chuyển địa điểm. Ví dụ: Why did the company relocate?", "au": "b5-13-relocate", "word": "relocate"}, {"sec": "Từ vựng", "q": "Nghĩa của “access” là gì?", "o": ["việc đó chưa được quyết định", "theo tôi biết thì không", "quyền ra vào, quyền truy cập", "tạm dừng, đình chỉ"], "a": 2, "t": 20, "x": "access (n.) = quyền ra vào, quyền truy cập. Ví dụ: How can I get access to this room?", "au": "b5-14-access", "word": "access"}, {"sec": "Từ vựng", "q": "Nghĩa của “shipment” là gì?", "o": ["lô hàng", "để tôi kiểm tra lại đã", "chuyển tiếp", "còn tuỳ vào"], "a": 0, "t": 20, "x": "shipment (n.) = lô hàng. Ví dụ: Why was the shipment halted?", "au": "b5-15-shipment", "word": "shipment"}, {"sec": "Từ vựng", "q": "Nghĩa của “presentation” là gì?", "o": ["hoãn, làm chậm trễ", "còn tuỳ vào", "bài thuyết trình", "lo lắng về"], "a": 2, "t": 20, "x": "presentation (n.) = bài thuyết trình. Ví dụ: How was the presentation?", "au": "b5-16-presentation", "word": "presentation"}, {"sec": "Từ vựng", "q": "Nghĩa của “be concerned about” là gì?", "o": ["ước gì tôi biết (= tôi không biết)", "lo lắng về", "tuỳ bạn", "theo tôi biết thì không"], "a": 1, "t": 20, "x": "be concerned about (phr.) = lo lắng về. Ví dụ: He's concerned about the board meeting.", "au": "b5-17-be-concerned-about", "word": "be concerned about"}, {"sec": "Từ vựng", "q": "Nghĩa của “take care of” là gì?", "o": ["bản đề xuất", "chuyển tiếp", "còn trống, có sẵn", "lo liệu, xử lý"], "a": 3, "t": 20, "x": "take care of (phr.) = lo liệu, xử lý. Ví dụ: I'll take care of it later.", "au": "b5-18-take-care-of", "word": "take care of"}, {"sec": "Từ vựng", "q": "Nghĩa của “available” là gì?", "o": ["sự chỉnh sửa", "còn tuỳ vào", "còn trống, có sẵn", "chuyển địa điểm"], "a": 2, "t": 20, "x": "available (adj.) = còn trống, có sẵn. Ví dụ: Is the position still available?", "au": "b5-19-available", "word": "available"}, {"sec": "Từ vựng", "q": "Nghĩa của “proposal” là gì?", "o": ["còn trống, có sẵn", "hoãn, làm chậm trễ", "bản đề xuất", "việc đó chưa được quyết định"], "a": 2, "t": 20, "x": "proposal (n.) = bản đề xuất. Ví dụ: Is your company likely to accept the proposal?", "au": "b5-20-proposal", "word": "proposal"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: còn tuỳ vào): _______ the weather.", "o": ["I have no idea", "it depends on", "it hasn't been decided yet", "be concerned about"], "a": 1, "t": 30, "x": "It depends on the weather. (còn tuỳ vào)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: tôi hoàn toàn không biết): _______ where he went.", "o": ["it's up to you", "not that I'm aware of", "it depends on", "I have no idea"], "a": 3, "t": 30, "x": "I have no idea where he went. (tôi hoàn toàn không biết)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: để tôi kiểm tra lại đã): _______ the schedule.", "o": ["I have no idea", "get stuck in traffic", "I'll have to check", "I wish I knew"], "a": 2, "t": 30, "x": "I'll have to check the schedule. (để tôi kiểm tra lại đã)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: bài thuyết trình): How was the _______?", "o": ["shipment", "proposal", "presentation", "revision"], "a": 2, "t": 30, "x": "How was the presentation? (bài thuyết trình)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: chuyển tiếp): Please _______ this e-mail to Mr. Dall.", "o": ["halt", "forward", "delay", "relocate"], "a": 1, "t": 30, "x": "Please forward this e-mail to Mr. Dall. (chuyển tiếp)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: lô hàng): Why was the _______ halted?", "o": ["proposal", "presentation", "revision", "shipment"], "a": 3, "t": 30, "x": "Why was the shipment halted? (lô hàng)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: tuỳ bạn): _______ to choose the hotel.", "o": ["I'll have to check", "it's up to you", "get stuck in traffic", "it hasn't been decided yet"], "a": 1, "t": 30, "x": "It's up to you to choose the hotel. (tuỳ bạn)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: bản đề xuất): Is your company likely to accept the _______?", "o": ["presentation", "proposal", "revision", "shipment"], "a": 1, "t": 30, "x": "Is your company likely to accept the proposal? (bản đề xuất)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: chuyển địa điểm): Why did the company _______?", "o": ["halt", "delay", "relocate", "forward"], "a": 2, "t": 30, "x": "Why did the company relocate? (chuyển địa điểm)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: lo liệu, xử lý): I'll _______ it later.", "o": ["take care of", "get stuck in traffic", "it depends on", "it hasn't been decided yet"], "a": 0, "t": 30, "x": "I'll take care of it later. (lo liệu, xử lý)"}, {"sec": "Basic Points", "q": "Hỏi: “Would you like to come to a party tonight?” – Đáp: “I wish I could, but I'm working late.” · người trả lời muốn nói gì?", "o": ["I can't come.", "I'll come."], "a": 0, "t": 20, "x": "Câu trả lời “I wish I could, but I'm working late.” nghĩa là: từ chối lời mời"}, {"sec": "Basic Points", "q": "Hỏi: “It's supposed to be really cold tonight, isn't it?” – Đáp: “That's what I heard.” · người trả lời muốn nói gì?", "o": ["It'll be cold tonight.", "The forecast is wrong."], "a": 0, "t": 20, "x": "Câu trả lời “That's what I heard.” nghĩa là: đồng ý"}, {"sec": "Basic Points", "q": "Hỏi: “How did the meeting go?” – Đáp: “Could've been worse.” · người trả lời muốn nói gì?", "o": ["It was the worst meeting I had attended.", "It was somewhat OK."], "a": 1, "t": 20, "x": "Câu trả lời “Could've been worse.” nghĩa là: cũng tạm ổn"}, {"sec": "Basic Points", "q": "Hỏi: “Do you want to bring lunch, or should we eat out?” – Đáp: “I'd rather make something myself.” · người trả lời muốn nói gì?", "o": ["I'll bring my lunch.", "I'd like to go out for lunch."], "a": 0, "t": 20, "x": "Câu trả lời “I'd rather make something myself.” nghĩa là: chọn tự làm (mang cơm)"}, {"sec": "Basic Points", "q": "Hỏi: “You haven't reviewed this report, have you?” – Đáp: “I plan to do it later.” · người trả lời muốn nói gì?", "o": ["I have done it.", "I haven't done it yet."], "a": 1, "t": 20, "x": "Câu trả lời “I plan to do it later.” nghĩa là: chưa làm"}, {"sec": "Basic Points", "q": "Hỏi: “The performance was really great.” – Đáp: “I couldn't agree with you more.” · người trả lời muốn nói gì?", "o": ["I didn't like the performance at all.", "I enjoyed the performance, too."], "a": 1, "t": 20, "x": "Câu trả lời “I couldn't agree with you more.” nghĩa là: hoàn toàn đồng ý"}, {"sec": "Basic Points", "q": "Hỏi: “Has anyone been in contact with Jeff Martin?” – Đáp: “Ask Susan.” · người trả lời muốn nói gì?", "o": ["It's not my business.", "I don't know."], "a": 1, "t": 20, "x": "Câu trả lời “Ask Susan.” nghĩa là: không biết, hỏi người khác"}, {"sec": "Basic Points", "q": "Hỏi: “When do you think you can finish that work?” – Đáp: “I wish I knew.” · người trả lời muốn nói gì?", "o": ["I'll finish it soon.", "I don't know when."], "a": 1, "t": 20, "x": "Câu trả lời “I wish I knew.” nghĩa là: không biết"}, {"sec": "Basic Points", "q": "Hỏi: “Do you think you'll hire new staff?” – Đáp: “I haven't decided yet.” · người trả lời muốn nói gì?", "o": ["I'm thinking whether to hire more staff.", "I can't decide whom to hire."], "a": 0, "t": 20, "x": "Câu trả lời “I haven't decided yet.” nghĩa là: chưa quyết định"}, {"sec": "Basic Points", "q": "Hỏi: “Is your company likely to accept the proposal?” – Đáp: “It depends on the marketing manager.” · người trả lời muốn nói gì?", "o": ["The marketing manager may not accept it.", "The marketing manager will make a decision."], "a": 1, "t": 20, "x": "Câu trả lời “It depends on the marketing manager.” nghĩa là: tuỳ người khác"}, {"sec": "Basic Points", "q": "Hỏi: “How much will it cost to send this package?” – Đáp: “It depends on its weight.” · người trả lời muốn nói gì?", "o": ["The cost is very high.", "The weight of the package decides the cost."], "a": 1, "t": 20, "x": "Câu trả lời “It depends on its weight.” nghĩa là: tuỳ điều kiện"}, {"sec": "Basic Points", "q": "Hỏi: “How much of this food can I take?” – Đáp: “As much as you want.” · người trả lời muốn nói gì?", "o": ["You cannot take it much.", "It's up to you."], "a": 1, "t": 20, "x": "Câu trả lời “As much as you want.” nghĩa là: tuỳ bạn"}, {"sec": "Basic Points", "q": "Hỏi: “Is the position still available?” – Đáp: “I'll have to check.” · người trả lời muốn nói gì?", "o": ["I'm not sure.", "I have no choice."], "a": 0, "t": 20, "x": "Câu trả lời “I'll have to check.” nghĩa là: phải kiểm tra lại"}, {"sec": "Part 2", "q": "Why was the shipment halted?", "o": ["It is due next week.", "Yes, I'll do it.", "We haven't paid for it yet."], "a": 2, "t": 30, "x": "Why → lý do. Đáp án đúng ở Part 2 thường không có Because: We haven't paid for it yet (chưa thanh toán nên hàng bị giữ lại). (A) liên tưởng tới hàng hoá (hạn giao) nhưng không giải thích. (B) Yes sai với câu hỏi Why.", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 0.07, "b": 13.290000000000001}}, {"sec": "Part 2", "q": "Why did you get here so late today?", "o": ["Yes, I will take care of it later.", "I got stuck in traffic.", "The rate is a bit high."], "a": 1, "t": 30, "x": "Lý do đến muộn: I got stuck in traffic (bị kẹt xe), cũng không cần Because. (A) Yes, lại lặp later gần với late. (C) rate gần âm với late.", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 17.62, "b": 29.77}}, {"sec": "Part 2", "q": "Why wasn't this report forwarded to Mr. Dall?", "o": ["OK, let's do it.", "They're moving forward with the plans.", "Some revisions have to be made."], "a": 2, "t": 30, "x": "Câu hỏi Why wasn't…? hỏi vì sao chưa làm: Some revisions have to be made (còn phải sửa). (A) “OK, làm thôi” là cách trả lời câu Why don't we…? (lời đề nghị), bẫy rất hay gặp. (B) lặp forward.", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 34.32, "b": 48.629999999999995}}, {"sec": "Part 2", "q": "Why has the flight been delayed?", "o": ["Only for a few hours.", "Because of a snowstorm.", "The destination is Chicago."], "a": 1, "t": 30, "x": "Câu này đáp án đúng lại có Because of + danh từ: because of a snowstorm. (A) trả lời How long (trễ bao lâu). (C) liên tưởng tới chuyến bay (điểm đến).", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 53.18, "b": 66.12}}, {"sec": "Part 2", "q": "How can I get access to this room?", "o": ["No, I don't have access to it.", "Ask Miranda, the receptionist.", "For the weekly meeting."], "a": 1, "t": 30, "x": "How hỏi cách thức → Ask Miranda, the receptionist (hỏi lễ tân), từ đã học ở Buổi 3. (A) mở đầu bằng No và lặp access. (C) trả lời Why / What for.", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 67.01, "b": 80.15}}, {"sec": "Part 2", "q": "How many boxes are we planning to disassemble today?", "o": ["Everything you see here.", "They should be done today.", "That might be possible."], "a": 0, "t": 30, "x": "How many hỏi số lượng nhưng đáp án không nói con số mà nói Everything you see here (tất cả chỗ này). (B) lặp today. (C) trả lời câu hỏi Yes/No kiểu “Có làm được không?”.", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 84.87, "b": 97.84}}, {"sec": "Part 2", "q": "How much is the wall clock?", "o": ["There is not much.", "Let me find out the price.", "It's ten after three."], "a": 1, "t": 30, "x": "How much hỏi giá → Let me find out the price (để tôi xem giá): kiểu “để tôi kiểm tra” luôn là ứng viên mạnh. (A) lặp much. (C) nói giờ vì liên tưởng tới clock.", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 102.52, "b": 114.09}}, {"sec": "Part 2", "q": "How was the presentation?", "o": ["Early in the morning.", "It was too long.", "It sure does."], "a": 1, "t": 30, "x": "How was…? hỏi nhận xét → It was too long (dài quá). (A) trả lời When. (C) It sure does chỉ dùng để đáp câu có does, sai trợ động từ (câu hỏi dùng was).", "clip": {"src": "../live-board-lab/audio/b5-hackers-practice.mp3", "a": 118.82000000000001, "b": 129.89000000000001}}, {"sec": "Part 5", "q": "Employees must sign up for the workshop _______ tomorrow.", "o": ["by", "until"], "a": 0, "t": 30, "x": "by = trước hạn chót (làm một lần, xong trước mốc đó); until = kéo dài liên tục cho tới mốc đó. Đăng ký là việc làm một lần, nên dùng by tomorrow. Cặp by / until là bẫy giới từ hay gặp nhất ở Part 5."}, {"sec": "Part 5", "q": "The meeting about new marketing strategies will be held _______ 11 a.m.", "o": ["to", "on", "at", "for"], "a": 2, "t": 30, "x": "Giờ cụ thể dùng at: at 11 a.m., at noon. Nhớ quy tắc at giờ, on ngày / thứ, in tháng / năm / mùa. (D) for + khoảng thời gian (for two hours)."}, {"sec": "Part 5", "q": "All workers must submit their records to the supervisor _______ the end of the month.", "o": ["for", "by", "in", "to"], "a": 1, "t": 30, "x": "submit (nộp) là việc làm một lần, phải xong trước hạn → by the end of the month. Câu có must submit + mốc thời gian là dấu hiệu của hạn chót."}, {"sec": "Part 5", "q": "All requests for vacation time must be presented in writing _______ June 15.", "o": ["at", "on", "in", "for"], "a": 1, "t": 30, "x": "Ngày cụ thể (June 15) dùng on. Nếu chỉ có tháng (in June) mới dùng in."}, {"sec": "Part 5", "q": "_______ her stay in Paris, Ms. Lemet supervised the new branch office.", "o": ["For", "Upon", "About", "During"], "a": 3, "t": 30, "x": "During + danh từ chỉ sự kiện / giai đoạn (her stay, the meeting, the summer) = trong suốt. For đi với con số thời gian (for three weeks). (B) upon = ngay khi."}, {"sec": "Part 5", "q": "There is optimism _______ investors regarding the state of the economy.", "o": ["between", "after", "among", "around"], "a": 2, "t": 30, "x": "among + một nhóm (từ ba người / vật trở lên): among investors. between chỉ dùng cho hai đối tượng (between A and B)."}, {"sec": "Part 5", "q": "The company's barbecue party will take place _______ Hubbard Park.", "o": ["in", "on", "of", "as"], "a": 0, "t": 30, "x": "Không gian có ranh giới (công viên, thành phố, toà nhà) dùng in: in Hubbard Park. Cụm take place in + nơi chốn rất hay gặp."}, {"sec": "Part 5", "q": "The post office is conveniently located _______ the office and the subway entrance.", "o": ["among", "with", "into", "between"], "a": 3, "t": 30, "x": "Mẫu between A and B: thấy and nối hai địa điểm là chọn between. (A) among cho nhóm từ ba trở lên. (C) into chỉ hướng chuyển động vào trong."}];
+const KEY="toeic-quiz-"+LESSON.id;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+const vn=s=>s?s.split("-").reverse().join("/"):"";
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+
+const SECS=[...new Set(ITEMS.map(i=>i.sec))];
+$("#chips").innerHTML=[`${ITEMS.length} câu`,...LESSON.chips].map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+$("#secs").innerHTML=SECS.map(s=>`<div class="secbox"><b>${esc(s)}</b><span>${ITEMS.filter(i=>i.sec===s).length} câu</span></div>`).join("");
+$("#name").value=store.name||""; $("#name").oninput=e=>{store.name=e.target.value;persist();};
+$("#date").value=today();
+if(store.best!=null) $("#best").textContent=`Kết quả tốt nhất của bạn trên máy này: ${store.best}/${store.bestN||"?"} câu đúng (${store.bestPct}%).`;
+
+/* ---------- audio ---------- */
+let player=null, stopAt=null;
+function playItem(it,btn){
+  if(!it.au&&!it.clip) return;
+  if(player){player.pause();}
+  btn&&btn.classList.add("playing");
+  const done=()=>btn&&btn.classList.remove("playing");
+  if(it.clip){player=new Audio(it.clip.src);player.currentTime=0;
+    const go=()=>{player.currentTime=it.clip.a;player.play().catch(done);};
+    player.addEventListener("loadedmetadata",go,{once:true});
+    player.ontimeupdate=()=>{if(player.currentTime>=it.clip.b){player.pause();done();}};
+  } else {player=new Audio(`../pre-vocab/audio/${it.au}-w-us.mp3`);player.play().catch(()=>{done();try{const u=new SpeechSynthesisUtterance(it.word||"");u.lang="en-US";speechSynthesis.speak(u);}catch(e){}});}
+  player.onended=done; player.onerror=done;
+}
+
+/* ---------- quiz ---------- */
+const SEC=20; let autoNext=null,order=[],pos=0,score=0,streak=0,maxStreak=0,answers={},timerId=null,tStart=0,locked=false,useTimer=true,round=1;
+function start(list){
+  order=list; pos=0; score=0; streak=0; maxStreak=0; answers={};
+  useTimer=true;
+  $("#start").classList.add("hide"); $("#result").classList.add("hide"); $("#quiz").classList.remove("hide");
+  show(); window.scrollTo({top:$("#quiz").offsetTop-10,behavior:"smooth"});
+}
+function show(){
+  const idx=order[pos], it=ITEMS[idx]; locked=false;
+  $("#qsec").textContent=it.sec; $("#qnum").textContent=`Câu ${pos+1} / ${order.length}`;
+  $("#qprog").style.width=(pos/order.length*100)+"%";
+  $("#qscore").textContent="Đúng "+score; $("#qstreak").textContent=streak>=2?`🔥 ${streak}`:"";
+  const hasAudio=!!(it.au||it.clip);
+  $("#listen").classList.toggle("hide",!hasAudio);
+  $("#listenTxt").textContent=it.clip?"Nghe câu hỏi và 3 câu trả lời (A), (B), (C), rồi chọn câu đúng. Được nghe lại.":"Nghe cách đọc";
+  $("#qtext").textContent=it.clip?"🎧 Part 2 · Chỉ nghe, không nhìn chữ":it.q;
+  $("#tiles").className="tiles";
+  $("#tiles").innerHTML=it.o.map((o,i)=>`<button class="tile" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span class="ot">${it.clip?"":esc(o)}</span></button>`).join(""); $("#tiles").classList.toggle("aural",!!it.clip);
+  $("#tiles").querySelectorAll(".tile").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  $("#fb").className="fb"; $("#nextBtn").classList.add("hide");
+  $("#playBtn").onclick=e=>playItem(it,e.currentTarget);
+  if(it.clip) setTimeout(()=>playItem(it,$("#playBtn")),350);
+  clearInterval(timerId);
+  clearTimeout(autoNext); const T=SEC*1000; tStart=Date.now()+(it.clip?(it.clip.b-it.clip.a)*1000+900:0);
+  $("#tbar").style.width="100%"; $("#timer").classList.remove("low");
+  if(useTimer) timerId=setInterval(()=>{const left=Math.min(1,1-(Date.now()-tStart)/T); $("#tbar").style.width=Math.max(0,left*100)+"%"; $("#timer").classList.toggle("low",left<.25); if(left<=0) pick(-1);},100);
+}
+function pick(i){
+  if(locked) return; locked=true; clearInterval(timerId);
+  const idx=order[pos], it=ITEMS[idx]; const ok=i===it.a;
+  if(ok) score++; streak=ok?streak+1:0; maxStreak=Math.max(maxStreak,streak);
+  answers[idx]={c:i,ok};
+  const tiles=$("#tiles"); tiles.classList.add("locked");
+  tiles.querySelectorAll(".tile").forEach((b,k)=>{b.disabled=true; if(k===it.a) b.classList.add("right"); else if(k===i) b.classList.add("wrong"); else b.classList.add("dim");});
+  if(it.clip){$("#qtext").textContent=it.q; tiles.querySelectorAll(".tile .ot").forEach((e,k)=>e.textContent=it.o[k]);}
+  const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=`<h3>${ok?"✓ Chính xác!":i<0?"⏰ Hết giờ":"✗ Chưa đúng"} </h3>${ok?"":`<p>Đáp án đúng: <b>${esc(it.o[it.a])}</b></p>`}${it.x?`<p style="margin-top:4px">${esc(it.x)}</p>`:""}`;
+  $("#qscore").textContent="Đúng "+score; $("#qstreak").textContent=streak>=2?`🔥 ${streak}`:"";
+  const nb=$("#nextBtn"); nb.textContent=pos+1<order.length?"Câu tiếp →":"Xem kết quả →"; nb.classList.remove("hide"); nb.focus({preventScroll:true});
+  if(i<0) autoNext=setTimeout(()=>nb.click(),2500);
+}
+$("#nextBtn").onclick=()=>{clearTimeout(autoNext); if(player)player.pause(); pos++; if(pos<order.length) show(); else finish();};
+document.addEventListener("keydown",e=>{if($("#quiz").classList.contains("hide"))return;
+  if(!locked&&/^[1-4a-dA-D]$/.test(e.key)){const i=isNaN(+e.key)?"abcd".indexOf(e.key.toLowerCase()):+e.key-1; const it=ITEMS[order[pos]]; if(i<it.o.length) pick(i);}
+  else if(locked&&e.key==="Enter"){e.preventDefault();$("#nextBtn").click();}});
+
+/* ---------- result ---------- */
+function finish(){
+  $("#quiz").classList.add("hide"); $("#result").classList.remove("hide");
+  const n=order.length, right=order.filter(i=>answers[i]&&answers[i].ok).length, pct=Math.round(right/n*100);
+  $("#ring").style.setProperty("--p",pct); $("#ringTxt").textContent=pct+"%";
+  $("#rScore").textContent=`${right}/${n} câu đúng`;
+  $("#rLine").innerHTML=`Chuỗi đúng dài nhất ${maxStreak} câu${round>1?" · lượt làm lại câu sai":""}`;
+  const secs=[...new Set(order.map(i=>ITEMS[i].sec))];
+  $("#rSecs").innerHTML=secs.map(s=>{const ids=order.filter(i=>ITEMS[i].sec===s), r=ids.filter(i=>answers[i].ok).length;
+    return `<tr><td>${esc(s)}</td><td>${r}/${ids.length}</td><td><div class="bar"><i style="width:${r/ids.length*100}%"></i></div></td></tr>`;}).join("");
+  const wrong=order.filter(i=>!answers[i].ok);
+  $("#retryWrong").classList.toggle("hide",!wrong.length);
+  $("#rvTitle").textContent=wrong.length?`Xem lại (${wrong.length} câu sai được đánh dấu đỏ)`:"Xem lại · không sai câu nào 🎉";
+  $("#review").innerHTML=order.map((i,k)=>{const it=ITEMS[i],a=answers[i];
+    return `<div class="rv ${a.ok?"":"no"}"><div class="q">${k+1}. [${esc(it.sec)}] ${esc(it.q)}</div>
+      <div class="a">${a.ok?`✓ <span class="c">${esc(it.o[it.a])}</span>`:`✗ Bạn chọn: <span class="y">${a.c<0?"(hết giờ)":esc(it.o[a.c])}</span> · Đáp án: <span class="c">${esc(it.o[it.a])}</span>`}</div>
+      ${!a.ok&&it.x?`<div class="x">${esc(it.x)}</div>`:""}</div>`;}).join("");
+  if(round===1){ if(store.bestPct==null||pct>store.bestPct){store.best=right;store.bestN=n;store.bestPct=pct;} store.last={date:$("#date").value,score,pct,right,n}; persist(); }
+  store._lastWrong=wrong;
+  window.scrollTo({top:$("#result").offsetTop-10,behavior:"smooth"});
+}
+function printHead(){
+  const n=order.length, right=order.filter(i=>answers[i]&&answers[i].ok).length;
+  $("#printHead").innerHTML=`<h1 style="margin:0 0 2px;font-size:18pt;color:#16379b">${esc(LESSON.title)}</h1>
+   <div>Học viên: <b>${esc($("#name").value||"(chưa nhập tên)")}</b> · Ngày: <b>${vn($("#date").value)}</b> · Kết quả: <b>${right}/${n}</b> câu đúng${round>1?" (lượt làm lại câu sai)":""} · 20 giây/câu</div>`;
+}
+$("#printBtn").onclick=()=>{printHead();const t=document.title;document.title=`${LESSON.title} - ${$("#name").value||"hoc-vien"}`;window.print();setTimeout(()=>document.title=t,500);};
+window.addEventListener("beforeprint",printHead);
+const allIdx=()=>{const a=ITEMS.map((_,i)=>i); if($("#shuffle").checked){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}} return a;};
+$("#startBtn").onclick=()=>{round=1;start(allIdx());};
+$("#retryAll").onclick=()=>{round=1;start(allIdx());};
+$("#retryWrong").onclick=()=>{round++;start(store._lastWrong.slice());};
+</script>
+</body>
+</html>

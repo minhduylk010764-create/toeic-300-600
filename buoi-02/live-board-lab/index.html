@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 2 · Live Board & Listening Lab · TOEIC 300→600</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd8; --blue-dark:#16379b; --blue-soft:#e8eefc;
+  --yellow:#ffc928; --yellow-soft:#fff6d6;
+  --ink:#1a2233; --muted:#5d6779; --line:#e3e7ef; --bg:#f6f8fc; --card:#fff;
+  --ok:#1a9b5b; --ok-soft:#e3f6ec; --bad:#d64545; --bad-soft:#fdeaea;
+  --link:#d64545; --weak:#1f4fd8; --swal:#9aa3b2;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hero{background:var(--blue);color:#fff;padding:20px 0 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--yellow)}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--blue-dark);display:grid;place-items:center}
+.hero h1{font-size:clamp(23px,4.2vw,36px);line-height:1.2;margin:16px 0 6px;max-width:760px}
+.hero p{margin:0;opacity:.92;max-width:680px}
+.tabs{display:flex;gap:8px;margin-top:-50px;position:relative;z-index:2;flex-wrap:wrap}
+.tab{border:0;background:rgba(255,255,255,.18);color:#fff;padding:12px 18px;border-radius:14px 14px 0 0;font-weight:800;font-size:15px}
+.tab.on{background:var(--bg);color:var(--blue-dark)}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 24px rgba(22,55,155,.08);padding:18px;margin:16px 0}
+.panel h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel .sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.pill{font-size:12px;font-weight:700;background:var(--blue-soft);color:var(--blue-dark);padding:3px 10px;border-radius:99px}
+.pill.y{background:var(--yellow-soft);color:#7a5a00}
+.btn{border:0;border-radius:12px;padding:9px 14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;justify-content:center;font-size:14px}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-dark)}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark)}
+.btn-y{background:var(--yellow);color:var(--ink)}
+.btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.on{background:var(--ink);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details.note{background:var(--yellow-soft);border-radius:14px;padding:12px 16px;margin:12px 0}
+details.note summary{font-weight:800;cursor:pointer}
+details.note p,details.note li{font-size:14.5px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.lg{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.lg b{display:block;margin-bottom:2px}
+/* transcript marks */
+.lk{color:var(--link);font-weight:800;margin:0 -1px}
+.wk{color:var(--weak);font-weight:700;border-bottom:2px dotted var(--weak)}
+.sw{color:var(--swal);text-decoration:line-through;text-decoration-thickness:2px}
+.key{background:var(--yellow-soft);border-radius:4px;padding:0 2px}
+.tx{font-size:17px}
+.hide-tx .tx-wrap{filter:blur(7px);user-select:none}
+.hide-tx .tx-wrap:hover{filter:blur(4px)}
+/* board items */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.item.active{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.item-h{display:flex;justify-content:space-between;align-items:center}
+.item-h b{color:var(--blue);font-size:15px}
+.item .btn{padding:7px 10px;font-size:13px}
+.acc{font-size:12px;color:var(--muted);font-weight:600}
+.opts{font-size:14.5px;display:grid;gap:4px}
+.opt{padding:6px 10px;border-radius:10px;background:var(--bg)}
+.opt.right{background:var(--ok-soft);outline:1.5px solid var(--ok)}
+.gap{font-size:14px;color:var(--muted)}
+.gap b{color:var(--ok)}
+.why{font-size:14px;background:var(--ok-soft);border-radius:10px;padding:8px 10px;display:none}
+.show-ans .why{display:block}
+.photo{width:100%;max-height:260px;object-fit:contain;background:#111;border-radius:12px}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:14px}
+.q{display:grid;grid-template-columns:200px 1fr;gap:14px;border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.q.active{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.q.noimg{grid-template-columns:1fr}.q.noimg>div:first-child{order:2}
+.st.qline{background:var(--blue-soft)}
+.st{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:10px}
+.st.right{background:var(--ok-soft)}
+.st .L{font-weight:800;width:28px;flex:none;padding-top:5px}
+.play{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center}
+.play svg{width:15px;height:15px}
+.play.playing{background:var(--yellow);color:var(--ink)}
+/* reading */
+.rq{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.rq .stem{font-size:16.5px}
+.rq .blank{display:inline-block;min-width:80px;border-bottom:2.5px solid var(--ink);margin:0 4px}
+.rq .choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rq .choices div{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:14.5px}
+.rq.show-ans .choices .right{background:var(--ok-soft);outline:1.5px solid var(--ok)}
+.rq .exp{display:none;font-size:14px;background:var(--ok-soft);border-radius:10px;padding:10px 12px}
+.rq.show-ans .exp{display:block}
+.ta{background:var(--blue-soft);border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14.5px}
+.ta ol{margin:6px 0 0;padding-left:20px}
+/* error log */
+.el-form{display:grid;grid-template-columns:120px 1fr 200px 1fr auto;gap:8px;align-items:end}
+.el-form label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:3px}
+.el-form input,.el-form select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase}
+/* player bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:20;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar .now{flex:1;min-width:160px;font-size:13.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .btn{background:rgba(255,255,255,.12);color:#fff;padding:8px 11px}
+.bar .btn.on{background:var(--yellow);color:var(--ink)}
+.bar .btn.main{background:var(--yellow);color:var(--ink);min-width:44px}
+.bar .grp{display:flex;gap:4px}
+.kbd{font-size:12px;color:var(--muted);margin-top:6px}
+.kbd span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:2px 3px 2px 0;font-weight:700;color:var(--ink)}
+/* lab */
+.student{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit}
+.dl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.dl .n{font-weight:800;color:var(--blue);width:30px;flex:none;padding-top:6px}
+.dl .s{font-size:16.5px;line-height:2.1;flex:1}
+.dl input{font:inherit;font-size:15.5px;padding:2px 6px;border:none;border-bottom:2px solid var(--blue);background:var(--blue-soft);border-radius:6px 6px 0 0;text-align:center}
+.dl input.ok{background:var(--ok-soft);border-color:var(--ok)}
+.dl input.no{background:var(--bad-soft);border-color:var(--bad)}
+.dl .fix{display:none;font-size:13.5px;color:var(--bad);font-weight:700}
+.dl.checked .fix{display:block}
+.sh{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1.5px solid var(--line);margin-bottom:8px;background:#fff}
+.sh.active{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.sh .tx{font-size:20px;font-weight:600}
+.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.round{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.round b{display:block}
+.round small{color:var(--muted)}
+.round.done{border-color:var(--ok);background:var(--ok-soft)}
+.self{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.self button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.self button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.score{font-weight:800;color:var(--blue-dark)}
+.print-only{display:none}
+@media (max-width:760px){
+  .q-grid{grid-template-columns:1fr}.q{grid-template-columns:1fr}
+  .el-form{grid-template-columns:1fr 1fr}.el-form .wide{grid-column:1/-1}
+  .student{grid-template-columns:1fr 1fr}.student .field:first-child{grid-column:1/-1}
+  .rounds{grid-template-columns:1fr}
+  .rq .choices{grid-template-columns:1fr}
+  .tab{padding:10px 12px;font-size:14px}
+  .bar .now{flex-basis:100%;order:-1}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;padding:0;font-size:10.5pt}
+  .hero,.tabs,.bar,.btn,.play,details.note,.kbd,.self button:not(.on),.no-print{display:none !important}
+  .print-only{display:block}
+  .panel{box-shadow:none;padding:0;margin:0 0 10px}
+  .hide-tx .tx-wrap{filter:none}
+  .items,.q-grid{display:block}
+  .item,.q,.rq,.sh{break-inside:avoid;border:1px solid #ccc;margin-bottom:6px;padding:8px}
+  .q{display:grid;grid-template-columns:120px 1fr}.q.noimg{grid-template-columns:1fr}
+  .photo{max-height:120px}
+  .why,.rq .exp{display:block}
+  .student{display:none}
+  .dl{padding:4px 0}.dl .s{line-height:1.8}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot">T</span> TOEIC 300 → 600</div>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs">
+    <button class="tab on" data-tab="board">🎧 Live Board · trên lớp</button>
+    <button class="tab" data-tab="lab">🏠 Listening Lab · về nhà</button>
+  </nav>
+
+  <!-- ===================== TAB 1: LIVE BOARD ===================== -->
+  <section id="tab-board">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Bảng điều khiển cho giáo viên <span class="pill">Share màn hình</span></h2>
+        <div class="row no-print">
+          <button class="btn btn-ghost" id="txToggle">👁 Ẩn transcript</button>
+          <button class="btn btn-ghost" id="ansToggle">✅ Hiện đáp án</button>
+          <button class="btn btn-y" onclick="doPrint('board')">🖨 In / Lưu PDF</button>
+        </div>
+      </div>
+      <div class="kbd">Phím tắt: <span>Space</span> phát / dừng · <span>←</span> lùi 3 giây · <span>R</span> phát lại đoạn · <span>L</span> bật/tắt lặp · <span>[</span> đặt điểm A · <span>]</span> đặt điểm B · <span>\</span> xoá A–B · <span>1</span><span>2</span><span>3</span> tốc độ 0.75 / 0.85 / 1.0 · <span>T</span> ẩn/hiện transcript · <span>H</span> hiện đáp án</div>
+      <details class="note">
+        <summary>📖 Giải thích ký hiệu trong transcript</summary>
+        <div class="legend">
+          <div class="lg"><b><span class="lk">‿</span> Nối âm</b>Phụ âm cuối nối sang nguyên âm đầu từ sau. <i>man‿is</i> nghe như “ma-niz”, <i>looking‿under</i> nghe như “looking-gunder”.</div>
+          <div class="lg"><b><span class="wk">is</span> Dạng đọc yếu</b>Từ chức năng (is, the, a, some, to, are…) đọc rất nhẹ và nhanh, nguyên âm thành /ə/. <i>some</i> → /səm/, <i>to</i> → /tə/.</div>
+          <div class="lg"><b><span class="sw">t</span> Âm cuối bị nuốt</b>Âm cuối gần như không bật ra, nhất là /t/, /d/, /p/, /g/ trước phụ âm. <i>stee<span class="sw">p</span> hill</i>, <i>somethin<span class="sw">g</span></i>.</div>
+          <div class="lg"><b><span class="key">writing</span> Từ khoá</b>Động từ / danh từ quyết định đáp án. Trong Part 1, nghe ra động từ là nghe ra đáp án.</div>
+        </div>
+      </details>
+      <details class="note">
+        <summary>🎓 Ghi chú sư phạm: vì sao chọn 2 đoạn audio này</summary>
+        <ol>
+          <li><b>Đoạn 1: Basic Points, bị động tiếp diễn</b> (sách trang 35, track 06). Vẫn là câu ngắn đọc 3 lần bằng 3 giọng như Buổi 1, nên học viên đã quen định dạng và dồn sức vào một điểm mới duy nhất: nghe ra cụm <i>is / are being + V3</i> khi nó bị đọc lướt thành “zbeing”, “rbeing” (Cognitive Load, Sweller 1988; giải mã từ dưới lên, Field 2008). Phần điền chỗ trống bắt học viên đổi câu chủ động thành bị động (<i>The boys are passing out flyers → Flyers are being passed out by the boys</i>), tức là luyện paraphrase chủ động ↔ bị động, kiểu biến đổi gặp nhiều nhất ở Part 1.</li>
+          <li>Thứ tự có chủ đích: học viên nghe <b>being</b> ở Đoạn 1 trước, sau đó sang Đoạn 2 mới thấy quy tắc thi thật: tranh <b>không có người</b> thì câu có <i>being</i> gần như luôn sai, còn <i>has been / is + V3</i> (trạng thái) mới đúng. Hiểu cấu trúc trước rồi mới học mẹo loại trừ thì mẹo mới bền (noticing, Schmidt 1990).</li>
+          <li><b>Đoạn 2: Hackers Practice trang 58</b> (track 13, tranh đồ vật và phong cảnh). Bốn câu có đủ các bẫy kinh điển của dạng tranh này: bẫy <i>being</i>, bẫy “nghe thấy từ có trong tranh” (<i>bicycles, trees</i>), bẫy người không có trong tranh (<i>sailors, passengers</i>). Các cụm đáp án <i>parked in a line, reflected in, pathway</i> đã có trong Pre-Vocab Buổi 2 (Pre-training, Mayer 2009).</li>
+          <li>Giọng: Đoạn 1 có Anh / Mỹ / Úc, Đoạn 2 có cả giọng Úc (câu 3). Lộ trình đặt trọng tâm giọng Anh – Úc ở Buổi 3, nên Buổi 2 cho nghe trước một ít để giảm “sốc giọng”.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="panel" id="secA">
+      <h2>① Khởi động giải mã: bị động tiếp diễn (is/are being + V3) <span class="pill">≈ 12 phút</span><span class="pill y">Sách tr. 35 · track 06</span></h2>
+      <p class="sub">Mỗi câu được đọc 3 lần bằng 3 giọng. Học viên chọn câu (A) hoặc (B) cùng nghĩa với câu nghe được, rồi nói miệng câu điền vào chỗ trống. Câu nào sai thì dùng nút ▶ từng lượt đọc và phím <b>L</b> để lặp.</p>
+      <div class="items" id="bpItems"></div>
+    </div>
+
+    <div class="panel" id="secB">
+      <h2>② Part 1 thật: tranh vật &amp; phong cảnh <span class="pill">≈ 13 phút</span><span class="pill y">Hackers Practice tr. 58 · track 13</span></h2>
+      <p class="sub">Lượt 1: bấm <b>▶ Cả câu hỏi</b>, nghe một lần ở 1.0x như phòng thi, học viên chọn đáp án. Lượt 2: chỉ với câu sai, phát lại từng đáp án, hạ tốc độ 0.85, hiện transcript để tìm chỗ nghe trượt, rồi cho học viên nhại lại 2 câu khó nhất.</p>
+      <div class="q-grid" id="hpItems"></div>
+    </div>
+
+    <div class="panel" id="secC">
+      <h2>③ Part 5 Think-aloud: Hoà hợp chủ ngữ – động từ <span class="pill">≈ 15 phút</span><span class="pill y">Hackers Start Reading · Week 2 Day 4</span></h2>
+      <div class="ta"><b>Quy trình Think-aloud (học viên nói to từng bước):</b>
+        <ol>
+          <li>Tìm <b>chủ ngữ thật</b>: lấy bút “gạch bỏ” cụm giới từ / bổ ngữ đứng giữa (<i>for local calls, in the shipment, with their jobs</i>).</li>
+          <li>Kết luận chủ ngữ <b>số ít hay số nhiều</b>: A and B → nhiều · danh từ không đếm được → ít · <i>some / most / half / the rest of the + N</i> → chia theo N.</li>
+          <li>Nhìn sau chỗ trống: có tân ngữ → chủ động; có V3 không tân ngữ → bị động; có V-ing → cần <i>be</i>; có <i>recently</i> → hiện tại hoàn thành.</li>
+          <li>Giải thích vì sao <b>loại 3 đáp án còn lại</b>. Không giải thích được thì chưa tính là đúng.</li>
+        </ol>
+      </div>
+      <div class="items" id="rdItems"></div>
+    </div>
+
+    <div class="panel" id="secD">
+      <h2>④ Sổ tay lỗi sai (Error Log) <span class="pill">5 phút cuối</span></h2>
+      <p class="sub">Ghi nhanh các lỗi chính của buổi theo 4 nhóm nguyên nhân, sau đó bấm <b>Copy cho Google Sheets</b> và dán vào file Error Log của học viên.</p>
+      <div class="el-form no-print">
+        <div><label>Phần thi</label><select id="elPart"><option>Part 1</option><option>Part 2</option><option>Part 5</option><option>Từ vựng</option></select></div>
+        <div class="wide"><label>Câu / cụm bị sai</label><input id="elWhat" placeholder="VD: Q3 · chọn (C) vì nghe thấy bicycles"></div>
+        <div><label>Nguyên nhân gốc</label><select id="elWhy"><option>Không nghe ra âm</option><option>Hổng ngữ pháp</option><option>Thiếu từ vựng</option><option>Dính bẫy / thiếu thời gian</option></select></div>
+        <div class="wide"><label>Ghi chú sửa / Paraphrase</label><input id="elFix" placeholder="VD: tranh không người → loại câu có being / people"></div>
+        <button class="btn btn-blue" onclick="addLog()">+ Thêm</button>
+      </div>
+      <table><thead><tr><th>Ngày</th><th>Phần</th><th>Câu / cụm sai</th><th>Nguyên nhân</th><th>Ghi chú sửa</th><th class="no-print"></th></tr></thead><tbody id="elBody"></tbody></table>
+      <div class="row no-print" style="margin-top:10px"><button class="btn btn-ghost" onclick="copyLog()">📋 Copy cho Google Sheets</button><span id="copied" class="acc"></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2: LISTENING LAB ===================== -->
+  <section id="tab-lab" hidden>
+    <div class="panel">
+      <div class="print-only"><h2 id="labPrintTitle"></h2><div id="labPrintInfo"></div></div>
+      <div class="student">
+        <div class="field"><label for="name">Họ và tên học viên</label><input id="name" placeholder="Nhập tên của bạn"></div>
+        <div class="field"><label for="date">Ngày làm bài</label><input id="date" type="date"></div>
+        <button class="btn btn-y" onclick="doPrint('lab')" style="padding:12px 16px">🖨 In / Lưu PDF gửi giáo viên</button>
+      </div>
+      <p class="sub" style="margin:12px 0 0">Làm trong vòng 24 giờ sau buổi học, khoảng 40 phút. Thứ tự: <b>① Chép chính tả</b> (20–25 phút) → nghỉ 5 phút → <b>② Shadowing 3 vòng</b> (15–20 phút). Làm xong bấm In / Lưu PDF và gửi file cho giáo viên.</p>
+      <details class="note"><summary>📖 Giải thích ký hiệu</summary>
+        <div class="legend">
+          <div class="lg"><b><span class="lk">‿</span> Nối âm</b>man‿is → “ma-niz”</div>
+          <div class="lg"><b><span class="wk">the</span> Dạng đọc yếu</b>đọc nhẹ, nhanh, thường thành /ə/</div>
+          <div class="lg"><b><span class="sw">p</span> Âm cuối bị nuốt</b>gần như không nghe thấy</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h2>① Chép chính tả có chọn lọc <span class="pill">Selective Dictation</span></h2>
+      <p class="sub">Bấm ▶ để nghe câu (được nghe lại nhiều lần, nên giảm tốc độ ở thanh dưới nếu khó). Gõ từ còn thiếu vào ô trống. Ô trống chỉ đặt ở những chỗ dễ nghe trượt: từ đọc yếu, chỗ nối âm, từ khoá. Gõ xong hết mới bấm <b>Chấm bài</b>.</p>
+      <div id="dictA"></div>
+      <div class="row" style="margin-top:12px"><button class="btn btn-blue" onclick="checkDict()">Chấm bài</button><span class="score" id="dictScore"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2>② Shadowing 3 vòng <span class="pill">Shadowing Studio</span></h2>
+      <p class="sub">Nghe và nói đuổi theo gần như cùng lúc với audio, không đợi hết câu. Mỗi vòng bấm <b>▶ Phát cả bài</b> rồi nói theo. Làm xong vòng nào thì tích vào vòng đó.</p>
+      <div class="rounds" id="rounds"></div>
+      <div class="row no-print" style="margin-bottom:10px">
+        <button class="btn btn-blue" onclick="shAll()">▶ Phát cả bài</button>
+        <button class="btn btn-ghost" id="shHide">👁 Ẩn chữ</button>
+        <span class="acc">Bấm ▶ ở từng câu để luyện riêng câu khó, phím <b>L</b> để lặp.</span>
+      </div>
+      <div id="shList"></div>
+      <div style="margin-top:14px"><b>Tự đánh giá độ trôi chảy ở vòng 3:</b>
+        <div class="self" id="selfRate"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- player bar -->
+<div class="bar">
+  <div class="wrap">
+    <button class="btn main" id="pp" title="Space">▶</button>
+    <button class="btn" id="back" title="←">⟲ 3s</button>
+    <button class="btn" id="replay" title="R">↻ Đoạn</button>
+    <button class="btn" id="loop" title="L">🔁 Lặp</button>
+    <div class="grp"><button class="btn" id="setA" title="[">A</button><button class="btn" id="setB" title="]">B</button></div>
+    <div class="grp" id="speeds"><button class="btn" data-s="0.75">0.75</button><button class="btn" data-s="0.85">0.85</button><button class="btn on" data-s="1">1.0</button><button class="btn" data-s="1.1">1.1</button></div>
+    <div class="now" id="now">Chưa phát</div>
+  </div>
+</div>
+
+<script>
+/* ============ DỮ LIỆU BÀI HỌC (thay cho buổi khác) ============ */
+const lesson = {
+  id: "buoi-02-board-lab",
+  title: "Buổi 2 · Part 1 tranh vật & cảnh (bị động) · Part 5 Hoà hợp chủ ngữ – động từ",
+  subtitle: "Tab 1 dùng trên lớp (giáo viên share màn hình). Tab 2 là bài về nhà: chép chính tả và shadowing trên chính các câu đã học.",
+  audio: { bp: "audio/b2-basic-points.mp3", hp: "audio/b2-hackers-practice.mp3" },
+  data: {"bp": [{"n": 1, "t": "Flyers‿{are} being *distributed by {the} boys.", "acc": ["Anh", "Úc", "Anh"], "num": 13.17, "r": [[13.07, 16.52], [16.95, 19.45], [19.91, 22.36]], "opts": {"A": "The boys are in the plane.", "B": "The boys are passing out flyers."}, "ans": "B", "gap": "Flyers ______ by the boys.", "gapAns": "are being passed out"}, {"n": 2, "t": "{The} patient‿{is} being *examined by‿{a} doctor.", "acc": ["Mỹ", "Mỹ", "Mỹ"], "num": 25.39, "r": [[25.29, 29.3], [29.73, 32.67], [33.03, 36.05]], "opts": {"A": "The doctor is examining someone.", "B": "The hospital is not open today."}, "ans": "A", "gap": "______ by a doctor.", "gapAns": "Someone is being examined"}, {"n": 3, "t": "{The} suitcases‿{are} being *unpacked.", "acc": ["Anh", "Mỹ", "Anh"], "num": 39.19, "r": [[39.09, 42.14], [42.56, 45.12], [45.53, 47.52]], "opts": {"A": "Somebody is unpacking the luggage.", "B": "Somebody is wearing a suit."}, "ans": "A", "gap": "The ______.", "gapAns": "luggage is being unpacked"}, {"n": 4, "t": "One‿{of} {the} cars‿{is} being *towe(d) {for} repairs.", "acc": ["Mỹ", "Úc", "Mỹ"], "num": 50.51, "r": [[50.41, 54.41], [54.92, 57.53], [57.97, 61.16]], "opts": {"A": "The car is being repaired.", "B": "A tow truck is towing another car."}, "ans": "B", "gap": "One of the ______ for repairs.", "gapAns": "cars is being towed"}, {"n": 5, "t": "Machines‿{are} being *moved‿into {the} warehouse.", "acc": ["Anh", "Úc", "Anh"], "num": 64.37, "r": [[65.46, 67.84], [68.38, 70.78], [71.14, 73.5]], "opts": {"A": "Some people are moving the machines.", "B": "The machines are in operation."}, "ans": "A", "gap": "Machines ______.", "gapAns": "are being moved by some people"}, {"n": 6, "t": "{The} people‿{are} being *shown {to} {their} seats.", "acc": ["Mỹ", "Mỹ", "Mỹ"], "num": 76.59, "r": [[78.12, 80.77], [81.13, 83.76], [84.18, 86.86]], "opts": {"A": "The people are sitting in their seats.", "B": "The people are led to their seats."}, "ans": "B", "gap": "The people ______ their seats.", "gapAns": "are being led to"}, {"n": 7, "t": "{The} cargo‿{is} being *unloade(d) from {the} ship.", "acc": ["Anh", "Mỹ", "Anh"], "num": 90.02, "r": [[91.55, 93.79], [94.25, 96.93], [97.48, 99.72]], "opts": {"A": "People are getting off the ship.", "B": "People are unloading the shipment."}, "ans": "B", "gap": "The cargo ______.", "gapAns": "is being unloaded"}, {"n": 8, "t": "{The} equipment‿{is} being *repaired.", "acc": ["Mỹ", "Úc", "Mỹ"], "num": 102.73, "r": [[102.63, 105.54], [106.0, 107.75], [108.11, 110.45]], "opts": {"A": "The equipment is being fixed.", "B": "The equipment is being moved."}, "ans": "A", "gap": "The equipment ______.", "gapAns": "is being fixed"}, {"n": 9, "t": "{The} boxes‿{are} being *carrie(d)‿on‿{a} cart.", "acc": ["Anh", "Úc", "Anh"], "num": 113.46, "r": [[114.61, 116.85], [117.31, 119.39], [119.9, 122.1]], "opts": {"A": "The boxes are in a cart.", "B": "Stacks of boxes are next to the cart."}, "ans": "A", "gap": "The boxes ______.", "gapAns": "are in a cart"}, {"n": 10, "t": "{The} plants‿{are} being *taken‿ou(t)‿into {the} sun.", "acc": ["Mỹ", "Mỹ", "Mỹ"], "num": 125.15, "r": [[126.11, 129.13], [129.78, 132.66], [133.08, 136.1]], "opts": {"A": "The plants are for sale.", "B": "The plants are being put outdoors."}, "ans": "B", "gap": "The plants ______.", "gapAns": "are being put outdoors"}], "hp": [{"n": 1, "acc": "Anh", "ans": "B", "whole": [0.4, 18.72], "st": [{"L": "A", "t": "{The} flowers‿{are} being *arranged.", "r": [5.42, 8.19]}, {"L": "B", "t": "{The} table‿{has} been *set.", "r": [8.88, 11.37]}, {"L": "C", "t": "{The} chairs {have} been *placed‿against {the} wall.", "r": [12.04, 15.48]}, {"L": "D", "t": "{The} dishes‿{are} being *cleaned.", "r": [15.95, 18.72]}], "why": "Tranh không có người, nên loại ngay hai câu bị động tiếp diễn <i>are being arranged / are being cleaned</i> (A, D): <b>being</b> nghĩa là đang có người làm. (C) ghế không kê sát tường. (B) <i>has been set</i> = bàn <b>đã được</b> bày sẵn, chỉ trạng thái, không cần người.", "img": "img/b2-q1.jpg"}, {"n": 2, "acc": "Mỹ", "ans": "C", "whole": [23.62, 43.51], "st": [{"L": "A", "t": "{The} road‿{is} made‿{of} *bricks.", "r": [28.61, 31.41]}, {"L": "B", "t": "{The} trees {have} *los(t)‿all‿{of} {their} leaves.", "r": [32.12, 35.7]}, {"L": "C", "t": "{A} *pathway runs between {the} trees.", "r": [36.32, 39.87]}, {"L": "D", "t": "Children‿{are} *playing‿in {the} park.", "r": [40.44, 43.51]}], "why": "Tranh chụp xa: lối đi giữa hai hàng cây. Không có người nên loại (D). Cây vẫn rậm lá nên loại (B), dù có từ <i>trees</i> quen tai. Đường không lát gạch nên loại (A). (C) <i>a pathway runs between the trees</i>: động từ <b>run</b> dùng cho đường đi, nghĩa là “chạy dọc, trải dài”, không phải “chạy bộ”.", "img": "img/b2-q2.jpg"}, {"n": 3, "acc": "Úc", "ans": "A", "whole": [48.49, 68.67], "st": [{"L": "A", "t": "{Some} bicycles‿{are} *parked‿in‿{a} line.", "r": [53.74, 56.88]}, {"L": "B", "t": "{The} boats‿{are} *moving‿away from {the} shore.", "r": [57.58, 60.74]}, {"L": "C", "t": "There‿{are} people *standing by bicycles.", "r": [61.45, 64.89]}, {"L": "D", "t": "There‿{are} people *walking‿along {the} beach.", "r": [65.52, 68.67]}], "why": "Không có người trong tranh, nên (C) và (D) sai dù (C) lặp lại đúng từ <i>bicycles</i>: đây là bẫy “nghe thấy từ có trong tranh”. (B) không thấy thuyền đang di chuyển. (A) <i>parked in a line</i> = được đỗ thành một hàng, đúng trạng thái của xe đạp.", "img": "img/b2-q3.jpg"}, {"n": 4, "acc": "Mỹ", "ans": "D", "whole": [73.56, 95.57], "st": [{"L": "A", "t": "Water‿{is} *crashing‿along {the} shoreline.", "r": [78.84, 82.42]}, {"L": "B", "t": "{The} *dock‿{is} full‿{of} waiting passengers.", "r": [83.08, 86.93]}, {"L": "C", "t": "*Sailors‿{are} beginning {to} board {the} boats.", "r": [87.58, 91.57]}, {"L": "D", "t": "{The} trees‿{are} *reflected‿in {the} water.", "r": [92.24, 95.57]}], "why": "Mặt nước phẳng lặng, không có sóng nên loại (A). Không có người nên loại (B) <i>passengers</i> và (C) <i>sailors</i>. (D) <i>are reflected in the water</i> = hình hàng cây phản chiếu xuống mặt nước, đúng cụm đã học ở Pre-Vocab.", "img": "img/b2-q4.jpg"}]},
+  reading: [
+    {src:"Day 4 · S–V Agreement · câu 07", stem:"The company and the striking workers ___ to a settlement.", ch:{A:"has agreed",B:"agrees",C:"have agreed",D:"agreeing"}, ans:"C",
+     exp:"Chủ ngữ là <b>A and B</b> (<i>The company and the striking workers</i>), hai danh từ nối bằng <b>and</b> luôn tính là <b>số nhiều</b>, nên cần <i>have agreed</i>. (A), (B) là động từ số ít. (D) V-ing không làm động từ chính của câu."},
+    {src:"Day 4 · S–V Agreement · câu 08", stem:"The cellphone charges for local calls ___ discounted for the first month.", ch:{A:"has",B:"was",C:"is",D:"are"}, ans:"D",
+     exp:"Chủ ngữ thật là <b>charges</b> (số nhiều), không phải <i>calls</i> hay <i>cellphone</i>. Cụm <i>for local calls</i> chỉ bổ nghĩa, phải “gạch bỏ” khi tìm chủ ngữ. Sau đó là V3 <i>discounted</i> nên cần <b>be</b> số nhiều: <i>are</i>. (A) <i>has discounted</i> là chủ động, sai nghĩa (phí được giảm). (B), (C) số ít."},
+    {src:"Day 4 · S–V Agreement · câu 09", stem:"The government ___ taking significant measures to promote the export of domestic goods.", ch:{A:"been",B:"is",C:"have",D:"has"}, ans:"B",
+     exp:"Sau chỗ trống là V-ing <i>taking</i>, nên cần <b>be</b> để tạo thì tiếp diễn. <i>The government</i> là danh từ số ít nên chọn <b>is</b>. (A) <i>been</i> phải đi sau have/has. (C), (D) <i>have/has taking</i> sai cấu trúc."},
+    {src:"Day 4 · S–V Agreement · câu 10", stem:"Several candidates ___ at least two foreign languages fluently.", ch:{A:"speak",B:"speaks",C:"has spoken",D:"was spoken"}, ans:"A",
+     exp:"<b>Several + danh từ số nhiều</b> (<i>candidates</i>) nên động từ số nhiều: <i>speak</i>. Sau chỗ trống có tân ngữ <i>two foreign languages</i> nên cần chủ động. (B), (C) số ít. (D) bị động và số ít."},
+    {src:"Day 4 · Trường hợp đặc biệt · câu 05", stem:"The rest of the guests for the Best Employee Award ___ to arrive after 7:00 p.m.", ch:{A:"expects",B:"expecting",C:"are expected",D:"is expected"}, ans:"C",
+     exp:"<b>The rest of the + danh từ</b>: động từ chia theo danh từ sau <i>of</i>. <i>guests</i> số nhiều, nên cần động từ số nhiều. Khách “được dự kiến” sẽ đến nên dùng bị động: <i>are expected to arrive</i>. (A) chủ động + số ít. (B) V-ing không làm động từ chính. (D) số ít."},
+    {src:"Day 4 · Trường hợp đặc biệt · câu 06", stem:"Some of the pens in the shipment ___ faulty parts and cannot be used.", ch:{A:"has",B:"is",C:"was",D:"have"}, ans:"D",
+     exp:"<b>Some of the pens</b>: chia theo <i>pens</i> (số nhiều). Cụm <i>in the shipment</i> là bổ ngữ, bỏ qua. Câu có tân ngữ <i>faulty parts</i> nên cần động từ “có”: <i>have</i>. (A) số ít. (B), (C) <i>is/was faulty parts</i> sai nghĩa và số ít."},
+    {src:"Day 4 · Trường hợp đặc biệt · câu 07 (thư)", stem:"Half of the employees in the system maintenance department ___ recently.", ch:{A:"have quit",B:"was quit",C:"quitting",D:"quits"}, ans:"A",
+     exp:"<b>Half of the + danh từ số nhiều</b> (<i>employees</i>) nên động từ số nhiều. Trạng từ <i>recently</i> là dấu hiệu thì hiện tại hoàn thành: <i>have quit</i>. (B) bị động, số ít. (C) V-ing không làm động từ chính. (D) số ít."},
+    {src:"Day 4 · Trường hợp đặc biệt · câu 08 (thư)", stem:"We think that dissatisfaction with their jobs ___ the cause.", ch:{A:"are",B:"is",C:"were",D:"have"}, ans:"B",
+     exp:"Chủ ngữ của mệnh đề sau <i>that</i> là <b>dissatisfaction</b> (danh từ không đếm được, tính số ít). <i>with their jobs</i> chỉ là bổ ngữ, đừng để <i>jobs</i> đánh lừa. Văn cảnh nói về hiện tại (<i>We think</i>) nên chọn <i>is</i>. (A), (C) số nhiều. (D) <i>have the cause</i> sai nghĩa."}
+  ]
+};
+/* ============================================================== */
+
+const KEY="toeic-"+lesson.id;
+let S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})();
+S.d=S.d||{}; S.rounds=S.rounds||{}; S.log=S.log||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const icon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+const D=lesson.data;
+
+/* markup: {weak} (swallowed) ‿ link, *key */
+function mark(t){
+  return t.split(" ").map(w=>{
+    let key=w.startsWith("*"); if(key) w=w.slice(1);
+    let h=esc(w).replace(/\{([^}]+)\}/g,'<span class="wk">$1</span>').replace(/\(([^)]+)\)/g,'<span class="sw">$1</span>').replace(/‿/g,'<span class="lk">‿</span>');
+    return key?`<span class="key">${h}</span>`:h;
+  }).join(" ");
+}
+const plain=t=>t.replace(/[{}*()]/g,"").replace(/‿/g," ");
+
+/* ---------- audio engine ---------- */
+const players={}; for(const k in lesson.audio){players[k]=new Audio(lesson.audio[k]);players[k].preload="auto";}
+let cur={p:null,a:0,b:0,label:"",btn:null,el:null}; let looping=false; let speed=1; let A=null,B=null; let queue=[];
+function playSeg(src,a,b,label,btn,el){
+  stopAll(true);
+  const p=players[src]; cur={p,a,b,label,btn,el,src}; A=null;B=null; paintAB();
+  p.playbackRate=speed; p.currentTime=a; p.play().catch(()=>{});
+  if(btn) btn.classList.add("playing"); if(el) el.classList.add("active");
+  document.getElementById("now").textContent="▶ "+label; paintPP();
+}
+function stopAll(keepQueue){ for(const k in players) players[k].pause(); if(cur.btn) cur.btn.classList.remove("playing"); if(cur.el) cur.el.classList.remove("active"); if(!keepQueue) queue=[]; paintPP(); }
+function tick(){
+  const p=cur.p;
+  if(p && !p.paused){
+    const lo=A!==null?A:cur.a, hi=B!==null?B:cur.b;
+    if(p.currentTime>=hi){
+      if(looping||(A!==null&&B!==null)){ p.currentTime=lo; }
+      else { p.pause(); if(cur.btn) cur.btn.classList.remove("playing"); if(cur.el) cur.el.classList.remove("active"); paintPP();
+        if(queue.length){ const n=queue.shift(); setTimeout(()=>playSeg(...n),350); } }
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function paintPP(){ document.getElementById("pp").textContent=(cur.p&&!cur.p.paused)?"⏸":"▶"; }
+function toggle(){ const p=cur.p; if(!p) return; if(p.paused){ if(p.currentTime>=cur.b||p.currentTime<cur.a) p.currentTime=cur.a; p.play(); } else p.pause(); paintPP(); }
+function back3(){ if(cur.p){ cur.p.currentTime=Math.max(cur.a,cur.p.currentTime-3); } }
+function replay(){ if(cur.p){ playSeg(cur.src,cur.a,cur.b,cur.label,cur.btn,cur.el); } }
+function setLoop(v){ looping=v; document.getElementById("loop").classList.toggle("on",v); }
+function setSpeed(s){ speed=s; for(const k in players) players[k].playbackRate=s; document.querySelectorAll("#speeds .btn").forEach(b=>b.classList.toggle("on",+b.dataset.s===s)); }
+function paintAB(){ document.getElementById("setA").classList.toggle("on",A!==null); document.getElementById("setB").classList.toggle("on",B!==null); }
+function setA(){ if(cur.p){A=cur.p.currentTime; if(B!==null&&B<=A) B=null; paintAB();} }
+function setB(){ if(cur.p&&A!==null){B=Math.max(A+0.3,cur.p.currentTime); cur.p.currentTime=A; paintAB();} }
+function clearAB(){ A=null;B=null;paintAB(); }
+document.getElementById("pp").onclick=toggle; document.getElementById("back").onclick=back3; document.getElementById("replay").onclick=replay;
+document.getElementById("loop").onclick=()=>setLoop(!looping); document.getElementById("setA").onclick=setA; document.getElementById("setB").onclick=setB;
+document.getElementById("speeds").onclick=e=>{const b=e.target.closest("button"); if(b) setSpeed(+b.dataset.s);};
+document.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const k=e.key;
+  if(k===" "){e.preventDefault();toggle();} else if(k==="ArrowLeft"){e.preventDefault();back3();}
+  else if(k==="r"||k==="R") replay(); else if(k==="l"||k==="L") setLoop(!looping);
+  else if(k==="[") setA(); else if(k==="]") setB(); else if(k==="\\") clearAB();
+  else if(k==="1") setSpeed(.75); else if(k==="2") setSpeed(.85); else if(k==="3") setSpeed(1);
+  else if(k==="t"||k==="T") toggleTx(); else if(k==="h"||k==="H") toggleAns();
+});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  document.getElementById("tab-board").hidden=t.dataset.tab!=="board";
+  document.getElementById("tab-lab").hidden=t.dataset.tab!=="lab";
+  S.tab=t.dataset.tab; save(); stopAll();
+});
+
+/* ---------- board ---------- */
+let txHidden=false, ansShown=false;
+function toggleTx(){ txHidden=!txHidden; document.getElementById("tab-board").classList.toggle("hide-tx",txHidden); document.getElementById("txToggle").textContent=txHidden?"👁 Hiện transcript":"👁 Ẩn transcript"; }
+function toggleAns(){ ansShown=!ansShown; document.querySelectorAll("#tab-board .item, #tab-board .q, #tab-board .rq").forEach(x=>x.classList.toggle("show-ans",ansShown));
+  document.querySelectorAll("#tab-board [data-right]").forEach(x=>x.classList.toggle("right",ansShown));
+  document.getElementById("ansToggle").textContent=ansShown?"✅ Ẩn đáp án":"✅ Hiện đáp án"; }
+document.getElementById("txToggle").onclick=toggleTx; document.getElementById("ansToggle").onclick=toggleAns;
+
+function renderBoard(){
+  document.getElementById("bpItems").innerHTML=D.bp.map((it,i)=>`
+    <div class="item" id="bp${i}">
+      <div class="item-h"><b>Câu ${it.n}</b><span class="acc">${it.acc.join(" → ")}</span></div>
+      <div class="row">
+        <button class="btn btn-blue" onclick="bpAll(${i},this)">▶ Cả 3 lượt</button>
+        ${it.r.map((r,k)=>`<button class="btn btn-line" onclick="playSeg('bp',${r[0]},${r[1]},'Câu ${it.n} · lượt ${k+1} (${it.acc[k]})',this,document.getElementById('bp${i}'))">${k+1} · ${it.acc[k]}</button>`).join("")}
+      </div>
+      <div class="tx-wrap"><div class="tx">${mark(it.t)}</div></div>
+      <div class="opts">${["A","B"].map(L=>`<div class="opt" ${L===it.ans?"data-right":""}>(${L}) ${esc(it.opts[L])}</div>`).join("")}</div>
+      <div class="gap">✍ ${esc(it.gap)}</div>
+      <div class="why">${it.ans?`Đáp án <b>(${it.ans})</b> · `:""}${esc(it.gap.replace("______",it.gapAns))}</div>
+    </div>`).join("");
+  document.getElementById("hpItems").innerHTML=D.hp.map((q,i)=>`
+    <div class="q${q.img?"":" noimg"}" id="hp${i}">
+      <div>${q.img?`<img class="photo" src="${q.img}" alt="Tranh câu ${q.n}">`:""}<div class="row" style="margin-top:8px"><button class="btn btn-blue" onclick="playSeg('hp',${q.whole[0]},${q.whole[1]},'Hackers Practice · câu ${q.n} (cả câu)',this,document.getElementById('hp${i}'))">▶ Cả câu hỏi</button></div></div>
+      <div>
+        <div class="item-h"><b>Câu ${q.n}</b><span class="acc">Giọng ${q.acc}</span></div>
+        ${q.q?`<div class="st qline"><button class="play" onclick="playSeg('hp',${q.q.r[0]},${q.q.r[1]},'Câu ${q.n} · câu hỏi',this,document.getElementById('hp${i}'))">${icon}</button><span class="L">Q</span><span class="tx-wrap"><span class="tx" style="font-size:15.5px">${mark(q.q.t)}</span></span></div>`:""}
+        ${q.st.map(s=>`<div class="st" ${s.L===q.ans?"data-right":""}><button class="play" onclick="playSeg('hp',${s.r[0]},${s.r[1]},'Câu ${q.n} · (${s.L})',this,document.getElementById('hp${i}'))">${icon}</button><span class="L">(${s.L})</span><span class="tx-wrap"><span class="tx" style="font-size:15.5px">${mark(s.t)}</span></span></div>`).join("")}
+        <div class="why" style="margin-top:6px">Đáp án <b>(${q.ans})</b>. ${q.why}</div>
+      </div>
+    </div>`).join("");
+  document.getElementById("rdItems").innerHTML=lesson.reading.map((r,i)=>`
+    <div class="rq" id="rq${i}">
+      <div class="item-h"><b>Câu ${i+1}</b><span class="acc">${esc(r.src)}</span></div>
+      <div class="stem">${esc(r.stem).replace("___",'<span class="blank"></span>')}</div>
+      <div class="choices">${Object.entries(r.ch).map(([L,v])=>`<div class="${L===r.ans?"right":""}">(${L}) ${esc(v)}</div>`).join("")}</div>
+      <div class="row no-print"><button class="btn btn-ghost" onclick="document.getElementById('rq${i}').classList.toggle('show-ans')">Hiện / ẩn lời giải</button></div>
+      <div class="exp"><b>Đáp án (${r.ans}).</b> ${r.exp}</div>
+    </div>`).join("");
+}
+function bpAll(i,btn){ const it=D.bp[i], el=document.getElementById("bp"+i);
+  queue=it.r.slice(1).map((r,k)=>['bp',r[0],r[1],`Câu ${it.n} · lượt ${k+2} (${it.acc[k+1]})`,btn,el]);
+  const r=it.r[0]; const q=queue; playSeg('bp',r[0],r[1],`Câu ${it.n} · lượt 1 (${it.acc[0]})`,btn,el); queue=q; }
+
+/* error log */
+function renderLog(){ document.getElementById("elBody").innerHTML=S.log.map((r,i)=>`<tr><td>${esc(r.d)}</td><td>${esc(r.p)}</td><td>${esc(r.w)}</td><td>${esc(r.y)}</td><td>${esc(r.f)}</td><td class="no-print"><button class="btn btn-line" style="padding:4px 9px" onclick="S.log.splice(${i},1);save();renderLog()">✕</button></td></tr>`).join("") || `<tr><td colspan="6" class="acc">Chưa có lỗi nào được ghi.</td></tr>`; }
+function addLog(){ const w=document.getElementById("elWhat").value.trim(); if(!w) return;
+  S.log.push({d:new Date().toLocaleDateString("vi-VN"),p:elPart.value,w,y:elWhy.value,f:elFix.value.trim()}); save(); renderLog();
+  document.getElementById("elWhat").value=""; document.getElementById("elFix").value=""; }
+function copyLog(){ const t=S.log.map(r=>[r.d,r.p,r.w,r.y,r.f].join("\t")).join("\n");
+  const done=()=>document.getElementById("copied").textContent="Đã copy "+S.log.length+" dòng. Dán vào Google Sheets (Ctrl/Cmd + V).";
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done)); else fallbackCopy(t,done); }
+function fallbackCopy(t,done){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");done();}catch(e){} a.remove(); }
+
+/* ---------- lab: dictation ---------- */
+const dictItems=[...D.bp.map(it=>({t:it.t,src:'bp',r:it.r[0],label:`Câu ${it.n}`,keyOnly:!!D.bpKeyOnly})), ...D.hp.flatMap(q=>q.q
+  ? [{t:q.q.t,src:'hp',r:q.q.r,label:`Câu ${q.n} (câu hỏi)`}, ...q.st.filter(s=>s.L===q.ans).map(s=>({t:s.t,src:'hp',r:s.r,label:`Câu ${q.n} (${s.L})`}))]
+  : q.st.map(s=>({t:s.t,src:'hp',r:s.r,label:`Tranh ${q.n} (${s.L})`})))];
+const clean=w=>w.replace(/[{}*()]/g,"").replace(/[.,!?]/g,"");
+const norm=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,"");
+function renderDict(){
+  document.getElementById("dictA").innerHTML=dictItems.map((it,i)=>{
+    const words=it.t.split(" "); let g=0;
+    const html=words.map(w=>{
+      const parts=w.split("‿");
+      const chained=parts.length>1;
+      return parts.map(p=>{
+        const isGap=/^\*/.test(p) || (chained && /\{/.test(p) && !it.keyOnly);
+        if(!isGap) return esc(p.replace(/[{}*()]/g,""));
+        const ans=clean(p), id=`g${i}_${g++}`, punct=(p.match(/[.,!?]$/)||[""])[0];
+        return `<input id="${id}" data-ans="${esc(ans)}" size="${Math.max(3,ans.length+1)}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.d[id]||"")}">${punct}`;
+      }).join('<span class="lk">‿</span>');
+    }).join(" ");
+    return `<div class="dl" id="dl${i}"><span class="n">${i+1}.</span><button class="play" onclick="playSeg('${it.src}',${it.r[0]},${it.r[1]},'Chép chính tả · ${it.label}',this,null)">${icon}</button><div class="s">${html}<div class="fix" id="fx${i}"></div></div></div>`;
+  }).join("");
+  document.querySelectorAll("#dictA input").forEach(inp=>inp.oninput=()=>{S.d[inp.id]=inp.value;save();inp.classList.remove("ok","no");});
+  if(S.dChecked) checkDict(true);
+}
+function checkDict(){
+  let ok=0,tot=0;
+  dictItems.forEach((it,i)=>{ const ins=[...document.querySelectorAll(`#dl${i} input`)]; let wrong=[];
+    ins.forEach(inp=>{ tot++; const good=norm(inp.value)===norm(inp.dataset.ans); inp.classList.toggle("ok",good); inp.classList.toggle("no",!good); if(good) ok++; else wrong.push(inp.dataset.ans); });
+    const fx=document.getElementById("fx"+i); fx.textContent=wrong.length?"✗ Đáp án đúng: "+wrong.join(", "):""; document.getElementById("dl"+i).classList.toggle("checked",wrong.length>0);
+  });
+  S.dChecked=true; S.dScore=[ok,tot]; save();
+  document.getElementById("dictScore").textContent=`Kết quả: ${ok}/${tot} ô đúng`;
+}
+
+/* ---------- lab: shadowing ---------- */
+const shItems=D.hp.some(q=>q.q)
+  ? D.hp.flatMap(q=>{const s=q.st.find(x=>x.L===q.ans);return [{t:q.q.t,src:'hp',r:q.q.r},{t:s.t,src:'hp',r:s.r}];})
+  : [...D.bp.map(it=>({t:it.t,src:'bp',r:it.r[0]})), ...D.hp.map(q=>{const s=q.st.find(x=>x.L===q.ans);return {t:s.t,src:'hp',r:s.r};})];
+const ROUNDS=[{s:.85,hide:false,t:"Vòng 1",d:"Tốc độ 0.85 · nhìn chữ · khớp khẩu hình"},{s:1,hide:false,t:"Vòng 2",d:"Tốc độ 1.0 · nhìn chữ"},{s:1,hide:true,t:"Vòng 3",d:"Tốc độ 1.0 · ẨN chữ"}];
+let shHidden=false;
+function renderSh(){
+  document.getElementById("rounds").innerHTML=ROUNDS.map((r,k)=>`<label class="round ${S.rounds[k]?"done":""}" id="rd${k}"><input type="checkbox" ${S.rounds[k]?"checked":""} onchange="S.rounds[${k}]=this.checked;save();this.parentNode.classList.toggle('done',this.checked)"> <b>${r.t}</b><small>${r.d}</small><div class="row no-print" style="margin-top:6px"><button class="btn btn-ghost" type="button" onclick="startRound(${k})">Bắt đầu ${r.t.toLowerCase()}</button></div></label>`).join("");
+  document.getElementById("shList").innerHTML=shItems.map((it,i)=>`<div class="sh" id="sh${i}"><button class="play" onclick="playSeg('${it.src}',${it.r[0]},${it.r[1]},'Shadowing · câu ${i+1}',this,document.getElementById('sh${i}'))">${icon}</button><div class="tx-wrap"><div class="tx">${mark(it.t)}</div></div></div>`).join("");
+  document.getElementById("selfRate").innerHTML=["1 · Rất khó theo","2","3 · Theo được một nửa","4","5 · Trôi chảy"].map((l,k)=>`<button class="${S.self===k+1?"on":""}" onclick="S.self=${k+1};save();renderSh()">${l}</button>`).join("");
+}
+function setShHide(v){ shHidden=v; document.getElementById("shList").classList.toggle("hide-tx",v); document.getElementById("shHide").textContent=v?"👁 Hiện chữ":"👁 Ẩn chữ"; }
+document.getElementById("shHide").onclick=()=>setShHide(!shHidden);
+function shAll(){ const q=shItems.slice(1).map((it,i)=>[it.src,it.r[0],it.r[1],`Shadowing · câu ${i+2}`,null,document.getElementById("sh"+(i+1))]);
+  const f=shItems[0]; playSeg(f.src,f.r[0],f.r[1],"Shadowing · câu 1",null,document.getElementById("sh0")); queue=q; }
+function startRound(k){ setSpeed(ROUNDS[k].s); setShHide(ROUNDS[k].hide); setLoop(false); shAll(); }
+
+/* ---------- student + print ---------- */
+const nm=document.getElementById("name"), dt=document.getElementById("date");
+nm.value=S.name||""; dt.value=S.date||new Date().toISOString().slice(0,10);
+nm.oninput=()=>{S.name=nm.value;save();}; dt.oninput=()=>{S.date=dt.value;save();};
+function doPrint(which){
+  if(which==="lab"){
+    const sc=S.dScore?`${S.dScore[0]}/${S.dScore[1]}`:"chưa chấm"; const rd=ROUNDS.map((r,k)=>S.rounds[k]?"✓ "+r.t:"✗ "+r.t).join(" · ");
+    document.getElementById("labPrintTitle").textContent="TOEIC 300→600 · Buổi 2 · Listening Lab";
+    document.getElementById("labPrintInfo").innerHTML=`Học viên: <b>${esc(nm.value||"(chưa nhập tên)")}</b> · Ngày: <b>${esc(dt.value)}</b><br>Chép chính tả: <b>${sc}</b> · Shadowing: <b>${rd}</b> · Tự đánh giá: <b>${S.self?S.self+"/5":"chưa chọn"}</b>`;
+    setShHide(false);
+  }
+  const t=document.title; document.title=which==="lab"?`Buoi2-ListeningLab-${nm.value||"hocvien"}`:"Buoi2-LiveBoard";
+  window.print(); setTimeout(()=>document.title=t,500);
+}
+
+renderBoard(); toggleTx(); renderLog(); renderDict(); renderSh();
+document.getElementById("title").textContent=lesson.title; document.getElementById("subtitle").textContent=lesson.subtitle;
+if(S.tab==="lab") document.querySelector('.tab[data-tab="lab"]').click();
+</script>
+</body>
+</html>

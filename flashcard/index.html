@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcard Leitner · TOEIC 300→600</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd8; --blue-dark:#16379b; --blue-soft:#e8eefc;
+  --yellow:#ffc928; --yellow-soft:#fff6d6;
+  --ink:#1a2233; --muted:#5d6779; --line:#e3e7ef; --bg:#f6f8fc; --card:#ffffff;
+  --ok:#1a9b5b; --ok-soft:#e3f6ec; --bad:#d64545; --bad-soft:#fdeaea;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hero{background:var(--blue);color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--yellow);opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--blue-dark);display:grid;place-items:center;font-weight:800}
+.hero h1{font-size:clamp(24px,4.4vw,38px);line-height:1.2;margin:18px 0 6px;max-width:720px}
+.hero p{margin:0;opacity:.92;max-width:660px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 30px rgba(22,55,155,.10);padding:18px;margin-top:-44px;position:relative;z-index:2}
+.student{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}
+.field label,.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.field input:focus{outline:none;border-color:var(--blue)}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-print{background:var(--yellow);color:var(--ink)}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.settings{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:9px;font-weight:700;color:var(--muted);font-size:14px}
+.seg button.on{background:#fff;color:var(--blue-dark);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.decks{display:flex;flex-wrap:wrap;gap:8px}
+.deck{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none;background:#fff}
+.deck input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.deck.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+.deck small{color:var(--muted);font-weight:500}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--blue-dark)}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.stat.y{background:var(--yellow-soft);border-color:#f3dc8a}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.box .bn{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.box .bc{font-size:22px;font-weight:800}
+.box .bi{font-size:12px;color:var(--muted)}
+.box .meter{height:6px;background:var(--bg);border-radius:99px;margin-top:6px;overflow:hidden}
+.box .meter i{display:block;height:100%;background:var(--blue)}
+.box.b0 .meter i{background:#b8c2d6}.box.b4 .meter i{background:var(--ok)}
+
+.study{background:var(--card);border-radius:var(--radius);border:1.5px solid var(--line);padding:20px;margin:20px 0}
+.study-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.study-top h2{margin:0;font-size:20px}
+.qprog{font-size:13.5px;color:var(--muted);font-weight:600}
+.qbar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.qbar i{display:block;height:100%;background:var(--yellow);transition:width .3s}
+.fcard{border:2px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:260px}
+.fcard.right{border-color:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.fcard.wrong{border-color:var(--bad);box-shadow:0 0 0 4px var(--bad-soft)}
+.fmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11.5px;font-weight:700;background:var(--blue-soft);color:var(--blue-dark);padding:3px 9px;border-radius:99px}
+.tag.y{background:var(--yellow-soft);color:#7a5a00}
+.prompt-vi{font-size:22px;font-weight:800;line-height:1.3}
+.prompt-en{font-size:15px;color:var(--muted)}
+.hint{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;letter-spacing:2px;color:var(--blue-dark);font-weight:700}
+.answer-row{display:flex;gap:10px}
+.answer-row input{flex:1;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:17px}
+.answer-row input:focus{outline:none;border-color:var(--blue)}
+.reveal{display:none;flex-direction:column;gap:10px;background:var(--bg);border-radius:14px;padding:14px}
+.fcard.done .reveal{display:flex}
+.verdict{font-weight:800;font-size:15px}
+.fcard.right .verdict{color:var(--ok)} .fcard.wrong .verdict{color:var(--bad)}
+.you{font-size:14px;color:var(--muted)} .you s{color:var(--bad)}
+.rword{display:flex;align-items:center;gap:12px}
+.rword .w{font-size:26px;font-weight:800;line-height:1.15}
+.ipa{font-size:14px;color:var(--muted)}
+.ipa em{font-style:normal;font-weight:700;color:var(--blue);font-size:11px;margin-right:3px}
+.rex{display:flex;gap:10px;align-items:flex-start;padding-top:8px;border-top:1px solid var(--line);font-size:15px}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(31,79,216,.25)}
+.play.sm{width:36px;height:36px;box-shadow:none}
+.play svg{width:20px;height:20px}.play.sm svg{width:16px;height:16px}
+.play.playing{background:var(--yellow);color:var(--ink)}
+.next-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.boxmove{font-size:13.5px;font-weight:700;color:var(--blue-dark)}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.sec{background:var(--card);border-radius:var(--radius);border:1.5px solid var(--line);padding:18px}
+.sec h2{margin:0 0 10px;font-size:18px}
+.miss{list-style:none;margin:0;padding:0}
+.miss li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.miss li:first-child{border-top:0}
+.miss .cnt{font-weight:800;color:var(--bad);white-space:nowrap}
+.miss .vi{color:var(--muted);font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.cal i{aspect-ratio:1;border-radius:4px;background:var(--bg);display:block}
+.cal i.l1{background:#cdd9f7}.cal i.l2{background:#7f9ff0}.cal i.l3{background:var(--blue)}
+.cal-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.data-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.small{font-size:13px;color:var(--muted)}
+details.why{background:var(--yellow-soft);border-left:5px solid var(--yellow);border-radius:12px;padding:12px 14px;margin:0 0 20px;font-size:14.5px}
+details.why summary{font-weight:800;cursor:pointer}
+details.why li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+.print-only{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+
+@media (max-width:760px){
+  .student{grid-template-columns:1fr 1fr}
+  .student .field:first-child{grid-column:1 / -1}
+  .settings{grid-template-columns:1fr 1fr}
+  .settings .dk{grid-column:1 / -1}
+  .stats{grid-template-columns:1fr 1fr}
+  .boxes{grid-template-columns:repeat(5,1fr);gap:6px}
+  .box{padding:8px 4px}.box .bc{font-size:18px}.box .bi{font-size:10.5px}
+  .two{grid-template-columns:1fr}
+  .hero{padding-bottom:58px}
+  .hero::after{width:150px;height:150px;right:-50px;top:-50px}
+  .answer-row{flex-direction:column}
+  .prompt-vi{font-size:19px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11pt}
+  .hero,.panel,.study,details.why,.data-actions,footer,.toast,.no-print{display:none !important}
+  .print-only{display:block}
+  .stats,.boxes{margin-top:10px}
+  .stat,.box,.sec{break-inside:avoid;border-color:#ccc}
+  .two{grid-template-columns:1fr 1fr}
+  .box .meter i,.cal i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot">T</span> TOEIC 300 → 600</div>
+    <h1>Flashcard Leitner · Ôn từ mỗi ngày</h1>
+    <p>Gồm các từ Pre-Vocab của từng buổi và các từ nội dung trong NGSL 1–500. Nhìn nghĩa, <b>gõ lại từ tiếng Anh</b> rồi mới lật thẻ. Thẻ nhớ được sẽ lên hộp cao hơn và ít phải ôn hơn.</p>
+    <div class="chips"><span class="chip">Mỗi ngày 10–15 phút</span><span class="chip">4 hộp · 1 / 3 / 7 / 14 ngày</span><span class="chip">Tự lưu trên máy này</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="student">
+      <div class="field"><label for="name">Họ và tên học viên</label><input id="name" placeholder="Nhập tên của bạn"></div>
+      <div class="field"><label for="today">Hôm nay</label><input id="today" readonly></div>
+      <button class="btn btn-print" id="printBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>In / Lưu PDF</button>
+    </div>
+    <div class="settings">
+      <div><span class="lbl">Từ mới mỗi ngày</span><div class="seg" id="perDay"><button data-v="15">15</button><button data-v="20">20</button></div></div>
+      <div><span class="lbl">Giọng Pre-Vocab</span><div class="seg" id="voice"><button data-v="us">🇺🇸 Mỹ</button><button data-v="uk">🇬🇧 Anh</button></div><div class="small" style="margin-top:4px">Từ NGSL đọc giọng Anh.</div></div>
+      <div class="dk"><span class="lbl">Bộ thẻ đang học</span><div class="decks" id="decks"></div></div>
+    </div>
+  </section>
+
+  <div class="print-only" id="printHead"></div>
+
+  <section class="stats">
+    <div class="stat y"><b id="sDue">0</b><span>Thẻ cần ôn hôm nay</span></div>
+    <div class="stat"><b id="sNew">0</b><span>Từ mới còn lại hôm nay</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>Chuỗi ngày học liên tiếp</span></div>
+    <div class="stat"><b id="sAcc">–</b><span>Tỉ lệ đúng hôm nay</span></div>
+  </section>
+  <section class="boxes" id="boxes"></section>
+
+  <section class="study" id="study">
+    <div class="study-top"><h2>Phiên học hôm nay</h2><span class="qprog" id="qprog"></span></div>
+    <div class="qbar"><i id="qbar" style="width:0"></i></div>
+    <div id="stage"></div>
+  </section>
+
+  <details class="why">
+    <summary>Vì sao học theo cách này?</summary>
+    <ul>
+      <li><b>Hộp Leitner (lặp lại ngắt quãng).</b> Mỗi thẻ được ôn lại đúng lúc ta sắp quên: hộp 1 sau 1 ngày, hộp 2 sau 3 ngày, hộp 3 sau 7 ngày, hộp 4 sau 14 ngày. Ôn giãn cách như vậy giúp nhớ lâu hơn hẳn so với học dồn một lần (Ebbinghaus; Cepeda và cộng sự, 2006). Trả lời sai thì thẻ quay về hộp 1.</li>
+      <li><b>Tự nhớ lại thay vì đọc lại.</b> Cố gắng nhớ ra từ trước khi xem đáp án tạo dấu vết trí nhớ mạnh hơn so với chỉ đọc lại thẻ (hiệu ứng kiểm tra, Roediger &amp; Karpicke 2006).</li>
+      <li><b>Gõ từ thay vì chỉ nhận ra.</b> Tự tạo ra từ (gõ đúng chính tả) khó hơn chọn đáp án, và vì khó hơn nên nhớ lâu hơn (hiệu ứng tự tạo, Slamecka &amp; Graf 1978). Gõ đúng cũng giúp viết đúng trong Part 5–6.</li>
+      <li><b>15–20 từ mới mỗi ngày.</b> Mỗi từ mới sẽ quay lại khoảng 4 lần trong 2–3 tuần đầu. Giữ số từ mới vừa phải để tổng thời gian ôn mỗi ngày không quá 15 phút và không bỏ dở giữa chừng.</li>
+      <li><b>Chỉ học từ có nội dung.</b> Danh sách NGSL đã bỏ các từ chức năng (the, of, which, would…) và những từ quá cơ bản (man, day, go…). Từ chức năng nên học trong câu, không học riêng lẻ.</li>
+    </ul>
+  </details>
+
+  <section class="two">
+    <div class="sec"><h2>Từ hay sai nhất</h2><ul class="miss" id="miss"></ul></div>
+    <div class="sec">
+      <h2>14 ngày gần nhất</h2>
+      <div class="cal" id="cal"></div>
+      <div class="cal-l"><span id="calFrom"></span><span>hôm nay</span></div>
+      <div class="data-actions no-print">
+        <button class="btn btn-ghost" id="exportBtn">⬇ Xuất tiến độ</button>
+        <label class="btn btn-ghost" for="importFile">⬆ Nhập tiến độ</label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn btn-ghost" id="resetBtn" style="color:var(--bad)">Xoá tiến độ</button>
+      </div>
+      <p class="small no-print">Tiến độ lưu trong trình duyệt của máy này. Khi đổi máy hoặc đổi trình duyệt, hãy <b>Xuất tiến độ</b> ra file rồi <b>Nhập</b> ở máy mới.</p>
+    </div>
+  </section>
+  <footer>Audio: ElevenLabs · Từ: Pre-Vocab Buổi 1–5 (Hackers TOEIC Listening) + NGSL 1.2 (Browne, Culligan &amp; Phillips)</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const DECKS = [{"id": "b1", "name": "Buổi 1 · Pre-Vocab", "short": "Buổi 1", "on": true}, {"id": "b2", "name": "Buổi 2 · Pre-Vocab", "short": "Buổi 2", "on": false}, {"id": "b3", "name": "Buổi 3 · Pre-Vocab", "short": "Buổi 3", "on": false}, {"id": "b4", "name": "Buổi 4 · Pre-Vocab", "short": "Buổi 4", "on": false}, {"id": "b5", "name": "Buổi 5 · Pre-Vocab", "short": "Buổi 5", "on": false}, {"id": "ngsl", "name": "NGSL 1–500 (đã lọc)", "short": "NGSL", "on": false}];
+const CARDS = [{"id": "b1-01-examine", "deck": "b1", "w": "examine", "pos": "v.", "vi": "xem xét kỹ, kiểm tra", "en": "to look at something very carefully", "us": "/ɪɡˈzæmɪn/", "uk": "/ɪɡˈzæmɪn/", "ex": "The man is examining the engine.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-02-gaze-at", "deck": "b1", "w": "gaze at", "pos": "v.", "vi": "nhìn chăm chú, ngắm nhìn", "en": "to look at something for a long time", "us": "/ɡeɪz æt/", "uk": "/ɡeɪz æt/", "ex": "She's gazing at the scenery.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-03-stare-at", "deck": "b1", "w": "stare at", "pos": "v.", "vi": "nhìn chằm chằm", "en": "to look at something without moving your eyes", "us": "/ster æt/", "uk": "/steər æt/", "ex": "He's staring up at the mountain.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-04-reflection", "deck": "b1", "w": "reflection", "pos": "n.", "vi": "hình ảnh phản chiếu", "en": "the picture of yourself you see in a mirror or in water", "us": "/rɪˈflekʃn/", "uk": "/rɪˈflekʃn/", "ex": "She's checking her reflection in the mirror.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-05-take-notes", "deck": "b1", "w": "take notes", "pos": "phr.", "vi": "ghi chép", "en": "to write down information so you can remember it", "us": "/teɪk noʊts/", "uk": "/teɪk nəʊts/", "ex": "He's taking notes during the meeting.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-06-reach-for", "deck": "b1", "w": "reach for", "pos": "v.", "vi": "với tay lấy", "en": "to stretch out your arm to get something", "us": "/riːtʃ fɔːr/", "uk": "/riːtʃ fɔː/", "ex": "He's reaching for some vegetables.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-07-carry", "deck": "b1", "w": "carry", "pos": "v.", "vi": "mang, xách, bê", "en": "to hold something and take it with you", "us": "/ˈkæri/", "uk": "/ˈkæri/", "ex": "A man is carrying some chairs.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-08-carton", "deck": "b1", "w": "carton", "pos": "n.", "vi": "thùng các-tông", "en": "a box made of thick paper, used for packing things", "us": "/ˈkɑːrtn/", "uk": "/ˈkɑːtn/", "ex": "The workers are moving the cartons.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-09-tidy-up", "deck": "b1", "w": "tidy up", "pos": "phr. v.", "vi": "dọn dẹp cho gọn gàng", "en": "to make a place clean and neat", "us": "/ˈtaɪdi ʌp/", "uk": "/ˈtaɪdi ʌp/", "ex": "She's tidying up her desk.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-10-make-a-copy", "deck": "b1", "w": "make a copy", "pos": "phr.", "vi": "photo, sao chụp tài liệu", "en": "to use a machine to print the same document again", "us": "/meɪk ə ˈkɑːpi/", "uk": "/meɪk ə ˈkɒpi/", "ex": "The woman is making a copy.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-11-hang-up", "deck": "b1", "w": "hang up", "pos": "phr. v.", "vi": "gác máy, cúp máy", "en": "to end a phone call", "us": "/hæŋ ʌp/", "uk": "/hæŋ ʌp/", "ex": "He's hanging up the phone.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-12-try-on", "deck": "b1", "w": "try on", "pos": "phr. v.", "vi": "mặc thử, đi thử", "en": "to put on clothes to see if they fit or look good", "us": "/traɪ ɑːn/", "uk": "/traɪ ɒn/", "ex": "She's trying on some clothes.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-13-adjust", "deck": "b1", "w": "adjust", "pos": "v.", "vi": "chỉnh, điều chỉnh", "en": "to change something a little so it is better", "us": "/əˈdʒʌst/", "uk": "/əˈdʒʌst/", "ex": "She's adjusting her glasses.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-14-button-up", "deck": "b1", "w": "button up", "pos": "phr. v.", "vi": "cài cúc áo", "en": "to close a piece of clothing with buttons", "us": "/ˈbʌtn ʌp/", "uk": "/ˈbʌtn ʌp/", "ex": "He's buttoning up his uniform.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-15-fold-your-arms", "deck": "b1", "w": "fold your arms", "pos": "phr.", "vi": "khoanh tay", "en": "to cross your arms over your chest", "us": "/foʊld jər ɑːrmz/", "uk": "/fəʊld jər ɑːmz/", "ex": "The man is folding his arms.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-16-railing", "deck": "b1", "w": "railing", "pos": "n.", "vi": "lan can, tay vịn", "en": "a fence made of metal or wooden bars", "us": "/ˈreɪlɪŋ/", "uk": "/ˈreɪlɪŋ/", "ex": "She's holding onto the railing.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-17-lean-toward", "deck": "b1", "w": "lean toward", "pos": "v.", "vi": "nghiêng người về phía", "en": "to bend your body in one direction", "us": "/liːn təˈwɔːrd/", "uk": "/liːn təˈwɔːd/", "ex": "He's leaning toward the display.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-18-display", "deck": "b1", "w": "display", "pos": "n.", "vi": "kệ / quầy trưng bày", "en": "a group of things arranged for people to look at", "us": "/dɪˈspleɪ/", "uk": "/dɪˈspleɪ/", "ex": "A woman is looking at a display of shoes.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-19-remove", "deck": "b1", "w": "remove", "pos": "v.", "vi": "tháo ra, cởi ra, dời đi", "en": "to take something off or away", "us": "/rɪˈmuːv/", "uk": "/rɪˈmuːv/", "ex": "She's removing her headset.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b1-20-lap", "deck": "b1", "w": "lap", "pos": "n.", "vi": "lòng (phần đùi khi ngồi)", "en": "the top part of your legs when you sit down", "us": "/læp/", "uk": "/læp/", "ex": "She's resting the bag on her lap.", "dir": "../buoi-01/pre-vocab/audio/"}, {"id": "b2-01-arranged-in-a-row", "deck": "b2", "w": "arranged in a row", "pos": "phr.", "vi": "được xếp thành hàng", "en": "put neatly in a straight line", "us": "/əˈreɪndʒd ɪn ə roʊ/", "uk": "/əˈreɪndʒd ɪn ə rəʊ/", "ex": "The chairs are arranged in a row.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-02-lined-up", "deck": "b2", "w": "lined up", "pos": "phr.", "vi": "được xếp hàng ngay ngắn", "en": "placed one next to or behind another", "us": "/laɪnd ʌp/", "uk": "/laɪnd ʌp/", "ex": "Some cars are lined up along the street.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-03-piled-up", "deck": "b2", "w": "piled up", "pos": "phr.", "vi": "được chất đống", "en": "put one on top of another in a big heap", "us": "/paɪld ʌp/", "uk": "/paɪld ʌp/", "ex": "Boxes have been piled up in the corner.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-04-stacked", "deck": "b2", "w": "stacked", "pos": "adj.", "vi": "được xếp chồng (gọn gàng)", "en": "put neatly one on top of another", "us": "/stækt/", "uk": "/stækt/", "ex": "Some books are stacked on the table.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-05-placed-next-to", "deck": "b2", "w": "placed next to", "pos": "phr.", "vi": "được đặt cạnh", "en": "put in a position beside something", "us": "/pleɪst nekst tuː/", "uk": "/pleɪst nekst tuː/", "ex": "A lamp has been placed next to the bed.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-06-attached-to", "deck": "b2", "w": "attached to", "pos": "phr.", "vi": "được gắn vào", "en": "fixed or joined to something", "us": "/əˈtætʃt tuː/", "uk": "/əˈtætʃt tuː/", "ex": "A sign is attached to the wall.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-07-covered-with", "deck": "b2", "w": "covered with", "pos": "phr.", "vi": "được phủ bằng", "en": "having something all over its surface", "us": "/ˈkʌvərd wɪð/", "uk": "/ˈkʌvəd wɪð/", "ex": "The ground is covered with leaves.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-08-left-open", "deck": "b2", "w": "left open", "pos": "phr.", "vi": "bị để mở", "en": "not closed after someone used it", "us": "/left ˈoʊpən/", "uk": "/left ˈəʊpən/", "ex": "The door has been left open.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-09-loaded-onto", "deck": "b2", "w": "loaded onto", "pos": "phr.", "vi": "được chất lên (xe)", "en": "put onto a vehicle to be carried", "us": "/ˈloʊdɪd ˈɑːntuː/", "uk": "/ˈləʊdɪd ˈɒntuː/", "ex": "Some boxes are being loaded onto a truck.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-10-parked", "deck": "b2", "w": "parked", "pos": "adj.", "vi": "được đỗ", "en": "left in one place for a time (car, bike)", "us": "/pɑːrkt/", "uk": "/pɑːkt/", "ex": "Some bicycles are parked in a line.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-11-tied-up", "deck": "b2", "w": "tied up", "pos": "phr.", "vi": "được buộc, neo lại", "en": "fastened with a rope (often a boat)", "us": "/taɪd ʌp/", "uk": "/taɪd ʌp/", "ex": "A boat is tied up at the dock.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-12-set-the-table", "deck": "b2", "w": "set the table", "pos": "phr.", "vi": "bày bàn ăn", "en": "put plates, knives and forks on a table for a meal", "us": "/set ðə ˈteɪbl/", "uk": "/set ðə ˈteɪbl/", "ex": "The table has been set for dinner.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-13-float", "deck": "b2", "w": "float", "pos": "v.", "vi": "nổi, trôi bồng bềnh", "en": "to stay on the top of water", "us": "/floʊt/", "uk": "/fləʊt/", "ex": "Some boats are floating on the water.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-14-overlook", "deck": "b2", "w": "overlook", "pos": "v.", "vi": "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót", "en": "to have a view of a place from above", "us": "/ˌoʊvərˈlʊk/", "uk": "/ˌəʊvəˈlʊk/", "ex": "The house overlooks the lake.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-15-reflected-in", "deck": "b2", "w": "reflected in", "pos": "phr.", "vi": "được phản chiếu trên", "en": "shown as a picture on water or in a mirror", "us": "/rɪˈflektɪd ɪn/", "uk": "/rɪˈflektɪd ɪn/", "ex": "The trees are reflected in the water.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-16-surrounded-by", "deck": "b2", "w": "surrounded by", "pos": "phr.", "vi": "được bao quanh bởi", "en": "having things all around it", "us": "/səˈraʊndɪd baɪ/", "uk": "/səˈraʊndɪd baɪ/", "ex": "The house is surrounded by trees.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-17-deserted", "deck": "b2", "w": "deserted", "pos": "adj.", "vi": "vắng tanh, không một bóng người", "en": "empty, with no people", "us": "/dɪˈzɜːrtɪd/", "uk": "/dɪˈzɜːtɪd/", "ex": "The beach is deserted.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-18-extend-across", "deck": "b2", "w": "extend across", "pos": "v.", "vi": "trải dài ngang qua, bắc ngang", "en": "to reach from one side to the other", "us": "/ɪkˈstend əˈkrɔːs/", "uk": "/ɪkˈstend əˈkrɒs/", "ex": "A bridge extends across the river.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-19-pathway", "deck": "b2", "w": "pathway", "pos": "n.", "vi": "lối đi, đường mòn", "en": "a narrow way for people to walk on", "us": "/ˈpæθweɪ/", "uk": "/ˈpɑːθweɪ/", "ex": "A pathway runs between the trees.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b2-20-shore", "deck": "b2", "w": "shore", "pos": "n.", "vi": "bờ (biển, hồ)", "en": "the land along the edge of the sea or a lake", "us": "/ʃɔːr/", "uk": "/ʃɔː/", "ex": "Waves are crashing on the shore.", "dir": "../buoi-02/pre-vocab/audio/"}, {"id": "b3-01-supervisor", "deck": "b3", "w": "supervisor", "pos": "n.", "vi": "người giám sát, quản lý trực tiếp", "en": "the person who manages a group of workers", "us": "/ˈsuːpərvaɪzər/", "uk": "/ˈsuːpəvaɪzə/", "ex": "My supervisor approved the plan.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-02-receptionist", "deck": "b3", "w": "receptionist", "pos": "n.", "vi": "lễ tân", "en": "the person at the front desk who welcomes visitors", "us": "/rɪˈsepʃənɪst/", "uk": "/rɪˈsepʃənɪst/", "ex": "Please leave the package with the receptionist.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-03-representative", "deck": "b3", "w": "representative", "pos": "n.", "vi": "người đại diện, nhân viên (bán hàng, CSKH)", "en": "a person who speaks or acts for a company", "us": "/ˌreprɪˈzentətɪv/", "uk": "/ˌreprɪˈzentətɪv/", "ex": "A sales representative will call you back.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-04-vice-president", "deck": "b3", "w": "vice president", "pos": "n.", "vi": "phó chủ tịch, phó giám đốc", "en": "the person with the second highest position in a company", "us": "/ˌvaɪs ˈprezɪdənt/", "uk": "/ˌvaɪs ˈprezɪdənt/", "ex": "The vice president is in charge of the new branch.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-05-board-of-directors", "deck": "b3", "w": "board of directors", "pos": "n.", "vi": "hội đồng quản trị", "en": "the group of people who make big decisions for a company", "us": "/bɔːrd əv dəˈrektərz/", "uk": "/bɔːd əv daɪˈrektəz/", "ex": "The board of directors will decide next week.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-06-personnel", "deck": "b3", "w": "personnel", "pos": "n.", "vi": "phòng nhân sự; nhân viên", "en": "the department that hires and looks after workers", "us": "/ˌpɜːrsəˈnel/", "uk": "/ˌpɜːsəˈnel/", "ex": "It was Elaine from personnel.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-07-human-resources", "deck": "b3", "w": "human resources", "pos": "n.", "vi": "bộ phận nhân sự (HR)", "en": "the department that deals with hiring and training staff", "us": "/ˌhjuːmən ˈriːsɔːrsɪz/", "uk": "/ˌhjuːmən rɪˈzɔːsɪz/", "ex": "Ask someone in human resources.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-08-payroll-department", "deck": "b3", "w": "payroll department", "pos": "n.", "vi": "phòng tính lương", "en": "the office that pays workers their salaries", "us": "/ˈpeɪroʊl dɪˈpɑːrtmənt/", "uk": "/ˈpeɪrəʊl dɪˈpɑːtmənt/", "ex": "The payroll department handles our salaries.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-09-purchasing-department", "deck": "b3", "w": "purchasing department", "pos": "n.", "vi": "phòng thu mua", "en": "the office that buys supplies for a company", "us": "/ˈpɜːrtʃəsɪŋ dɪˈpɑːrtmənt/", "uk": "/ˈpɜːtʃəsɪŋ dɪˈpɑːtmənt/", "ex": "The purchasing department orders all the paper.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-10-be-in-charge-of", "deck": "b3", "w": "be in charge of", "pos": "phr.", "vi": "phụ trách, chịu trách nhiệm", "en": "to be the person who controls or manages something", "us": "/bi ɪn tʃɑːrdʒ əv/", "uk": "/bi ɪn tʃɑːdʒ əv/", "ex": "Ms. Lee is in charge of the project.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-11-be-responsible-for", "deck": "b3", "w": "be responsible for", "pos": "phr.", "vi": "chịu trách nhiệm về", "en": "to have the job of doing or caring for something", "us": "/bi rɪˈspɑːnsəbl fər/", "uk": "/bi rɪˈspɒnsəbl fə/", "ex": "Mr. Kim is responsible for training new staff.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-12-consult", "deck": "b3", "w": "consult", "pos": "v.", "vi": "hỏi ý kiến, tham khảo", "en": "to ask someone for advice or information", "us": "/kənˈsʌlt/", "uk": "/kənˈsʌlt/", "ex": "The supervisor should be consulted.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-13-headquarters", "deck": "b3", "w": "headquarters", "pos": "n.", "vi": "trụ sở chính", "en": "the main office of a company", "us": "/ˈhedkwɔːrtərz/", "uk": "/ˌhedˈkwɔːtəz/", "ex": "Someone from the headquarters.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-14-branch", "deck": "b3", "w": "branch", "pos": "n.", "vi": "chi nhánh", "en": "one office or shop of a larger company", "us": "/bræntʃ/", "uk": "/brɑːntʃ/", "ex": "At our Middleburgh branch.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-15-file-cabinet", "deck": "b3", "w": "file cabinet", "pos": "n.", "vi": "tủ đựng hồ sơ", "en": "a piece of office furniture with drawers for papers", "us": "/ˈfaɪl ˌkæbɪnət/", "uk": "/ˈfaɪl ˌkæbɪnət/", "ex": "It's in the file cabinet.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-16-drawer", "deck": "b3", "w": "drawer", "pos": "n.", "vi": "ngăn kéo", "en": "a box in a desk or cabinet that slides in and out", "us": "/drɔːr/", "uk": "/drɔː/", "ex": "They are in the bottom drawer.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-17-front-counter", "deck": "b3", "w": "front counter", "pos": "n.", "vi": "quầy phía trước (quầy tiếp khách)", "en": "the long table near the entrance where you get service", "us": "/frʌnt ˈkaʊntər/", "uk": "/frʌnt ˈkaʊntə/", "ex": "Please wait at the front counter.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-18-around-the-corner", "deck": "b3", "w": "around the corner", "pos": "phr.", "vi": "ngay góc đường, rất gần", "en": "very near, just after you turn at the end of the street", "us": "/əˈraʊnd ðə ˈkɔːrnər/", "uk": "/əˈraʊnd ðə ˈkɔːnə/", "ex": "There's a bank around the corner.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-19-across-the-street", "deck": "b3", "w": "across the street", "pos": "phr.", "vi": "bên kia đường", "en": "on the other side of the road", "us": "/əˈkrɔːs ðə striːt/", "uk": "/əˈkrɒs ðə striːt/", "ex": "The post office is across the street.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b3-20-opposite", "deck": "b3", "w": "opposite", "pos": "prep.", "vi": "đối diện", "en": "facing something, on the other side", "us": "/ˈɑːpəzɪt/", "uk": "/ˈɒpəzɪt/", "ex": "The café is opposite the building.", "dir": "../buoi-03/pre-vocab/audio/"}, {"id": "b4-01-due", "deck": "b4", "w": "due", "pos": "adj.", "vi": "đến hạn, phải nộp", "en": "expected to be finished, paid or to arrive at a certain time", "us": "/duː/", "uk": "/djuː/", "ex": "The report is due on Friday.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-02-deadline", "deck": "b4", "w": "deadline", "pos": "n.", "vi": "hạn chót", "en": "the last time or day to finish something", "us": "/ˈdedlaɪn/", "uk": "/ˈdedlaɪn/", "ex": "We have to meet the deadline.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-03-not-until", "deck": "b4", "w": "not until", "pos": "phr.", "vi": "phải đến … mới", "en": "not before a certain time", "us": "/nɑːt ənˈtɪl/", "uk": "/nɒt ənˈtɪl/", "ex": "Not until next Wednesday.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-04-a-couple-of-weeks-ago", "deck": "b4", "w": "a couple of weeks ago", "pos": "phr.", "vi": "cách đây vài tuần", "en": "about two weeks before now", "us": "/ə ˈkʌpl əv wiːks əˈɡoʊ/", "uk": "/ə ˈkʌpl əv wiːks əˈɡəʊ/", "ex": "He quit a couple of weeks ago.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-05-sometime-next-week", "deck": "b4", "w": "sometime next week", "pos": "phr.", "vi": "khoảng tuần sau (chưa rõ ngày)", "en": "at some time next week, the exact day is not known", "us": "/ˈsʌmtaɪm nekst wiːk/", "uk": "/ˈsʌmtaɪm nekst wiːk/", "ex": "The meeting will be held sometime next week.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-06-by-the-end-of-the-week", "deck": "b4", "w": "by the end of the week", "pos": "phr.", "vi": "trước cuối tuần", "en": "before the last day of this week", "us": "/baɪ ði end əv ðə wiːk/", "uk": "/baɪ ði end əv ðə wiːk/", "ex": "Please send it by the end of the week.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-07-reschedule", "deck": "b4", "w": "reschedule", "pos": "v.", "vi": "dời lịch, đổi lịch", "en": "to change the time of a planned event", "us": "/ˌriːˈskedʒuːl/", "uk": "/ˌriːˈʃedjuːl/", "ex": "I want to reschedule my appointment.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-08-appointment", "deck": "b4", "w": "appointment", "pos": "n.", "vi": "cuộc hẹn", "en": "a planned meeting at a fixed time", "us": "/əˈpɔɪntmənt/", "uk": "/əˈpɔɪntmənt/", "ex": "I have a dentist's appointment at three.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-09-launch", "deck": "b4", "w": "launch", "pos": "v.", "vi": "ra mắt, khởi động (dự án)", "en": "to start something new or sell a new product", "us": "/lɔːntʃ/", "uk": "/lɔːntʃ/", "ex": "We'll launch the new product next month.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-10-quit", "deck": "b4", "w": "quit", "pos": "v.", "vi": "nghỉ việc, bỏ việc", "en": "to leave your job", "us": "/kwɪt/", "uk": "/kwɪt/", "ex": "When did Mark quit his job?", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-11-resign", "deck": "b4", "w": "resign", "pos": "v.", "vi": "từ chức", "en": "to officially leave your job", "us": "/rɪˈzaɪn/", "uk": "/rɪˈzaɪn/", "ex": "He'll resign next month.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-12-contract", "deck": "b4", "w": "contract", "pos": "n.", "vi": "hợp đồng", "en": "a written legal agreement", "us": "/ˈkɑːntrækt/", "uk": "/ˈkɒntrækt/", "ex": "We can't break our contract.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-13-outlet", "deck": "b4", "w": "outlet", "pos": "n.", "vi": "ổ cắm điện", "en": "the place on a wall where you plug in electric things", "us": "/ˈaʊtlet/", "uk": "/ˈaʊtlet/", "ex": "It's the outlet over there.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-14-improvement", "deck": "b4", "w": "improvement", "pos": "n.", "vi": "sự cải thiện, tiến bộ", "en": "a change that makes something better", "us": "/ɪmˈpruːvmənt/", "uk": "/ɪmˈpruːvmənt/", "ex": "It's a big improvement over the old one.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-15-time-difference", "deck": "b4", "w": "time difference", "pos": "n.", "vi": "chênh lệch múi giờ", "en": "the number of hours between two time zones", "us": "/taɪm ˈdɪfrəns/", "uk": "/taɪm ˈdɪfrəns/", "ex": "The time difference is eight hours.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-16-fill-out", "deck": "b4", "w": "fill out", "pos": "phr. v.", "vi": "điền (đơn, mẫu)", "en": "to write the information needed on a form", "us": "/fɪl aʊt/", "uk": "/fɪl aʊt/", "ex": "Please fill out this form.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-17-form", "deck": "b4", "w": "form", "pos": "n.", "vi": "mẫu đơn", "en": "a paper with spaces for you to write information", "us": "/fɔːrm/", "uk": "/fɔːm/", "ex": "Which form do I have to fill out?", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-18-newsletter", "deck": "b4", "w": "newsletter", "pos": "n.", "vi": "bản tin", "en": "a short report sent regularly to members or staff", "us": "/ˈnuːzletər/", "uk": "/ˈnjuːzletə/", "ex": "The next newsletter will be delivered on Monday.", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-19-edition", "deck": "b4", "w": "edition", "pos": "n.", "vi": "số, ấn bản", "en": "one printing or version of a magazine or book", "us": "/ɪˈdɪʃn/", "uk": "/ɪˈdɪʃn/", "ex": "When will the next edition come out?", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b4-20-power-source", "deck": "b4", "w": "power source", "pos": "n.", "vi": "nguồn điện", "en": "where a machine gets its electricity", "us": "/ˈpaʊər sɔːrs/", "uk": "/ˈpaʊə sɔːs/", "ex": "What is the power source for this computer?", "dir": "../buoi-04/pre-vocab/audio/"}, {"id": "b5-01-i-have-no-idea", "deck": "b5", "w": "I have no idea", "pos": "phr.", "vi": "tôi hoàn toàn không biết", "en": "I don't know at all", "us": "/aɪ hæv noʊ aɪˈdiːə/", "uk": "/aɪ hæv nəʊ aɪˈdɪə/", "ex": "I have no idea where he went.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-02-not-that-i-m-aware-of", "deck": "b5", "w": "not that I'm aware of", "pos": "phr.", "vi": "theo tôi biết thì không", "en": "I don't think so, as far as I know", "us": "/nɑːt ðæt aɪm əˈwer əv/", "uk": "/nɒt ðæt aɪm əˈweər əv/", "ex": "Not that I'm aware of, but I'll ask the manager.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-03-it-hasn-t-been-decided-yet", "deck": "b5", "w": "it hasn't been decided yet", "pos": "phr.", "vi": "việc đó chưa được quyết định", "en": "nobody has made a decision", "us": "/ɪt ˈhæznt bɪn dɪˈsaɪdɪd jet/", "uk": "/ɪt ˈhæznt biːn dɪˈsaɪdɪd jet/", "ex": "The date for the event hasn't been decided yet.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-04-it-depends-on", "deck": "b5", "w": "it depends on", "pos": "phr.", "vi": "còn tuỳ vào", "en": "the answer changes because of something else", "us": "/ɪt dɪˈpendz ɑːn/", "uk": "/ɪt dɪˈpendz ɒn/", "ex": "It depends on the weather.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-05-it-s-up-to-you", "deck": "b5", "w": "it's up to you", "pos": "phr.", "vi": "tuỳ bạn", "en": "you can decide", "us": "/ɪts ʌp tə juː/", "uk": "/ɪts ʌp tə juː/", "ex": "It's up to you to choose the hotel.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-06-i-ll-have-to-check", "deck": "b5", "w": "I'll have to check", "pos": "phr.", "vi": "để tôi kiểm tra lại đã", "en": "I need to find out first", "us": "/aɪl hæv tə tʃek/", "uk": "/aɪl hæv tə tʃek/", "ex": "I'll have to check the schedule.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-07-i-wish-i-knew", "deck": "b5", "w": "I wish I knew", "pos": "phr.", "vi": "ước gì tôi biết (= tôi không biết)", "en": "I really don't know", "us": "/aɪ wɪʃ aɪ nuː/", "uk": "/aɪ wɪʃ aɪ njuː/", "ex": "I wish I knew the answer.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-08-halt", "deck": "b5", "w": "halt", "pos": "v.", "vi": "tạm dừng, đình chỉ", "en": "to stop something", "us": "/hɔːlt/", "uk": "/hɔːlt/", "ex": "Production was halted for a week.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-09-delay", "deck": "b5", "w": "delay", "pos": "v.", "vi": "hoãn, làm chậm trễ", "en": "to make something happen later than planned", "us": "/dɪˈleɪ/", "uk": "/dɪˈleɪ/", "ex": "The flight has been delayed.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-10-get-stuck-in-traffic", "deck": "b5", "w": "get stuck in traffic", "pos": "phr.", "vi": "bị kẹt xe", "en": "to be in a car that cannot move because of too many cars", "us": "/ɡet stʌk ɪn ˈtræfɪk/", "uk": "/ɡet stʌk ɪn ˈtræfɪk/", "ex": "I got stuck in traffic.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-11-revision", "deck": "b5", "w": "revision", "pos": "n.", "vi": "sự chỉnh sửa", "en": "a change made to correct or improve something", "us": "/rɪˈvɪʒn/", "uk": "/rɪˈvɪʒn/", "ex": "Some revisions have to be made.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-12-forward", "deck": "b5", "w": "forward", "pos": "v.", "vi": "chuyển tiếp", "en": "to send a letter or e-mail you received to someone else", "us": "/ˈfɔːrwərd/", "uk": "/ˈfɔːwəd/", "ex": "Please forward this e-mail to Mr. Dall.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-13-relocate", "deck": "b5", "w": "relocate", "pos": "v.", "vi": "chuyển địa điểm", "en": "to move to a new place", "us": "/ˌriːˈloʊkeɪt/", "uk": "/ˌriːləʊˈkeɪt/", "ex": "Why did the company relocate?", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-14-access", "deck": "b5", "w": "access", "pos": "n.", "vi": "quyền ra vào, quyền truy cập", "en": "the right or way to enter a place or use something", "us": "/ˈækses/", "uk": "/ˈækses/", "ex": "How can I get access to this room?", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-15-shipment", "deck": "b5", "w": "shipment", "pos": "n.", "vi": "lô hàng", "en": "goods that are sent together", "us": "/ˈʃɪpmənt/", "uk": "/ˈʃɪpmənt/", "ex": "Why was the shipment halted?", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-16-presentation", "deck": "b5", "w": "presentation", "pos": "n.", "vi": "bài thuyết trình", "en": "a talk that gives information to a group", "us": "/ˌpriːzenˈteɪʃn/", "uk": "/ˌpreznˈteɪʃn/", "ex": "How was the presentation?", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-17-be-concerned-about", "deck": "b5", "w": "be concerned about", "pos": "phr.", "vi": "lo lắng về", "en": "to be worried about", "us": "/bi kənˈsɜːrnd əˈbaʊt/", "uk": "/bi kənˈsɜːnd əˈbaʊt/", "ex": "He's concerned about the board meeting.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-18-take-care-of", "deck": "b5", "w": "take care of", "pos": "phr.", "vi": "lo liệu, xử lý", "en": "to deal with something or look after someone", "us": "/teɪk ker əv/", "uk": "/teɪk keər əv/", "ex": "I'll take care of it later.", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-19-available", "deck": "b5", "w": "available", "pos": "adj.", "vi": "còn trống, có sẵn", "en": "free to be used or bought; not busy", "us": "/əˈveɪləbl/", "uk": "/əˈveɪləbl/", "ex": "Is the position still available?", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "b5-20-proposal", "deck": "b5", "w": "proposal", "pos": "n.", "vi": "bản đề xuất", "en": "a plan or idea that is suggested", "us": "/prəˈpoʊzl/", "uk": "/prəˈpəʊzl/", "ex": "Is your company likely to accept the proposal?", "dir": "../buoi-05/pre-vocab/audio/"}, {"id": "ngsl-107-company", "deck": "ngsl", "w": "company", "pos": "n.", "vi": "công ty"}, {"id": "ngsl-110-show", "deck": "ngsl", "w": "show", "pos": "v./n.", "vi": "cho thấy, trình chiếu · buổi trình diễn"}, {"id": "ngsl-113-change", "deck": "ngsl", "w": "change", "pos": "v./n.", "vi": "thay đổi · sự thay đổi; tiền thối lại"}, {"id": "ngsl-114-place", "deck": "ngsl", "w": "place", "pos": "v./n.", "vi": "đặt, để (place an order: đặt hàng) · nơi chốn"}, {"id": "ngsl-120-problem", "deck": "ngsl", "w": "problem", "pos": "n.", "vi": "vấn đề, sự cố"}, {"id": "ngsl-126-leave", "deck": "ngsl", "w": "leave", "pos": "v.", "vi": "rời đi; để lại (leave a message)"}, {"id": "ngsl-127-number", "deck": "ngsl", "w": "number", "pos": "n.", "vi": "số, con số; số điện thoại"}, {"id": "ngsl-130-part", "deck": "ngsl", "w": "part", "pos": "n.", "vi": "phần; linh kiện, phụ tùng"}, {"id": "ngsl-131-point", "deck": "ngsl", "w": "point", "pos": "n./v.", "vi": "điểm, ý chính · chỉ tay (point at)"}, {"id": "ngsl-135-meet", "deck": "ngsl", "w": "meet", "pos": "v.", "vi": "gặp; đáp ứng (meet the deadline)"}, {"id": "ngsl-141-become", "deck": "ngsl", "w": "become", "pos": "v.", "vi": "trở thành"}, {"id": "ngsl-142-interest", "deck": "ngsl", "w": "interest", "pos": "n.", "vi": "sự quan tâm; lãi suất (interest rate)"}, {"id": "ngsl-147-late", "deck": "ngsl", "w": "late", "pos": "adj.", "vi": "muộn, trễ"}, {"id": "ngsl-152-end", "deck": "ngsl", "w": "end", "pos": "n./v.", "vi": "phần cuối · kết thúc"}, {"id": "ngsl-163-include", "deck": "ngsl", "w": "include", "pos": "v.", "vi": "bao gồm"}, {"id": "ngsl-164-course", "deck": "ngsl", "w": "course", "pos": "n.", "vi": "khoá học; món (main course: món chính)"}, {"id": "ngsl-166-report", "deck": "ngsl", "w": "report", "pos": "n./v.", "vi": "báo cáo · trình báo"}, {"id": "ngsl-167-group", "deck": "ngsl", "w": "group", "pos": "n.", "vi": "nhóm, đoàn"}, {"id": "ngsl-168-case", "deck": "ngsl", "w": "case", "pos": "n.", "vi": "trường hợp; vụ việc; hộp đựng"}, {"id": "ngsl-173-seem", "deck": "ngsl", "w": "seem", "pos": "v.", "vi": "dường như, có vẻ"}, {"id": "ngsl-177-keep", "deck": "ngsl", "w": "keep", "pos": "v.", "vi": "giữ; tiếp tục (keep working)"}, {"id": "ngsl-179-system", "deck": "ngsl", "w": "system", "pos": "n.", "vi": "hệ thống"}, {"id": "ngsl-185-set", "deck": "ngsl", "w": "set", "pos": "v./n.", "vi": "đặt, sắp xếp (set up: thiết lập) · bộ"}, {"id": "ngsl-188-follow", "deck": "ngsl", "w": "follow", "pos": "v.", "vi": "đi theo; làm theo (follow the instructions)"}, {"id": "ngsl-190-important", "deck": "ngsl", "w": "important", "pos": "adj.", "vi": "quan trọng"}, {"id": "ngsl-194-turn", "deck": "ngsl", "w": "turn", "pos": "v.", "vi": "xoay, rẽ; bật/tắt (turn on/off)"}, {"id": "ngsl-196-bring", "deck": "ngsl", "w": "bring", "pos": "v.", "vi": "mang theo, đem đến"}, {"id": "ngsl-197-early", "deck": "ngsl", "w": "early", "pos": "adj./adv.", "vi": "sớm"}, {"id": "ngsl-199-state", "deck": "ngsl", "w": "state", "pos": "n./v.", "vi": "bang · phát biểu, nêu rõ"}, {"id": "ngsl-200-move", "deck": "ngsl", "w": "move", "pos": "v.", "vi": "di chuyển; chuyển (nhà, văn phòng)"}, {"id": "ngsl-202-fact", "deck": "ngsl", "w": "fact", "pos": "n.", "vi": "sự thật, thực tế"}, {"id": "ngsl-204-area", "deck": "ngsl", "w": "area", "pos": "n.", "vi": "khu vực; lĩnh vực"}, {"id": "ngsl-205-provide", "deck": "ngsl", "w": "provide", "pos": "v.", "vi": "cung cấp"}, {"id": "ngsl-210-large", "deck": "ngsl", "w": "large", "pos": "adj.", "vi": "lớn, rộng"}, {"id": "ngsl-211-business", "deck": "ngsl", "w": "business", "pos": "n.", "vi": "kinh doanh; doanh nghiệp"}, {"id": "ngsl-213-information", "deck": "ngsl", "w": "information", "pos": "n.", "vi": "thông tin"}, {"id": "ngsl-214-open", "deck": "ngsl", "w": "open", "pos": "v./adj.", "vi": "mở · đang mở cửa"}, {"id": "ngsl-215-order", "deck": "ngsl", "w": "order", "pos": "v./n.", "vi": "đặt hàng · đơn hàng; thứ tự"}, {"id": "ngsl-216-government", "deck": "ngsl", "w": "government", "pos": "n.", "vi": "chính phủ"}, {"id": "ngsl-218-issue", "deck": "ngsl", "w": "issue", "pos": "n./v.", "vi": "vấn đề; số (báo, tạp chí) · phát hành, cấp"}, {"id": "ngsl-219-market", "deck": "ngsl", "w": "market", "pos": "n.", "vi": "thị trường; chợ"}, {"id": "ngsl-220-pay", "deck": "ngsl", "w": "pay", "pos": "v./n.", "vi": "trả tiền · tiền lương"}, {"id": "ngsl-221-build", "deck": "ngsl", "w": "build", "pos": "v.", "vi": "xây dựng"}, {"id": "ngsl-222-hold", "deck": "ngsl", "w": "hold", "pos": "v.", "vi": "cầm, giữ; tổ chức (hold a meeting)"}, {"id": "ngsl-223-service", "deck": "ngsl", "w": "service", "pos": "n.", "vi": "dịch vụ; sự phục vụ"}, {"id": "ngsl-225-believe", "deck": "ngsl", "w": "believe", "pos": "v.", "vi": "tin, cho rằng"}, {"id": "ngsl-230-increase", "deck": "ngsl", "w": "increase", "pos": "v./n.", "vi": "tăng · sự gia tăng"}, {"id": "ngsl-231-job", "deck": "ngsl", "w": "job", "pos": "n.", "vi": "công việc, việc làm"}, {"id": "ngsl-232-plan", "deck": "ngsl", "w": "plan", "pos": "n./v.", "vi": "kế hoạch · lên kế hoạch"}, {"id": "ngsl-233-result", "deck": "ngsl", "w": "result", "pos": "n.", "vi": "kết quả"}, {"id": "ngsl-235-example", "deck": "ngsl", "w": "example", "pos": "n.", "vi": "ví dụ"}, {"id": "ngsl-236-happen", "deck": "ngsl", "w": "happen", "pos": "v.", "vi": "xảy ra"}, {"id": "ngsl-237-offer", "deck": "ngsl", "w": "offer", "pos": "v./n.", "vi": "đề nghị, cung cấp · lời đề nghị"}, {"id": "ngsl-239-close", "deck": "ngsl", "w": "close", "pos": "v./adj.", "vi": "đóng · gần"}, {"id": "ngsl-240-program", "deck": "ngsl", "w": "program", "pos": "n.", "vi": "chương trình"}, {"id": "ngsl-241-lead", "deck": "ngsl", "w": "lead", "pos": "v.", "vi": "dẫn dắt, lãnh đạo; dẫn đến"}, {"id": "ngsl-249-face", "deck": "ngsl", "w": "face", "pos": "v./n.", "vi": "đối mặt · khuôn mặt"}, {"id": "ngsl-251-idea", "deck": "ngsl", "w": "idea", "pos": "n.", "vi": "ý tưởng, ý kiến"}, {"id": "ngsl-252-cost", "deck": "ngsl", "w": "cost", "pos": "n./v.", "vi": "chi phí · có giá là"}, {"id": "ngsl-254-room", "deck": "ngsl", "w": "room", "pos": "n.", "vi": "phòng; chỗ trống (no room)"}, {"id": "ngsl-256-reason", "deck": "ngsl", "w": "reason", "pos": "n.", "vi": "lý do"}, {"id": "ngsl-258-spend", "deck": "ngsl", "w": "spend", "pos": "v.", "vi": "tiêu (tiền), dành (thời gian)"}, {"id": "ngsl-262-level", "deck": "ngsl", "w": "level", "pos": "n.", "vi": "mức độ, cấp độ; tầng"}, {"id": "ngsl-264-experience", "deck": "ngsl", "w": "experience", "pos": "n.", "vi": "kinh nghiệm, trải nghiệm"}, {"id": "ngsl-266-member", "deck": "ngsl", "w": "member", "pos": "n.", "vi": "thành viên, hội viên"}, {"id": "ngsl-271-able", "deck": "ngsl", "w": "able", "pos": "adj.", "vi": "có thể, có khả năng (be able to)"}, {"id": "ngsl-272-support", "deck": "ngsl", "w": "support", "pos": "v./n.", "vi": "hỗ trợ, ủng hộ · sự hỗ trợ"}, {"id": "ngsl-274-line", "deck": "ngsl", "w": "line", "pos": "n.", "vi": "hàng (người); đường dây; dòng"}, {"id": "ngsl-275-present", "deck": "ngsl", "w": "present", "pos": "v./adj.", "vi": "trình bày; tặng · có mặt; hiện tại"}, {"id": "ngsl-276-side", "deck": "ngsl", "w": "side", "pos": "n.", "vi": "bên, phía"}, {"id": "ngsl-279-sure", "deck": "ngsl", "w": "sure", "pos": "adj.", "vi": "chắc chắn"}, {"id": "ngsl-280-term", "deck": "ngsl", "w": "term", "pos": "n.", "vi": "điều khoản; thời hạn; thuật ngữ"}, {"id": "ngsl-283-low", "deck": "ngsl", "w": "low", "pos": "adj.", "vi": "thấp"}, {"id": "ngsl-286-process", "deck": "ngsl", "w": "process", "pos": "n./v.", "vi": "quy trình · xử lý"}, {"id": "ngsl-287-public", "deck": "ngsl", "w": "public", "pos": "adj./n.", "vi": "công cộng · công chúng"}, {"id": "ngsl-289-train", "deck": "ngsl", "w": "train", "pos": "v./n.", "vi": "đào tạo · tàu hoả"}, {"id": "ngsl-290-possible", "deck": "ngsl", "w": "possible", "pos": "adj.", "vi": "có thể (xảy ra)"}, {"id": "ngsl-293-view", "deck": "ngsl", "w": "view", "pos": "n./v.", "vi": "quang cảnh; quan điểm · xem"}, {"id": "ngsl-295-consider", "deck": "ngsl", "w": "consider", "pos": "v.", "vi": "cân nhắc, xem xét"}, {"id": "ngsl-296-price", "deck": "ngsl", "w": "price", "pos": "n.", "vi": "giá"}, {"id": "ngsl-298-hard", "deck": "ngsl", "w": "hard", "pos": "adj./adv.", "vi": "khó; cứng · chăm chỉ"}, {"id": "ngsl-299-party", "deck": "ngsl", "w": "party", "pos": "n.", "vi": "bữa tiệc; bên (trong hợp đồng)"}, {"id": "ngsl-300-local", "deck": "ngsl", "w": "local", "pos": "adj.", "vi": "địa phương, ở gần đây"}, {"id": "ngsl-301-control", "deck": "ngsl", "w": "control", "pos": "v./n.", "vi": "kiểm soát, điều khiển"}, {"id": "ngsl-303-concern", "deck": "ngsl", "w": "concern", "pos": "n./v.", "vi": "mối lo ngại · liên quan đến"}, {"id": "ngsl-304-product", "deck": "ngsl", "w": "product", "pos": "n.", "vi": "sản phẩm"}, {"id": "ngsl-305-lose", "deck": "ngsl", "w": "lose", "pos": "v.", "vi": "mất, đánh mất; thua"}, {"id": "ngsl-306-story", "deck": "ngsl", "w": "story", "pos": "n.", "vi": "câu chuyện; tầng (nhà)"}, {"id": "ngsl-308-continue", "deck": "ngsl", "w": "continue", "pos": "v.", "vi": "tiếp tục"}, {"id": "ngsl-309-stand", "deck": "ngsl", "w": "stand", "pos": "v.", "vi": "đứng; chịu đựng"}, {"id": "ngsl-312-rate", "deck": "ngsl", "w": "rate", "pos": "n.", "vi": "tỉ lệ; mức giá, giá cước"}, {"id": "ngsl-313-care", "deck": "ngsl", "w": "care", "pos": "n./v.", "vi": "sự chăm sóc · quan tâm (take care of)"}, {"id": "ngsl-314-expect", "deck": "ngsl", "w": "expect", "pos": "v.", "vi": "mong đợi, dự kiến"}, {"id": "ngsl-315-effect", "deck": "ngsl", "w": "effect", "pos": "n.", "vi": "ảnh hưởng, tác động; hiệu lực"}, {"id": "ngsl-316-sort", "deck": "ngsl", "w": "sort", "pos": "n./v.", "vi": "loại · phân loại"}, {"id": "ngsl-319-cause", "deck": "ngsl", "w": "cause", "pos": "v./n.", "vi": "gây ra · nguyên nhân"}, {"id": "ngsl-320-fall", "deck": "ngsl", "w": "fall", "pos": "v./n.", "vi": "rơi, giảm · mùa thu"}, {"id": "ngsl-321-deal", "deck": "ngsl", "w": "deal", "pos": "n./v.", "vi": "thoả thuận, giao dịch · giải quyết (deal with)"}, {"id": "ngsl-323-send", "deck": "ngsl", "w": "send", "pos": "v.", "vi": "gửi"}, {"id": "ngsl-324-allow", "deck": "ngsl", "w": "allow", "pos": "v.", "vi": "cho phép"}, {"id": "ngsl-327-base", "deck": "ngsl", "w": "base", "pos": "n./v.", "vi": "trụ sở, nền tảng · dựa trên (be based on)"}, {"id": "ngsl-329-suggest", "deck": "ngsl", "w": "suggest", "pos": "v.", "vi": "đề xuất, gợi ý"}, {"id": "ngsl-330-past", "deck": "ngsl", "w": "past", "pos": "adj./n.", "vi": "vừa qua · quá khứ"}, {"id": "ngsl-331-power", "deck": "ngsl", "w": "power", "pos": "n.", "vi": "điện, năng lượng; quyền lực"}, {"id": "ngsl-332-test", "deck": "ngsl", "w": "test", "pos": "n./v.", "vi": "bài kiểm tra · thử nghiệm"}, {"id": "ngsl-333-visit", "deck": "ngsl", "w": "visit", "pos": "v./n.", "vi": "thăm, ghé · chuyến thăm"}, {"id": "ngsl-334-center", "deck": "ngsl", "w": "center", "pos": "n.", "vi": "trung tâm"}, {"id": "ngsl-335-grow", "deck": "ngsl", "w": "grow", "pos": "v.", "vi": "phát triển, tăng trưởng; trồng"}, {"id": "ngsl-337-return", "deck": "ngsl", "w": "return", "pos": "v.", "vi": "quay lại; trả lại"}, {"id": "ngsl-340-matter", "deck": "ngsl", "w": "matter", "pos": "n./v.", "vi": "vấn đề · quan trọng (It doesn't matter)"}, {"id": "ngsl-341-mind", "deck": "ngsl", "w": "mind", "pos": "n./v.", "vi": "tâm trí · phiền (Do you mind...?)"}, {"id": "ngsl-342-value", "deck": "ngsl", "w": "value", "pos": "n./v.", "vi": "giá trị · coi trọng"}, {"id": "ngsl-343-office", "deck": "ngsl", "w": "office", "pos": "n.", "vi": "văn phòng"}, {"id": "ngsl-344-record", "deck": "ngsl", "w": "record", "pos": "n./v.", "vi": "hồ sơ; kỷ lục · ghi lại, thu âm"}, {"id": "ngsl-345-stay", "deck": "ngsl", "w": "stay", "pos": "v.", "vi": "ở lại, lưu trú"}, {"id": "ngsl-346-force", "deck": "ngsl", "w": "force", "pos": "v./n.", "vi": "buộc, ép · lực lượng"}, {"id": "ngsl-349-light", "deck": "ngsl", "w": "light", "pos": "n./adj.", "vi": "đèn, ánh sáng · nhẹ"}, {"id": "ngsl-350-develop", "deck": "ngsl", "w": "develop", "pos": "v.", "vi": "phát triển"}, {"id": "ngsl-353-share", "deck": "ngsl", "w": "share", "pos": "v./n.", "vi": "chia sẻ, dùng chung · cổ phần"}, {"id": "ngsl-357-figure", "deck": "ngsl", "w": "figure", "pos": "n./v.", "vi": "con số · tìm ra (figure out)"}, {"id": "ngsl-358-letter", "deck": "ngsl", "w": "letter", "pos": "n.", "vi": "thư; chữ cái"}, {"id": "ngsl-359-decide", "deck": "ngsl", "w": "decide", "pos": "v.", "vi": "quyết định"}, {"id": "ngsl-361-subject", "deck": "ngsl", "w": "subject", "pos": "n.", "vi": "chủ đề; môn học"}, {"id": "ngsl-363-development", "deck": "ngsl", "w": "development", "pos": "n.", "vi": "sự phát triển"}, {"id": "ngsl-368-break", "deck": "ngsl", "w": "break", "pos": "n./v.", "vi": "giờ nghỉ · làm vỡ, hỏng"}, {"id": "ngsl-369-clear", "deck": "ngsl", "w": "clear", "pos": "adj./v.", "vi": "rõ ràng · dọn dẹp"}, {"id": "ngsl-370-future", "deck": "ngsl", "w": "future", "pos": "n.", "vi": "tương lai"}, {"id": "ngsl-374-remain", "deck": "ngsl", "w": "remain", "pos": "v.", "vi": "vẫn còn, vẫn giữ"}, {"id": "ngsl-379-involve", "deck": "ngsl", "w": "involve", "pos": "v.", "vi": "liên quan, bao gồm"}, {"id": "ngsl-380-reach", "deck": "ngsl", "w": "reach", "pos": "v.", "vi": "đạt tới; liên lạc được (reach me at...)"}, {"id": "ngsl-381-social", "deck": "ngsl", "w": "social", "pos": "adj.", "vi": "thuộc xã hội"}, {"id": "ngsl-382-period", "deck": "ngsl", "w": "period", "pos": "n.", "vi": "giai đoạn, khoảng thời gian"}, {"id": "ngsl-384-note", "deck": "ngsl", "w": "note", "pos": "n./v.", "vi": "ghi chú · lưu ý"}, {"id": "ngsl-386-create", "deck": "ngsl", "w": "create", "pos": "v.", "vi": "tạo ra"}, {"id": "ngsl-387-drive", "deck": "ngsl", "w": "drive", "pos": "v.", "vi": "lái xe"}, {"id": "ngsl-389-type", "deck": "ngsl", "w": "type", "pos": "n./v.", "vi": "loại · đánh máy"}, {"id": "ngsl-395-free", "deck": "ngsl", "w": "free", "pos": "adj.", "vi": "miễn phí; rảnh"}, {"id": "ngsl-396-receive", "deck": "ngsl", "w": "receive", "pos": "v.", "vi": "nhận"}, {"id": "ngsl-398-sale", "deck": "ngsl", "w": "sale", "pos": "n.", "vi": "việc bán hàng; đợt giảm giá (on sale)"}, {"id": "ngsl-399-policy", "deck": "ngsl", "w": "policy", "pos": "n.", "vi": "chính sách"}, {"id": "ngsl-400-further", "deck": "ngsl", "w": "further", "pos": "adj.", "vi": "thêm, hơn nữa (further information)"}, {"id": "ngsl-402-require", "deck": "ngsl", "w": "require", "pos": "v.", "vi": "yêu cầu, đòi hỏi"}, {"id": "ngsl-404-general", "deck": "ngsl", "w": "general", "pos": "adj.", "vi": "chung, tổng quát (general manager)"}, {"id": "ngsl-405-appear", "deck": "ngsl", "w": "appear", "pos": "v.", "vi": "xuất hiện; có vẻ"}, {"id": "ngsl-407-team", "deck": "ngsl", "w": "team", "pos": "n.", "vi": "đội, nhóm"}, {"id": "ngsl-409-individual", "deck": "ngsl", "w": "individual", "pos": "n./adj.", "vi": "cá nhân · riêng lẻ"}, {"id": "ngsl-410-full", "deck": "ngsl", "w": "full", "pos": "adj.", "vi": "đầy; đầy đủ; kín chỗ"}, {"id": "ngsl-412-sense", "deck": "ngsl", "w": "sense", "pos": "n.", "vi": "cảm giác; ý nghĩa (make sense)"}, {"id": "ngsl-414-add", "deck": "ngsl", "w": "add", "pos": "v.", "vi": "thêm vào"}, {"id": "ngsl-415-rule", "deck": "ngsl", "w": "rule", "pos": "n.", "vi": "quy định, quy tắc"}, {"id": "ngsl-416-pass", "deck": "ngsl", "w": "pass", "pos": "v.", "vi": "đi ngang qua; vượt qua; chuyền"}, {"id": "ngsl-417-produce", "deck": "ngsl", "w": "produce", "pos": "v.", "vi": "sản xuất"}, {"id": "ngsl-418-sell", "deck": "ngsl", "w": "sell", "pos": "v.", "vi": "bán"}, {"id": "ngsl-420-agree", "deck": "ngsl", "w": "agree", "pos": "v.", "vi": "đồng ý"}, {"id": "ngsl-421-law", "deck": "ngsl", "w": "law", "pos": "n.", "vi": "luật"}, {"id": "ngsl-423-research", "deck": "ngsl", "w": "research", "pos": "n./v.", "vi": "nghiên cứu"}, {"id": "ngsl-424-cover", "deck": "ngsl", "w": "cover", "pos": "v.", "vi": "che phủ; chi trả (chi phí); đưa tin"}, {"id": "ngsl-425-paper", "deck": "ngsl", "w": "paper", "pos": "n.", "vi": "giấy; tờ báo; bài viết"}, {"id": "ngsl-426-position", "deck": "ngsl", "w": "position", "pos": "n.", "vi": "vị trí; chức vụ"}, {"id": "ngsl-430-situation", "deck": "ngsl", "w": "situation", "pos": "n.", "vi": "tình huống, tình hình"}, {"id": "ngsl-431-staff", "deck": "ngsl", "w": "staff", "pos": "n.", "vi": "nhân viên (toàn bộ)"}, {"id": "ngsl-432-activity", "deck": "ngsl", "w": "activity", "pos": "n.", "vi": "hoạt động"}, {"id": "ngsl-436-account", "deck": "ngsl", "w": "account", "pos": "n.", "vi": "tài khoản; khách hàng (doanh nghiệp)"}, {"id": "ngsl-437-shop", "deck": "ngsl", "w": "shop", "pos": "n./v.", "vi": "cửa hàng · mua sắm"}, {"id": "ngsl-438-major", "deck": "ngsl", "w": "major", "pos": "adj.", "vi": "lớn, chủ yếu"}, {"id": "ngsl-441-design", "deck": "ngsl", "w": "design", "pos": "v./n.", "vi": "thiết kế · bản thiết kế"}, {"id": "ngsl-442-event", "deck": "ngsl", "w": "event", "pos": "n.", "vi": "sự kiện"}, {"id": "ngsl-443-special", "deck": "ngsl", "w": "special", "pos": "adj.", "vi": "đặc biệt"}, {"id": "ngsl-445-condition", "deck": "ngsl", "w": "condition", "pos": "n.", "vi": "điều kiện; tình trạng"}, {"id": "ngsl-447-choose", "deck": "ngsl", "w": "choose", "pos": "v.", "vi": "chọn"}, {"id": "ngsl-449-decision", "deck": "ngsl", "w": "decision", "pos": "n.", "vi": "quyết định"}, {"id": "ngsl-451-certain", "deck": "ngsl", "w": "certain", "pos": "adj.", "vi": "chắc chắn; nhất định"}, {"id": "ngsl-453-main", "deck": "ngsl", "w": "main", "pos": "adj.", "vi": "chính"}, {"id": "ngsl-456-cut", "deck": "ngsl", "w": "cut", "pos": "v.", "vi": "cắt; cắt giảm (cut costs)"}, {"id": "ngsl-457-describe", "deck": "ngsl", "w": "describe", "pos": "v.", "vi": "mô tả"}, {"id": "ngsl-460-especially", "deck": "ngsl", "w": "especially", "pos": "adv.", "vi": "đặc biệt là"}, {"id": "ngsl-462-rise", "deck": "ngsl", "w": "rise", "pos": "v./n.", "vi": "tăng lên · sự tăng"}, {"id": "ngsl-465-community", "deck": "ngsl", "w": "community", "pos": "n.", "vi": "cộng đồng"}, {"id": "ngsl-467-particular", "deck": "ngsl", "w": "particular", "pos": "adj.", "vi": "cụ thể, riêng biệt"}, {"id": "ngsl-468-role", "deck": "ngsl", "w": "role", "pos": "n.", "vi": "vai trò"}, {"id": "ngsl-469-join", "deck": "ngsl", "w": "join", "pos": "v.", "vi": "tham gia, gia nhập"}, {"id": "ngsl-472-detail", "deck": "ngsl", "w": "detail", "pos": "n.", "vi": "chi tiết"}, {"id": "ngsl-473-difference", "deck": "ngsl", "w": "difference", "pos": "n.", "vi": "sự khác biệt"}, {"id": "ngsl-474-action", "deck": "ngsl", "w": "action", "pos": "n.", "vi": "hành động"}, {"id": "ngsl-475-health", "deck": "ngsl", "w": "health", "pos": "n.", "vi": "sức khoẻ"}, {"id": "ngsl-477-step", "deck": "ngsl", "w": "step", "pos": "n.", "vi": "bước; bậc thang"}, {"id": "ngsl-481-draw", "deck": "ngsl", "w": "draw", "pos": "v.", "vi": "vẽ; thu hút (draw attention)"}, {"id": "ngsl-483-date", "deck": "ngsl", "w": "date", "pos": "n.", "vi": "ngày tháng; hạn"}, {"id": "ngsl-484-practice", "deck": "ngsl", "w": "practice", "pos": "n./v.", "vi": "thông lệ; sự luyện tập · luyện tập"}, {"id": "ngsl-485-model", "deck": "ngsl", "w": "model", "pos": "n.", "vi": "mẫu (sản phẩm); người mẫu"}, {"id": "ngsl-486-raise", "deck": "ngsl", "w": "raise", "pos": "v.", "vi": "nâng lên; tăng (giá); quyên góp (raise money)"}, {"id": "ngsl-487-customer", "deck": "ngsl", "w": "customer", "pos": "n.", "vi": "khách hàng"}, {"id": "ngsl-488-front", "deck": "ngsl", "w": "front", "pos": "n.", "vi": "phía trước (in front of)"}, {"id": "ngsl-489-explain", "deck": "ngsl", "w": "explain", "pos": "v.", "vi": "giải thích"}, {"id": "ngsl-493-economic", "deck": "ngsl", "w": "economic", "pos": "adj.", "vi": "thuộc kinh tế"}, {"id": "ngsl-494-site", "deck": "ngsl", "w": "site", "pos": "n.", "vi": "địa điểm, công trường"}, {"id": "ngsl-495-approach", "deck": "ngsl", "w": "approach", "pos": "v./n.", "vi": "tiến lại gần · cách tiếp cận"}, {"id": "ngsl-497-land", "deck": "ngsl", "w": "land", "pos": "n./v.", "vi": "đất · hạ cánh"}, {"id": "ngsl-498-charge", "deck": "ngsl", "w": "charge", "pos": "v./n.", "vi": "tính phí · chi phí; phụ trách (in charge of)"}, {"id": "ngsl-499-finally", "deck": "ngsl", "w": "finally", "pos": "adv.", "vi": "cuối cùng"}, {"id": "ngsl-500-sign", "deck": "ngsl", "w": "sign", "pos": "v./n.", "vi": "ký · biển báo"}];
+const INTERVALS=[1,3,7,14];
+const KEY="toeic-leitner-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const icon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return dstr(new Date(y,m-1,d+n));};
+const vnDate=s=>{const [y,m,d]=s.split("-");return `${d}/${m}/${y}`;};
+const TODAY=dstr(new Date());
+const BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+
+let S;
+function blank(){return {name:"",perDay:15,voice:"us",decks:Object.fromEntries(DECKS.map(d=>[d.id,!!d.on])),cards:{},days:{}};}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||blank();}catch(e){S=blank();}
+  const b=blank(); for(const k in b) if(S[k]===undefined) S[k]=b[k];
+  for(const d of DECKS) if(S.decks[d.id]===undefined) S.decks[d.id]=!!d.on;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function day(){return S.days[TODAY]||(S.days[TODAY]={rev:0,ok:0,nw:0});}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200);}
+
+/* ---------- queue ---------- */
+function activeCards(){return CARDS.filter(c=>S.decks[c.deck]);}
+function dueList(){return activeCards().filter(c=>{const p=S.cards[c.id];return p&&p.box>0&&p.due<=TODAY;}).sort((a,b)=>S.cards[a.id].box-S.cards[b.id].box||S.cards[a.id].due.localeCompare(S.cards[b.id].due));}
+function newLeft(){return Math.max(0,S.perDay+bonus-day().nw);}
+function newList(){return activeCards().filter(c=>!S.cards[c.id]).slice(0,newLeft());}
+let bonus=0,Q=[],qi=0,qTotal=0,current=null,answered=false,requeued=new Set();
+function buildQueue(){Q=[...dueList().map(c=>c.id),...newList().map(c=>c.id)];qi=0;qTotal=Q.length;requeued=new Set();}
+
+/* ---------- audio ---------- */
+let player=new Audio(),playingBtn=null;
+function speakFallback(text,lang){try{const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function audioFor(c,kind){
+  if(c.deck==="ngsl") return kind==="w"?{src:`audio/${c.id}-uk.mp3`,lang:"en-GB",text:c.w}:null;
+  const v=S.voice; if(kind==="ex"&&!c.ex) return null;
+  return {src:`${c.dir}${c.id}-${kind}-${v}.mp3`,lang:v==="uk"?"en-GB":"en-US",text:kind==="w"?c.w:c.ex};
+}
+function play(c,kind,btn){
+  const a=audioFor(c,kind); if(!a) return;
+  if(playingBtn) playingBtn.classList.remove("playing");
+  player.pause(); player=new Audio(a.src); playingBtn=btn||null; if(btn) btn.classList.add("playing");
+  player.onended=()=>btn&&btn.classList.remove("playing");
+  player.onerror=()=>{btn&&btn.classList.remove("playing");speakFallback(a.text,a.lang);};
+  player.play().catch(()=>{btn&&btn.classList.remove("playing");speakFallback(a.text,a.lang);});
+}
+
+/* ---------- checking ---------- */
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,;:]+$/,"").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function hint(w){return w.split(" ").map(t=>t.replace(/[a-z]/gi,(ch,i)=>i===0?ch:"_")).join("   ");}
+
+/* ---------- render study ---------- */
+function deckName(id){const d=DECKS.find(x=>x.id===id);return d?d.short:id;}
+function renderStage(){
+  const st=$("#stage");
+  $("#qprog").textContent=qTotal?`${Math.min(qi,qTotal)} / ${qTotal} thẻ`:"";
+  $("#qbar").style.width=qTotal?(Math.min(qi,qTotal)/qTotal*100)+"%":"0";
+  if(qi>=Q.length){
+    const dd=day(); const anyActive=activeCards().length;
+    st.innerHTML=`<div class="empty"><b>${!anyActive?"Chưa chọn bộ thẻ nào":dd.rev?"Xong phiên hôm nay! 🎉":"Hôm nay không có thẻ nào cần ôn"}</b>${!anyActive?"Hãy tick ít nhất một bộ thẻ ở phía trên.":dd.rev?`Bạn đã ôn ${dd.rev} lượt, đúng ${dd.ok}. Ngày mai quay lại để giữ chuỗi ngày học.`:"Bạn đã học hết từ mới của hôm nay hoặc chưa có thẻ đến hạn."}
+      ${anyActive&&newLeftAll()>0&&newLeft()===0?`<div style="margin-top:14px"><button class="btn btn-ghost" id="moreBtn">Học thêm 5 từ mới</button></div>`:""}</div>`;
+    const mb=$("#moreBtn"); if(mb) mb.onclick=()=>{bonus=day().nw+5-S.perDay; buildQueue(); renderAll();};
+    return;
+  }
+  current=BYID[Q[qi]]; answered=false; const c=current; const p=S.cards[c.id];
+  const isNew=!p;
+  st.innerHTML=`<div class="fcard" id="fc">
+    <div class="fmeta"><span class="tag">${esc(deckName(c.deck))}</span><span class="tag y">${isNew?"Từ mới":"Hộp "+p.box}</span><span class="tag">${esc(c.pos||"")}</span></div>
+    <div><div class="prompt-vi">${esc(c.vi)}</div>${c.en?`<div class="prompt-en">${esc(c.en)}</div>`:""}</div>
+    <div class="hint" aria-label="gợi ý">${esc(hint(c.w))}</div>
+    <div class="answer-row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…"><button class="btn btn-blue" id="checkBtn">Kiểm tra</button></div>
+    <div class="reveal" id="reveal"></div>
+  </div>`;
+  const inp=$("#ans"); inp.focus({preventScroll:true});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();answered?next():check();}});
+  $("#checkBtn").onclick=check;
+}
+function newLeftAll(){return activeCards().filter(c=>!S.cards[c.id]).length;}
+function check(){
+  if(answered) return; const c=current; const raw=$("#ans").value; if(!raw.trim()){$("#ans").focus();return;}
+  const ok=norm(raw)===norm(c.w); const close=!ok&&c.w.length>=5&&lev(norm(raw),norm(c.w))===1;
+  answered=true; grade(c,ok); showReveal(c,ok,raw,close);
+}
+function grade(c,ok,undo){
+  const p=S.cards[c.id]||{box:0,due:TODAY,right:0,wrong:0,first:TODAY};
+  const wasNew=!S.cards[c.id]; const d=day();
+  if(!undo){ if(wasNew) d.nw++; if(!requeued.has(c.id)){d.rev++; if(ok) d.ok++;} }
+  p.prev={box:p.box,due:p.due,right:p.right,wrong:p.wrong};
+  if(ok){ if(!requeued.has(c.id)){p.box=Math.min(p.box+1,4);} p.right++; }
+  else { p.box=1; p.wrong++; }
+  p.due=addDays(TODAY,INTERVALS[p.box-1]); p.last=TODAY;
+  S.cards[c.id]=p; save();
+  if(!ok&&!requeued.has(c.id)){Q.push(c.id);requeued.add(c.id);qTotal++;}
+  renderStats();
+}
+function showReveal(c,ok,raw,close){
+  const fc=$("#fc"); fc.classList.add("done",ok?"right":"wrong");
+  $("#ans").disabled=true; $("#checkBtn").disabled=true;
+  const p=S.cards[c.id];
+  const ipa=c.us?`<div class="ipa"><em>US</em>${esc(c.us)} &nbsp; <em>UK</em>${esc(c.uk)}</div>`:"";
+  const move=ok?`Lên hộp ${p.box} · ôn lại sau ${INTERVALS[p.box-1]} ngày`:`Về hộp 1 · sẽ gặp lại cuối phiên và ngày mai`;
+  $("#reveal").innerHTML=`
+    <div class="verdict">${ok?"✓ Chính xác!":close?"✗ Gần đúng, sai một chữ cái":"✗ Chưa đúng"}</div>
+    ${ok?"":`<div class="you">Bạn gõ: <s>${esc(raw)}</s></div>`}
+    <div class="rword"><button class="play" id="pw" aria-label="Nghe từ">${icon}</button><div><div class="w">${esc(c.w)}</div>${ipa}</div></div>
+    ${c.ex?`<div class="rex"><button class="play sm" id="pe" aria-label="Nghe câu ví dụ">${icon}</button><div>${esc(c.ex)}</div></div>`:""}
+    <div class="next-row"><span class="boxmove" id="bm">${move}</span>
+      <span>${!ok&&close?`<button class="btn btn-ghost" id="typo">Tôi gõ nhầm, tính là đúng</button> `:""}<button class="btn btn-ok" id="nextBtn">Tiếp →</button></span></div>`;
+  $("#pw").onclick=e=>play(c,"w",e.currentTarget);
+  const pe=$("#pe"); if(pe) pe.onclick=e=>play(c,"ex",e.currentTarget);
+  $("#nextBtn").onclick=next; $("#nextBtn").focus({preventScroll:true});
+  const ty=$("#typo"); if(ty) ty.onclick=()=>{
+    const p=S.cards[c.id]; Object.assign(p,p.prev); const d=day(); d.ok++;
+    const i=Q.lastIndexOf(c.id); if(i>qi){Q.splice(i,1);qTotal--;} requeued.delete(c.id);
+    grade(c,true,true); fc.classList.remove("wrong"); fc.classList.add("right");
+    $(".verdict").textContent="✓ Tính là đúng"; $("#bm").textContent=`Lên hộp ${S.cards[c.id].box} · ôn lại sau ${INTERVALS[S.cards[c.id].box-1]} ngày`; ty.remove();
+  };
+  play(c,"w",$("#pw"));
+}
+function next(){qi++;renderStage();}
+
+/* ---------- stats ---------- */
+function streak(){let n=0,d=TODAY; if(!(S.days[d]&&S.days[d].rev)) d=addDays(d,-1);
+  while(S.days[d]&&S.days[d].rev){n++;d=addDays(d,-1);} return n;}
+function boxCounts(){const b=[0,0,0,0,0]; for(const c of activeCards()){const p=S.cards[c.id]; b[p?p.box:0]++;} return b;}
+function renderStats(){
+  const b=boxCounts(), tot=b.reduce((x,y)=>x+y,0)||1, d=day();
+  $("#sDue").textContent=dueList().length; $("#sNew").textContent=newLeft();
+  $("#sStreak").textContent=streak(); $("#sAcc").textContent=d.rev?Math.round(d.ok/d.rev*100)+"%":"–";
+  const names=["Chưa học","Hộp 1","Hộp 2","Hộp 3","Hộp 4"], info=["","1 ngày","3 ngày","7 ngày","14 ngày"];
+  $("#boxes").innerHTML=b.map((n,i)=>`<div class="box b${i}"><div class="bn">${names[i]}</div><div class="bc">${n}</div><div class="bi">${i?"ôn sau "+info[i]:"thẻ mới"}</div><div class="meter"><i style="width:${n/tot*100}%"></i></div></div>`).join("");
+  const miss=Object.entries(S.cards).filter(([id,p])=>p.wrong>0&&BYID[id]).sort((a,b)=>b[1].wrong-a[1].wrong||a[1].right-b[1].right).slice(0,10);
+  $("#miss").innerHTML=miss.length?miss.map(([id,p])=>`<li><span><b>${esc(BYID[id].w)}</b> <span class="vi">· ${esc(BYID[id].vi)}</span></span><span class="cnt">sai ${p.wrong} lần</span></li>`).join(""):`<li class="small">Chưa có từ nào bị sai.</li>`;
+  let cal="",max=1; const ds=[...Array(14)].map((_,i)=>addDays(TODAY,i-13)); ds.forEach(x=>{if(S.days[x]) max=Math.max(max,S.days[x].rev);});
+  for(const x of ds){const r=S.days[x]?S.days[x].rev:0; const l=r===0?"":r<max/3?"l1":r<max*2/3?"l2":"l3"; cal+=`<i class="${l}" title="${vnDate(x)}: ${r} lượt"></i>`;}
+  $("#cal").innerHTML=cal; $("#calFrom").textContent=vnDate(ds[0]);
+}
+function renderDecks(){
+  $("#decks").innerHTML=DECKS.map(d=>{const n=CARDS.filter(c=>c.deck===d.id).length;return `<label class="deck${S.decks[d.id]?" on":""}"><input type="checkbox" data-id="${d.id}"${S.decks[d.id]?" checked":""}>${esc(d.name)} <small>${n}</small></label>`;}).join("");
+  $("#decks").querySelectorAll("input").forEach(i=>i.onchange=()=>{S.decks[i.dataset.id]=i.checked;save();buildQueue();renderAll();});
+}
+function renderSegs(){
+  document.querySelectorAll("#perDay button").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.perDay));
+  document.querySelectorAll("#voice button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.voice));
+}
+function renderAll(){renderDecks();renderSegs();renderStats();renderStage();}
+
+/* ---------- print ---------- */
+function renderPrintHead(){
+  const b=boxCounts(), d=day(); const nm=S.name||"(chưa nhập tên)";
+  const learned=Object.keys(S.cards).filter(id=>BYID[id]).length;
+  $("#printHead").innerHTML=`<h1 style="margin:0 0 4px;font-size:20pt;color:#16379b">Báo cáo flashcard Leitner</h1>
+   <div style="font-size:11pt">Học viên: <b>${esc(nm)}</b> · Ngày: <b>${vnDate(TODAY)}</b> · Chuỗi ngày học: <b>${streak()} ngày</b></div>
+   <div style="font-size:11pt">Hôm nay: ${d.rev} lượt ôn, đúng ${d.ok}${d.rev?" ("+Math.round(d.ok/d.rev*100)+"%)":""}, ${d.nw} từ mới · Đã gặp ${learned} / ${activeCards().length} thẻ · Hộp 4: ${b[4]} thẻ</div>
+   <div style="font-size:10pt;color:#5d6779;margin-top:2px">Bộ thẻ: ${DECKS.filter(x=>S.decks[x.id]).map(x=>esc(x.name)).join(", ")||"(không có)"}</div>`;
+}
+$("#printBtn").onclick=()=>{renderPrintHead();const t=document.title;document.title=`Leitner - ${S.name||"hoc-vien"} - ${vnDate(TODAY).replace(/\//g,"-")}`;window.print();setTimeout(()=>document.title=t,500);};
+window.addEventListener("beforeprint",renderPrintHead);
+
+/* ---------- export / import ---------- */
+$("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=`leitner-${(S.name||"hoc-vien").replace(/\s+/g,"-")}-${TODAY}.json`;document.body.appendChild(a);a.click();a.remove();toast("Đã xuất file tiến độ");};
+$("#importFile").onchange=e=>{const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result); if(!o.cards||!o.days) throw 0; S=Object.assign(blank(),o); for(const d of DECKS) if(S.decks[d.id]===undefined) S.decks[d.id]=!!d.on; save(); $("#name").value=S.name||""; buildQueue(); renderAll(); toast("Đã nhập tiến độ");}catch(err){toast("File không hợp lệ");}};
+  r.readAsText(f); e.target.value="";};
+let resetArm=0;
+$("#resetBtn").onclick=e=>{if(Date.now()-resetArm>4000){resetArm=Date.now();e.currentTarget.textContent="Bấm lần nữa để xoá";setTimeout(()=>{$("#resetBtn").textContent="Xoá tiến độ";},4000);return;}
+  const nm=S.name; S=blank(); S.name=nm; save(); buildQueue(); renderAll(); $("#resetBtn").textContent="Xoá tiến độ"; toast("Đã xoá tiến độ");};
+
+/* ---------- init ---------- */
+load();
+$("#name").value=S.name||""; $("#name").oninput=e=>{S.name=e.target.value;save();};
+$("#today").value=vnDate(TODAY);
+document.querySelectorAll("#perDay button").forEach(b=>b.onclick=()=>{S.perDay=+b.dataset.v;save();buildQueue();renderAll();});
+document.querySelectorAll("#voice button").forEach(b=>b.onclick=()=>{S.voice=b.dataset.v;save();renderSegs();});
+buildQueue(); renderAll();
+</script>
+</body>
+</html>

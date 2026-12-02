@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 2 · Pre-Vocab · TOEIC 300→600</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd8; --blue-dark:#16379b; --blue-soft:#e8eefc;
+  --yellow:#ffc928; --yellow-soft:#fff6d6;
+  --ink:#1a2233; --muted:#5d6779; --line:#e3e7ef; --bg:#f6f8fc; --card:#ffffff;
+  --ok:#1a9b5b; --ok-soft:#e3f6ec; --bad:#d64545; --bad-soft:#fdeaea;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.hero{background:var(--blue);color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--yellow);opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--blue-dark);display:grid;place-items:center;font-weight:800}
+.hero h1{font-size:clamp(24px,4.4vw,38px);line-height:1.2;margin:18px 0 6px;max-width:720px}
+.hero p{margin:0;opacity:.92;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+
+/* Panel */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 30px rgba(22,55,155,.10);padding:18px;margin-top:-44px;position:relative;z-index:2}
+.student{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.field input:focus{outline:none;border-color:var(--blue)}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-print{background:var(--yellow);color:var(--ink)}
+.btn-print:hover{filter:brightness(.96)}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark)}
+.btn-blue{background:var(--blue);color:#fff}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:9px;font-weight:700;color:var(--muted);font-size:14px}
+.seg button.on{background:#fff;color:var(--blue-dark);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.progress{flex:1;min-width:220px}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--ok)} .bar .r{background:var(--bad)}
+.legend{font-size:13px;color:var(--muted);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+.legend b{color:var(--ink)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
+.step{background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--line);display:flex;gap:12px}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);font-weight:800;display:grid;place-items:center}
+.step h3{margin:0 0 2px;font-size:15px}
+.step p{margin:0;font-size:13.5px;color:var(--muted)}
+.tip{background:var(--yellow-soft);border-left:5px solid var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0 4px}
+.tip code{font-family:inherit;font-weight:700;color:var(--blue-dark)}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0 40px}
+.card{background:var(--card);border-radius:var(--radius);border:1.5px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s, box-shadow .2s}
+.card.known{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.card.missed{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.num{font-weight:800;color:var(--blue);font-size:14px}
+.tag{font-size:11.5px;font-weight:700;background:var(--blue-soft);color:var(--blue-dark);padding:3px 9px;border-radius:99px}
+.front{display:flex;align-items:center;gap:14px}
+.play{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(31,79,216,.3)}
+.play:hover{background:var(--blue-dark)}
+.play.sm{width:38px;height:38px;box-shadow:none}
+.play.playing{background:var(--yellow);color:var(--ink)}
+.play svg{width:24px;height:24px}
+.play.sm svg{width:17px;height:17px}
+.hidden-word{flex:1}
+.mask{display:inline-block;padding:8px 14px;border-radius:10px;background:var(--bg);color:var(--muted);font-weight:600;font-size:14px;border:1.5px dashed var(--line)}
+.word{font-size:24px;font-weight:800;line-height:1.15}
+.ipa{font-size:14px;color:var(--muted);margin-top:2px}
+.ipa span{margin-right:10px}
+.ipa em{font-style:normal;font-weight:700;color:var(--blue);font-size:11px;margin-right:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{padding:8px 12px;font-size:14px}
+.back{background:var(--bg);border-radius:14px;padding:12px;display:none;flex-direction:column;gap:8px}
+.card.flipped .back{display:flex}
+.pos{font-weight:700;color:var(--blue-dark);font-size:13px}
+.def{font-size:15px}
+.vi{font-size:15px;font-weight:700}
+.vi::before{content:"🇻🇳 ";font-weight:400}
+.ex{display:flex;gap:10px;align-items:flex-start;padding-top:8px;border-top:1px solid var(--line)}
+.ex-text{font-size:15px}
+.ex-link{font-size:13.5px;color:var(--blue-dark);margin-top:3px}
+.ex-link .lk{color:var(--bad);font-weight:800}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.rate button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px;font-weight:700;font-size:13.5px}
+.rate .k.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rate .m.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.status{display:none;font-weight:700;font-size:13px}
+
+.footer-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:-16px 0 40px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+
+/* Gõ lại từ */
+.dict{background:var(--card);border-radius:var(--radius);border:1.5px solid var(--line);padding:18px;margin:0 0 30px}
+.dict h2{margin:0 0 4px;font-size:22px}
+.dict .sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.drow{display:grid;grid-template-columns:34px 40px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.drow .dn{font-weight:800;color:var(--blue)}
+.drow input{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+.drow input:focus{outline:none;border-color:var(--blue)}
+.drow.ok input{border-color:var(--ok);background:var(--ok-soft)}
+.drow.no input{border-color:var(--bad);background:var(--bad-soft)}
+.dres{font-size:13.5px;font-weight:700;min-width:120px}
+.drow.ok .dres{color:var(--ok)} .drow.no .dres{color:var(--bad)}
+.dict-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.dscore{font-weight:800;color:var(--blue-dark)}
+@media (max-width:720px){.drow{grid-template-columns:28px 40px 1fr}.dres{grid-column:3;min-width:0}}
+
+.print-head{display:none}
+
+@media (max-width:720px){
+  .student{grid-template-columns:1fr 1fr}
+  .student .field:first-child{grid-column:1 / -1}
+  .steps{grid-template-columns:1fr}
+  .hero{padding-bottom:58px}
+  .hero::after{width:150px;height:150px;right:-50px;top:-50px}
+}
+
+/* Print = bản gửi giáo viên */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11pt}
+  .hero,.toolbar .seg,.toolbar .field,.steps,.tip,.btn,.footer-actions,footer,.mask,.actions,.rate,.play{display:none !important}
+  .panel{box-shadow:none;margin:0;padding:0}
+  .student{display:none}
+  .print-head{display:block;border-bottom:2px solid var(--blue);padding-bottom:8px;margin-bottom:10px}
+  .print-head h2{margin:0;font-size:15pt;color:var(--blue-dark)}
+  .print-head div{font-size:10.5pt;margin-top:4px}
+  .toolbar{border:0;margin:0;padding:0 0 8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+  .card{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;box-shadow:none !important;padding:8px 10px;margin:0;gap:3px;border-radius:8px;font-size:9.5pt}
+  .card.known{border-left:6px solid var(--ok)} .card.missed{border-left:6px solid var(--bad)}
+  .back{display:flex !important;background:none;padding:0;gap:2px}
+  .hidden-word{display:block !important}
+  .word-wrap{display:block !important}
+  .word{font-size:13pt}
+  .status{display:inline-block}
+  .dict{border:0;padding:0;margin-top:10px;break-before:page}
+  .dict .sub,.dict-actions .btn{display:none !important}
+  .drow{grid-template-columns:28px 1fr auto;padding:3px 0;font-size:10pt}
+  .drow .play{display:none !important}
+  .drow input{padding:3px 8px}
+  .ex{padding-top:3px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot">T</span> TOEIC 300 → 600</div>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="print-head">
+      <h2 id="ptitle"></h2>
+      <div id="pinfo"></div>
+    </div>
+    <div class="student">
+      <div class="field"><label for="name">Họ và tên học viên</label><input id="name" placeholder="Nhập tên của bạn" autocomplete="name"></div>
+      <div class="field"><label for="date">Ngày học</label><input id="date" type="date"></div>
+      <button class="btn btn-print" onclick="doPrint()" title="Lưu thành PDF rồi gửi giáo viên">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        In / Lưu PDF
+      </button>
+    </div>
+    <div class="toolbar">
+      <div>
+        <div class="field"><label>Giọng đọc</label></div>
+        <div class="seg" id="accent">
+          <button data-a="us" class="on">🇺🇸 Mỹ</button>
+          <button data-a="uk">🇬🇧 Anh</button>
+        </div>
+      </div>
+      <div class="progress">
+        <div class="bar"><i class="g" id="barG"></i><i class="r" id="barR"></i></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Nghe trước</h3><p>Bấm nút ▶ và nghe 2–3 lần. Chưa nhìn chữ. Đọc to theo.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Đoán rồi mới xem</h3><p>Thử đoán từ và nghĩa trong đầu, sau đó bấm <b>Hiện từ</b> và <b>Lật thẻ</b>.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Tự đánh giá thật lòng</h3><p>Nghe ra và nhớ nghĩa ngay thì chọn <b>Đã nhớ</b>. Nếu không thì chọn <b>Nghe trượt</b>.</p></div></div>
+  </section>
+  <div class="tip">💡 Dấu <code>‿</code> trong câu ví dụ là chỗ <b>nối âm</b>. Ví dụ <code>is‿examining</code> đọc liền thành “i-zig-ZAM-in-ing”. Trong Part 1, người đọc nối rất nhanh nên hãy nghe kỹ những chỗ này.</div>
+
+  <section class="grid" id="grid"></section>
+
+
+  <section class="dict" id="dict">
+    <h2>✍️ Gõ lại từ vừa nghe</h2>
+    <p class="sub">Làm sau khi đã học hết 20 thẻ. Thứ tự đã được xáo trộn. Bấm ▶ nghe (được nghe nhiều lần), gõ lại đúng chính tả rồi bấm <b>Chấm bài</b>. Phần này sẽ có trong bản PDF gửi giáo viên.</p>
+    <div id="drows"></div>
+    <div class="dict-actions">
+      <button class="btn btn-blue" onclick="checkDict()">Chấm bài</button>
+      <span class="dscore" id="dscore"></span>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <button class="btn btn-ghost" onclick="resetAll()">Làm lại từ đầu</button>
+    <button class="btn btn-blue" onclick="showAll()">Lật tất cả thẻ</button>
+    <button class="btn btn-print" onclick="doPrint()">In / Lưu PDF gửi giáo viên</button>
+  </div>
+  <footer>Audio: ElevenLabs (giọng Mỹ &amp; Anh) · Từ vựng chọn theo Hackers TOEIC Listening, Part 1 + NGSL/TSL</footer>
+</main>
+
+<script>
+/* ======= DỮ LIỆU BÀI HỌC (thay phần này cho buổi khác) ======= */
+const lesson = {
+  id: "buoi-02-prevocab",
+  title: "Buổi 2 · Từ vựng trước giờ học",
+  subtitle: "20 cụm từ hay gặp trong Part 1: tranh đồ vật và phong cảnh (vị trí, trạng thái, câu bị động). Học trước khi lên lớp khoảng 20 phút.",
+  chips: ["Pre-class", "Part 1 · Tranh vật & cảnh", "20 từ", "≈ 20 phút"],
+  audioDir: "audio/",
+  items: [{"w": "arranged in a row", "pos": "phr.", "us": "/əˈreɪndʒd ɪn ə roʊ/", "uk": "/əˈreɪndʒd ɪn ə rəʊ/", "en": "put neatly in a straight line", "vi": "được xếp thành hàng", "ex": "The chairs are arranged in a row.", "link": "The chairs‿are‿arranged‿in‿a row.", "tag": "NGSL #1266", "id": "b2-01-arranged-in-a-row"}, {"w": "lined up", "pos": "phr.", "us": "/laɪnd ʌp/", "uk": "/laɪnd ʌp/", "en": "placed one next to or behind another", "vi": "được xếp hàng ngay ngắn", "ex": "Some cars are lined up along the street.", "link": "Some cars‿are lined‿up‿along the street.", "tag": "NGSL #274", "id": "b2-02-lined-up"}, {"w": "piled up", "pos": "phr.", "us": "/paɪld ʌp/", "uk": "/paɪld ʌp/", "en": "put one on top of another in a big heap", "vi": "được chất đống", "ex": "Boxes have been piled up in the corner.", "link": "Boxes have been piled‿up‿in the corner.", "tag": "NGSL #2518", "id": "b2-03-piled-up"}, {"w": "stacked", "pos": "adj.", "us": "/stækt/", "uk": "/stækt/", "en": "put neatly one on top of another", "vi": "được xếp chồng (gọn gàng)", "ex": "Some books are stacked on the table.", "link": "Some books‿are stacked‿on the table.", "tag": "TSL #273", "id": "b2-04-stacked"}, {"w": "placed next to", "pos": "phr.", "us": "/pleɪst nekst tuː/", "uk": "/pleɪst nekst tuː/", "en": "put in a position beside something", "vi": "được đặt cạnh", "ex": "A lamp has been placed next to the bed.", "link": "A lamp‿has been placed next to the bed.", "tag": "NGSL #114", "id": "b2-05-placed-next-to"}, {"w": "attached to", "pos": "phr.", "us": "/əˈtætʃt tuː/", "uk": "/əˈtætʃt tuː/", "en": "fixed or joined to something", "vi": "được gắn vào", "ex": "A sign is attached to the wall.", "link": "A sign‿is‿attached to the wall.", "tag": "NGSL #1742", "id": "b2-06-attached-to"}, {"w": "covered with", "pos": "phr.", "us": "/ˈkʌvərd wɪð/", "uk": "/ˈkʌvəd wɪð/", "en": "having something all over its surface", "vi": "được phủ bằng", "ex": "The ground is covered with leaves.", "link": "The ground‿is covered with leaves.", "tag": "NGSL #424", "id": "b2-07-covered-with"}, {"w": "left open", "pos": "phr.", "us": "/left ˈoʊpən/", "uk": "/left ˈəʊpən/", "en": "not closed after someone used it", "vi": "bị để mở", "ex": "The door has been left open.", "link": "The door has been left‿open.", "tag": "NGSL #126", "id": "b2-08-left-open"}, {"w": "loaded onto", "pos": "phr.", "us": "/ˈloʊdɪd ˈɑːntuː/", "uk": "/ˈləʊdɪd ˈɒntuː/", "en": "put onto a vehicle to be carried", "vi": "được chất lên (xe)", "ex": "Some boxes are being loaded onto a truck.", "link": "Some boxes‿are being loaded‿onto‿a truck.", "tag": "NGSL #1455", "id": "b2-09-loaded-onto"}, {"w": "parked", "pos": "adj.", "us": "/pɑːrkt/", "uk": "/pɑːkt/", "en": "left in one place for a time (car, bike)", "vi": "được đỗ", "ex": "Some bicycles are parked in a line.", "link": "Some bicycles‿are parked‿in‿a line.", "tag": "NGSL #657", "id": "b2-10-parked"}, {"w": "tied up", "pos": "phr.", "us": "/taɪd ʌp/", "uk": "/taɪd ʌp/", "en": "fastened with a rope (often a boat)", "vi": "được buộc, neo lại", "ex": "A boat is tied up at the dock.", "link": "A boat‿is tied‿up‿at the dock.", "tag": "NGSL #1516", "id": "b2-11-tied-up"}, {"w": "set the table", "pos": "phr.", "us": "/set ðə ˈteɪbl/", "uk": "/set ðə ˈteɪbl/", "en": "put plates, knives and forks on a table for a meal", "vi": "bày bàn ăn", "ex": "The table has been set for dinner.", "link": "The table‿has been set for dinner.", "tag": "NGSL #185", "id": "b2-12-set-the-table"}, {"w": "float", "pos": "v.", "us": "/floʊt/", "uk": "/fləʊt/", "en": "to stay on the top of water", "vi": "nổi, trôi bồng bềnh", "ex": "Some boats are floating on the water.", "link": "Some boats‿are floating‿on the water.", "tag": "NGSL #2416", "id": "b2-13-float"}, {"w": "overlook", "pos": "v.", "us": "/ˌoʊvərˈlʊk/", "uk": "/ˌəʊvəˈlʊk/", "en": "to have a view of a place from above", "vi": "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót", "ex": "The house overlooks the lake.", "link": "The house‿overlooks the lake.", "tag": "TSL #684", "id": "b2-14-overlook"}, {"w": "reflected in", "pos": "phr.", "us": "/rɪˈflektɪd ɪn/", "uk": "/rɪˈflektɪd ɪn/", "en": "shown as a picture on water or in a mirror", "vi": "được phản chiếu trên", "ex": "The trees are reflected in the water.", "link": "The trees‿are reflected‿in the water.", "tag": "NGSL #916", "id": "b2-15-reflected-in"}, {"w": "surrounded by", "pos": "phr.", "us": "/səˈraʊndɪd baɪ/", "uk": "/səˈraʊndɪd baɪ/", "en": "having things all around it", "vi": "được bao quanh bởi", "ex": "The house is surrounded by trees.", "link": "The house‿is surrounded by trees.", "tag": "NGSL #1174", "id": "b2-16-surrounded-by"}, {"w": "deserted", "pos": "adj.", "us": "/dɪˈzɜːrtɪd/", "uk": "/dɪˈzɜːtɪd/", "en": "empty, with no people", "vi": "vắng tanh, không một bóng người", "ex": "The beach is deserted.", "link": "The beach‿is deserted.", "tag": "NGSL #2287", "id": "b2-17-deserted"}, {"w": "extend across", "pos": "v.", "us": "/ɪkˈstend əˈkrɔːs/", "uk": "/ɪkˈstend əˈkrɒs/", "en": "to reach from one side to the other", "vi": "trải dài ngang qua, bắc ngang", "ex": "A bridge extends across the river.", "link": "A bridge‿extends‿across the river.", "tag": "NGSL #950", "id": "b2-18-extend-across"}, {"w": "pathway", "pos": "n.", "us": "/ˈpæθweɪ/", "uk": "/ˈpɑːθweɪ/", "en": "a narrow way for people to walk on", "vi": "lối đi, đường mòn", "ex": "A pathway runs between the trees.", "link": "A pathway runs between the trees.", "tag": "NGSL #1295", "id": "b2-19-pathway"}, {"w": "shore", "pos": "n.", "us": "/ʃɔːr/", "uk": "/ʃɔː/", "en": "the land along the edge of the sea or a lake", "vi": "bờ (biển, hồ)", "ex": "Waves are crashing on the shore.", "link": "Waves‿are crashing‿on the shore.", "tag": "NGSL #2737", "id": "b2-20-shore"}]
+};
+/* ============================================================ */
+
+const KEY = "toeic-" + lesson.id;
+let state = load();
+let accent = state.accent || "us";
+const player = new Audio();
+let currentBtn = null;
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {r:{},open:{}}; }catch(e){ return {r:{},open:{}}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const icon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+
+function play(btn, file){
+  if(currentBtn) currentBtn.classList.remove("playing");
+  player.src = lesson.audioDir + file + "-" + accent + ".mp3";
+  player.play().catch(()=>{});
+  currentBtn = btn; btn.classList.add("playing");
+}
+player.onended = () => { if(currentBtn) currentBtn.classList.remove("playing"); };
+
+function render(){
+  document.getElementById("title").textContent = lesson.title;
+  document.getElementById("subtitle").textContent = lesson.subtitle;
+  document.getElementById("chips").innerHTML = lesson.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("");
+  document.getElementById("ptitle").textContent = "TOEIC 300→600 · " + lesson.title;
+  const g = document.getElementById("grid");
+  g.innerHTML = lesson.items.map((it, i) => {
+    const link = esc(it.link).replace(/‿/g, '<span class="lk">‿</span>');
+    return `
+    <article class="card" id="c${i}">
+      <div class="card-top"><span class="num">${String(i+1).padStart(2,"0")} <span class="status" id="s${i}"></span></span><span class="tag">${esc(it.tag)}</span></div>
+      <div class="front">
+        <button class="play" aria-label="Nghe từ" onclick="play(this,'${it.id}-w')">${icon}</button>
+        <div class="hidden-word">
+          <span class="mask" id="m${i}">Nghe và đoán xem là từ gì</span>
+          <div class="word-wrap" id="w${i}" style="display:none">
+            <div class="word">${esc(it.w)}</div>
+            <div class="ipa"><span><em>US</em>${esc(it.us)}</span><span><em>UK</em>${esc(it.uk)}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="reveal(${i})">Hiện từ</button>
+        <button class="btn btn-blue" onclick="flip(${i})">Lật thẻ</button>
+      </div>
+      <div class="back">
+        <div class="pos">${esc(it.pos)}</div>
+        <div class="def">${esc(it.en)}</div>
+        <div class="vi">${esc(it.vi)}</div>
+        <div class="ex">
+          <button class="play sm" aria-label="Nghe câu ví dụ" onclick="play(this,'${it.id}-ex')">${icon}</button>
+          <div><div class="ex-text">${esc(it.ex)}</div><div class="ex-link">${link}</div></div>
+        </div>
+        <div class="rate">
+          <button class="k" onclick="rate(${i},'k')">✓ Đã nhớ</button>
+          <button class="m" onclick="rate(${i},'m')">✗ Nghe trượt</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  lesson.items.forEach((_, i) => { if(state.open[i]) flip(i, true); paintRate(i); });
+  paintAccent(); stats(); renderDict();
+  const n = document.getElementById("name"), d = document.getElementById("date");
+  n.value = state.name || ""; d.value = state.date || new Date().toISOString().slice(0,10);
+  n.oninput = () => { state.name = n.value; save(); };
+  d.oninput = () => { state.date = d.value; save(); };
+}
+
+/* ---- Gõ lại từ ---- */
+function seededOrder(n){ const a=[...Array(n).keys()]; let s=7; for(let i=n-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor(s/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const norm = s => s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+function renderDict(){
+  state.d = state.d || {};
+  const order = seededOrder(lesson.items.length);
+  document.getElementById("drows").innerHTML = order.map((idx,k)=>`
+    <div class="drow" id="d${idx}">
+      <span class="dn">${k+1}.</span>
+      <button class="play sm" aria-label="Nghe" onclick="play(this,'${lesson.items[idx].id}-w')">${icon}</button>
+      <input id="di${idx}" placeholder="Gõ từ bạn nghe được" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(state.d[idx]||"")}">
+      <span class="dres" id="dr${idx}"></span>
+    </div>`).join("");
+  order.forEach(idx=>{ const inp=document.getElementById("di"+idx); inp.oninput=()=>{ state.d[idx]=inp.value; save(); document.getElementById("d"+idx).classList.remove("ok","no"); document.getElementById("dr"+idx).textContent=""; }; });
+  if(state.dChecked) checkDict(true);
+}
+function checkDict(silent){
+  let ok=0; const n=lesson.items.length;
+  lesson.items.forEach((it,idx)=>{
+    const v=(state.d[idx]||""), row=document.getElementById("d"+idx), r=document.getElementById("dr"+idx);
+    const good = norm(v)===norm(it.w);
+    row.classList.toggle("ok",good); row.classList.toggle("no",!good);
+    r.textContent = good ? "✓ Đúng" : "✗ Đáp án: " + it.w;
+    if(good) ok++;
+  });
+  state.dChecked=true; state.dScore=ok; save();
+  document.getElementById("dscore").textContent = `Kết quả: ${ok}/${n} từ đúng`;
+  return ok;
+}
+function reveal(i){ document.getElementById("m"+i).style.display="none"; document.getElementById("w"+i).style.display="block"; }
+function flip(i, silent){ reveal(i); document.getElementById("c"+i).classList.add("flipped"); if(!silent){ state.open[i]=1; save(); } }
+function rate(i, v){ state.r[i] = state.r[i] === v ? undefined : v; save(); paintRate(i); stats(); }
+function paintRate(i){
+  const c = document.getElementById("c"+i), v = state.r[i];
+  c.classList.toggle("known", v==="k"); c.classList.toggle("missed", v==="m");
+  c.querySelector(".rate .k").classList.toggle("on", v==="k");
+  c.querySelector(".rate .m").classList.toggle("on", v==="m");
+  const s = document.getElementById("s"+i);
+  s.textContent = v==="k" ? "✓ Đã nhớ" : v==="m" ? "✗ Nghe trượt" : "· Chưa tự đánh giá";
+  s.style.color = v==="k" ? "var(--ok)" : v==="m" ? "var(--bad)" : "var(--muted)";
+}
+function stats(){
+  const n = lesson.items.length;
+  const k = Object.values(state.r).filter(v=>v==="k").length;
+  const m = Object.values(state.r).filter(v=>v==="m").length;
+  document.getElementById("barG").style.width = (k/n*100)+"%";
+  document.getElementById("barR").style.width = (m/n*100)+"%";
+  document.getElementById("legend").innerHTML = `<span>✓ Đã nhớ: <b>${k}</b></span><span>✗ Nghe trượt: <b>${m}</b></span><span>Chưa làm: <b>${n-k-m}</b> / ${n}</span>`;
+  return {n,k,m};
+}
+function paintAccent(){ document.querySelectorAll("#accent button").forEach(b => b.classList.toggle("on", b.dataset.a===accent)); }
+document.getElementById("accent").onclick = e => { const b = e.target.closest("button"); if(!b) return; accent = b.dataset.a; state.accent = accent; save(); paintAccent(); };
+function showAll(){ lesson.items.forEach((_,i)=>flip(i)); }
+function resetAll(){ if(!confirm("Xoá toàn bộ kết quả tự đánh giá của bài này?")) return; state = {r:{},open:{},name:state.name,date:state.date,accent}; save(); render(); }
+function doPrint(){
+  const {n,k,m} = stats();
+  const name = document.getElementById("name").value.trim() || "(chưa nhập tên)";
+  const d = document.getElementById("date").value;
+  document.getElementById("pinfo").innerHTML = `Học viên: <b>${esc(name)}</b> · Ngày: <b>${esc(d)}</b> · Đã nhớ <b>${k}/${n}</b> · Nghe trượt <b>${m}</b> · Chưa đánh giá <b>${n-k-m}</b> · Gõ lại từ: <b>${state.dChecked ? checkDict(true)+'/'+n : 'chưa chấm'}</b>`;
+  const t = document.title; document.title = `Buoi1-PreVocab-${name}`;
+  window.print(); setTimeout(()=>document.title=t, 500);
+}
+render();
+</script>
+</body>
+</html>

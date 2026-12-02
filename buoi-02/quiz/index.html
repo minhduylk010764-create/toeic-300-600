@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 2 · Quiz · TOEIC 300→600</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd8; --blue-dark:#16379b; --blue-soft:#e8eefc;
+  --yellow:#ffc928; --yellow-soft:#fff6d6;
+  --ink:#1a2233; --muted:#5d6779; --line:#e3e7ef; --bg:#f6f8fc; --card:#ffffff;
+  --ok:#1a9b5b; --ok-soft:#e3f6ec; --bad:#d64545; --bad-soft:#fdeaea;
+  --t1:#1f4fd8; --t2:#e0a400; --t3:#0e8c8c; --t4:#d9572b;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{background:var(--blue);color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--yellow);opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--blue-dark);display:grid;place-items:center;font-weight:800}
+.hero h1{font-size:clamp(24px,4.4vw,36px);line-height:1.2;margin:18px 0 6px;max-width:640px}
+.hero p{margin:0;opacity:.92;max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 30px rgba(22,55,155,.10);padding:20px;margin:-44px 0 24px;position:relative;z-index:2}
+.student{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:end}
+.field label,.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.field input:focus{outline:none;border-color:var(--blue)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-big{padding:14px 26px;font-size:17px}
+.btn-print{background:var(--yellow);color:var(--ink)}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.secbox{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.secbox b{display:block;font-size:15px}.secbox span{font-size:13px;color:var(--muted)}
+.opts-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px dashed var(--line)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;cursor:pointer;user-select:none}
+.switch input{width:18px;height:18px;accent-color:var(--blue)}
+.best{font-size:14px;color:var(--muted)}
+.how{background:var(--yellow-soft);border-left:5px solid var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px}
+
+/* quiz */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font-size:12.5px;font-weight:700;background:var(--blue-soft);color:var(--blue-dark);padding:4px 11px;border-radius:99px}
+.pill.y{background:var(--yellow-soft);color:#7a5a00}
+.score{font-weight:800;color:var(--blue-dark)}
+.streak{font-weight:800;color:#c27c00}
+.prog{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.timer{height:6px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;background:var(--yellow);width:100%}
+.timer.low i{background:var(--bad)}
+.qtext{font-size:clamp(19px,3.2vw,24px);font-weight:700;line-height:1.4;margin:0 0 14px;white-space:pre-line}
+.listen{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(31,79,216,.25)}
+.play svg{width:22px;height:22px}
+.play.playing{background:var(--yellow);color:var(--ink)}
+.listen span{font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:16px;padding:18px 16px;color:#fff;font-weight:700;font-size:16.5px;text-align:left;min-height:84px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s,opacity .2s}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile .k{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px}
+.tile:nth-child(1){background:var(--t1)}.tile:nth-child(2){background:var(--t2)}.tile:nth-child(3){background:var(--t3)}.tile:nth-child(4){background:var(--t4)}
+.tiles.locked .tile{cursor:default}
+.tiles.locked .tile.dim{opacity:.35}
+.tile.right{background:var(--ok)!important;opacity:1!important;box-shadow:0 0 0 4px var(--ok-soft)}
+.tile.wrong{background:var(--bad)!important;opacity:1!important}
+.tiles.aural .tile{justify-content:center;min-height:70px}.tiles.aural .tile .k{width:44px;height:44px;font-size:22px}
+.tiles.locked.aural .tile{justify-content:flex-start}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft)} .fb.no{background:var(--bad-soft)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb.ok h3{color:var(--ok)} .fb.no h3{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.fb .pts{font-weight:800;color:var(--blue-dark)}
+.nextrow{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* result */
+.big{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--bg) 0)}
+.ring div{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:24px}
+.bigtxt b{font-size:28px;color:var(--blue-dark);display:block;line-height:1.1}
+.bigtxt span{color:var(--muted);font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.4px}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.rv{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;break-inside:avoid}
+.rv.no{border-color:#f2c1c1;background:#fffafa}
+.rv .q{font-weight:700}
+.rv .a{font-size:14px;margin-top:4px}
+.rv .a .y{color:var(--bad);text-decoration:line-through}
+.rv .a .c{color:var(--ok);font-weight:700}
+.rv .x{font-size:13.5px;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+h2{font-size:20px;margin:22px 0 8px}
+.print-only{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+.hide{display:none!important}
+@media (max-width:640px){
+  .tiles{grid-template-columns:1fr}
+  .tile{min-height:60px;padding:14px}
+  .student{grid-template-columns:1fr}
+  .hero{padding-bottom:58px}
+  .hero::after{width:150px;height:150px;right:-50px;top:-50px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10.5pt}
+  .hero,#start,#quiz,.actions,footer,.no-print{display:none!important}
+  .panel{box-shadow:none;margin:0;padding:0}
+  .print-only{display:block}
+  #result{display:block!important}
+  .rv{padding:6px 10px;margin-top:6px}
+  .ring{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot">T</span> TOEIC 300 → 600</div>
+    <h1>Buổi 2 · Quiz ôn tập</h1>
+    <p>Ôn lại từ vựng, Basic Points và bài luyện của Buổi 2 (Part 1 tranh vật & cảnh · Hoà hợp chủ–vị). Làm sau buổi học, trước buổi tiếp theo.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel" id="start">
+    <div class="student">
+      <div class="field"><label for="name">Họ và tên học viên</label><input id="name" placeholder="Nhập tên của bạn"></div>
+      <div class="field"><label for="date">Ngày làm bài</label><input id="date" type="date"></div>
+    </div>
+    <div class="secs" id="secs"></div>
+    <div class="opts-row">
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <label class="switch"><input type="checkbox" id="shuffle"> Xáo thứ tự câu</label>
+      </div>
+      <button class="btn btn-blue btn-big" id="startBtn">Bắt đầu ▶</button>
+    </div>
+    <div class="best" id="best"></div>
+    <div class="how"><b>Luật làm bài:</b> mỗi câu có <b>20 giây</b> (câu nghe thì tính từ lúc audio đọc xong). Hết giờ, câu đó tính là sai và bài tự chuyển sang câu tiếp theo. Kết quả tính bằng số câu đúng. Làm xong, bấm <b>In / Lưu PDF</b> và gửi file cho giáo viên. Bạn được làm lại bao nhiêu lần cũng được.</div>
+  </section>
+
+  <section class="panel hide" id="quiz">
+    <div class="topbar">
+      <span><span class="pill" id="qsec"></span> <span class="pill y" id="qnum"></span></span>
+      <span><span class="streak" id="qstreak"></span> &nbsp;<span class="score" id="qscore">Đúng 0</span></span>
+    </div>
+    <div class="prog"><i id="qprog"></i></div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <div class="listen hide" id="listen"><button class="play" id="playBtn" aria-label="Nghe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button><span id="listenTxt"></span></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="fb" id="fb"></div>
+    <div class="nextrow"><button class="btn btn-ok btn-big hide" id="nextBtn">Câu tiếp →</button></div>
+  </section>
+
+  <section class="panel hide" id="result">
+    <div class="print-only" id="printHead"></div>
+    <div class="big">
+      <div class="ring" id="ring"><div id="ringTxt"></div></div>
+      <div class="bigtxt"><b id="rScore"></b><span id="rLine"></span></div>
+    </div>
+    <table><thead><tr><th>Phần</th><th>Đúng</th><th style="width:40%"></th></tr></thead><tbody id="rSecs"></tbody></table>
+    <div class="actions">
+      <button class="btn btn-print" id="printBtn">🖨 In / Lưu PDF</button>
+      <button class="btn btn-blue" id="retryWrong">Làm lại câu sai</button>
+      <button class="btn btn-ghost" id="retryAll">Làm lại từ đầu</button>
+    </div>
+    <h2 id="rvTitle">Xem lại</h2>
+    <div id="review"></div>
+  </section>
+  <footer>Câu hỏi soạn từ Pre-Vocab, Hackers TOEIC Listening và Hackers TOEIC Start Reading</footer>
+</main>
+<script>
+const LESSON={"id": "buoi-02-quiz", "title": "Buổi 2 · Quiz ôn tập", "chips": ["Part 1 tranh vật & cảnh · Hoà hợp chủ–vị", "≈ 15 phút"]};
+const ITEMS=[{"sec": "Từ vựng", "q": "Nghĩa của “arranged in a row” là gì?", "o": ["được xếp thành hàng", "nổi, trôi bồng bềnh", "được phủ bằng", "được gắn vào"], "a": 0, "t": 20, "x": "arranged in a row (phr.) = được xếp thành hàng. Ví dụ: The chairs are arranged in a row.", "au": "b2-01-arranged-in-a-row", "word": "arranged in a row"}, {"sec": "Từ vựng", "q": "Nghĩa của “lined up” là gì?", "o": ["được xếp hàng ngay ngắn", "trải dài ngang qua, bắc ngang", "được chất đống", "được phản chiếu trên"], "a": 0, "t": 20, "x": "lined up (phr.) = được xếp hàng ngay ngắn. Ví dụ: Some cars are lined up along the street.", "au": "b2-02-lined-up", "word": "lined up"}, {"sec": "Từ vựng", "q": "Nghĩa của “piled up” là gì?", "o": ["trải dài ngang qua, bắc ngang", "được chất lên (xe)", "được chất đống", "được bao quanh bởi"], "a": 2, "t": 20, "x": "piled up (phr.) = được chất đống. Ví dụ: Boxes have been piled up in the corner.", "au": "b2-03-piled-up", "word": "piled up"}, {"sec": "Từ vựng", "q": "Nghĩa của “stacked” là gì?", "o": ["trải dài ngang qua, bắc ngang", "được xếp chồng (gọn gàng)", "được bao quanh bởi", "được phủ bằng"], "a": 1, "t": 20, "x": "stacked (adj.) = được xếp chồng (gọn gàng). Ví dụ: Some books are stacked on the table.", "au": "b2-04-stacked", "word": "stacked"}, {"sec": "Từ vựng", "q": "Nghĩa của “placed next to” là gì?", "o": ["vắng tanh, không một bóng người", "được phản chiếu trên", "bờ (biển, hồ)", "được đặt cạnh"], "a": 3, "t": 20, "x": "placed next to (phr.) = được đặt cạnh. Ví dụ: A lamp has been placed next to the bed.", "au": "b2-05-placed-next-to", "word": "placed next to"}, {"sec": "Từ vựng", "q": "Nghĩa của “attached to” là gì?", "o": ["được gắn vào", "bày bàn ăn", "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót", "bị để mở"], "a": 0, "t": 20, "x": "attached to (phr.) = được gắn vào. Ví dụ: A sign is attached to the wall.", "au": "b2-06-attached-to", "word": "attached to"}, {"sec": "Từ vựng", "q": "Nghĩa của “covered with” là gì?", "o": ["nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót", "được gắn vào", "được phủ bằng", "được đặt cạnh"], "a": 2, "t": 20, "x": "covered with (phr.) = được phủ bằng. Ví dụ: The ground is covered with leaves.", "au": "b2-07-covered-with", "word": "covered with"}, {"sec": "Từ vựng", "q": "Nghĩa của “left open” là gì?", "o": ["được chất lên (xe)", "bờ (biển, hồ)", "bị để mở", "được buộc, neo lại"], "a": 2, "t": 20, "x": "left open (phr.) = bị để mở. Ví dụ: The door has been left open.", "au": "b2-08-left-open", "word": "left open"}, {"sec": "Từ vựng", "q": "Nghĩa của “loaded onto” là gì?", "o": ["được đỗ", "được chất lên (xe)", "bày bàn ăn", "vắng tanh, không một bóng người"], "a": 1, "t": 20, "x": "loaded onto (phr.) = được chất lên (xe). Ví dụ: Some boxes are being loaded onto a truck.", "au": "b2-09-loaded-onto", "word": "loaded onto"}, {"sec": "Từ vựng", "q": "Nghĩa của “parked” là gì?", "o": ["được đỗ", "được phủ bằng", "bị để mở", "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót"], "a": 0, "t": 20, "x": "parked (adj.) = được đỗ. Ví dụ: Some bicycles are parked in a line.", "au": "b2-10-parked", "word": "parked"}, {"sec": "Từ vựng", "q": "Nghĩa của “tied up” là gì?", "o": ["được xếp hàng ngay ngắn", "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót", "trải dài ngang qua, bắc ngang", "được buộc, neo lại"], "a": 3, "t": 20, "x": "tied up (phr.) = được buộc, neo lại. Ví dụ: A boat is tied up at the dock.", "au": "b2-11-tied-up", "word": "tied up"}, {"sec": "Từ vựng", "q": "Nghĩa của “set the table” là gì?", "o": ["bày bàn ăn", "được đỗ", "được chất đống", "trải dài ngang qua, bắc ngang"], "a": 0, "t": 20, "x": "set the table (phr.) = bày bàn ăn. Ví dụ: The table has been set for dinner.", "au": "b2-12-set-the-table", "word": "set the table"}, {"sec": "Từ vựng", "q": "Nghĩa của “float” là gì?", "o": ["được phủ bằng", "nổi, trôi bồng bềnh", "được phản chiếu trên", "được gắn vào"], "a": 1, "t": 20, "x": "float (v.) = nổi, trôi bồng bềnh. Ví dụ: Some boats are floating on the water.", "au": "b2-13-float", "word": "float"}, {"sec": "Từ vựng", "q": "Nghĩa của “overlook” là gì?", "o": ["được gắn vào", "bị để mở", "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót", "trải dài ngang qua, bắc ngang"], "a": 2, "t": 20, "x": "overlook (v.) = nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót. Ví dụ: The house overlooks the lake.", "au": "b2-14-overlook", "word": "overlook"}, {"sec": "Từ vựng", "q": "Nghĩa của “reflected in” là gì?", "o": ["vắng tanh, không một bóng người", "lối đi, đường mòn", "bị để mở", "được phản chiếu trên"], "a": 3, "t": 20, "x": "reflected in (phr.) = được phản chiếu trên. Ví dụ: The trees are reflected in the water.", "au": "b2-15-reflected-in", "word": "reflected in"}, {"sec": "Từ vựng", "q": "Nghĩa của “surrounded by” là gì?", "o": ["nổi, trôi bồng bềnh", "được chất lên (xe)", "được đặt cạnh", "được bao quanh bởi"], "a": 3, "t": 20, "x": "surrounded by (phr.) = được bao quanh bởi. Ví dụ: The house is surrounded by trees.", "au": "b2-16-surrounded-by", "word": "surrounded by"}, {"sec": "Từ vựng", "q": "Nghĩa của “deserted” là gì?", "o": ["vắng tanh, không một bóng người", "được chất lên (xe)", "được xếp thành hàng", "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót"], "a": 0, "t": 20, "x": "deserted (adj.) = vắng tanh, không một bóng người. Ví dụ: The beach is deserted.", "au": "b2-17-deserted", "word": "deserted"}, {"sec": "Từ vựng", "q": "Nghĩa của “extend across” là gì?", "o": ["trải dài ngang qua, bắc ngang", "bờ (biển, hồ)", "bị để mở", "nhìn ra, hướng ra (cảnh) · nghĩa khác: bỏ sót"], "a": 0, "t": 20, "x": "extend across (v.) = trải dài ngang qua, bắc ngang. Ví dụ: A bridge extends across the river.", "au": "b2-18-extend-across", "word": "extend across"}, {"sec": "Từ vựng", "q": "Nghĩa của “pathway” là gì?", "o": ["được xếp thành hàng", "lối đi, đường mòn", "được phản chiếu trên", "được phủ bằng"], "a": 1, "t": 20, "x": "pathway (n.) = lối đi, đường mòn. Ví dụ: A pathway runs between the trees.", "au": "b2-19-pathway", "word": "pathway"}, {"sec": "Từ vựng", "q": "Nghĩa của “shore” là gì?", "o": ["bờ (biển, hồ)", "được chất đống", "được chất lên (xe)", "bị để mở"], "a": 0, "t": 20, "x": "shore (n.) = bờ (biển, hồ). Ví dụ: Waves are crashing on the shore.", "au": "b2-20-shore", "word": "shore"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: được phản chiếu trên): The trees are _______ the water.", "o": ["loaded onto", "reflected in", "piled up", "lined up"], "a": 1, "t": 30, "x": "The trees are reflected in the water. (được phản chiếu trên)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: được đỗ): Some bicycles are _______ in a line.", "o": ["deserted", "attached to", "parked", "placed next to"], "a": 2, "t": 30, "x": "Some bicycles are parked in a line. (được đỗ)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: được chất lên (xe)): Some boxes are being _______ a truck.", "o": ["left open", "tied up", "reflected in", "loaded onto"], "a": 3, "t": 30, "x": "Some boxes are being loaded onto a truck. (được chất lên (xe))"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: vắng tanh, không một bóng người): The beach is _______.", "o": ["covered with", "deserted", "shore", "reflected in"], "a": 1, "t": 30, "x": "The beach is deserted. (vắng tanh, không một bóng người)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: bị để mở): The door has been _______.", "o": ["reflected in", "left open", "surrounded by", "attached to"], "a": 1, "t": 30, "x": "The door has been left open. (bị để mở)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: được xếp hàng ngay ngắn): Some cars are _______ along the street.", "o": ["surrounded by", "lined up", "set the table", "piled up"], "a": 1, "t": 30, "x": "Some cars are lined up along the street. (được xếp hàng ngay ngắn)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: được gắn vào): A sign is _______ the wall.", "o": ["attached to", "set the table", "tied up", "covered with"], "a": 0, "t": 30, "x": "A sign is attached to the wall. (được gắn vào)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: được buộc, neo lại): A boat is _______ at the dock.", "o": ["attached to", "tied up", "piled up", "lined up"], "a": 1, "t": 30, "x": "A boat is tied up at the dock. (được buộc, neo lại)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: lối đi, đường mòn): A _______ runs between the trees.", "o": ["attached to", "extend across", "pathway", "piled up"], "a": 2, "t": 30, "x": "A pathway runs between the trees. (lối đi, đường mòn)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: được xếp chồng (gọn gàng)): Some books are _______ on the table.", "o": ["stacked", "covered with", "overlook", "float"], "a": 0, "t": 30, "x": "Some books are stacked on the table. (được xếp chồng (gọn gàng))"}, {"sec": "Basic Points", "q": "“Flyers are being distributed by the boys.” · câu nào cùng nghĩa?", "o": ["The boys are in the plane.", "The boys are passing out flyers."], "a": 1, "t": 20, "x": "Flyers are being passed out by the boys."}, {"sec": "Basic Points", "q": "“The patient is being examined by a doctor.” · câu nào cùng nghĩa?", "o": ["The doctor is examining someone.", "The hospital is not open today."], "a": 0, "t": 20, "x": "Someone is being examined by a doctor."}, {"sec": "Basic Points", "q": "“The suitcases are being unpacked.” · câu nào cùng nghĩa?", "o": ["Somebody is unpacking the luggage.", "Somebody is wearing a suit."], "a": 0, "t": 20, "x": "The luggage is being unpacked."}, {"sec": "Basic Points", "q": "“One of the cars is being towed for repairs.” · câu nào cùng nghĩa?", "o": ["The car is being repaired.", "A tow truck is towing another car."], "a": 1, "t": 20, "x": "One of the cars is being towed for repairs."}, {"sec": "Basic Points", "q": "“Machines are being moved into the warehouse.” · câu nào cùng nghĩa?", "o": ["The machines are in operation.", "Some people are moving the machines."], "a": 1, "t": 20, "x": "Machines are being moved by some people."}, {"sec": "Basic Points", "q": "“The people are being shown to their seats.” · câu nào cùng nghĩa?", "o": ["The people are led to their seats.", "The people are sitting in their seats."], "a": 0, "t": 20, "x": "The people are being led to their seats."}, {"sec": "Basic Points", "q": "“The cargo is being unloaded from the ship.” · câu nào cùng nghĩa?", "o": ["People are getting off the ship.", "People are unloading the shipment."], "a": 1, "t": 20, "x": "The cargo is being unloaded."}, {"sec": "Basic Points", "q": "“The equipment is being repaired.” · câu nào cùng nghĩa?", "o": ["The equipment is being moved.", "The equipment is being fixed."], "a": 1, "t": 20, "x": "The equipment is being fixed."}, {"sec": "Basic Points", "q": "“The boxes are being carried on a cart.” · câu nào cùng nghĩa?", "o": ["The boxes are in a cart.", "Stacks of boxes are next to the cart."], "a": 0, "t": 20, "x": "The boxes are in a cart."}, {"sec": "Basic Points", "q": "“The plants are being taken out into the sun.” · câu nào cùng nghĩa?", "o": ["The plants are being put outdoors.", "The plants are for sale."], "a": 0, "t": 20, "x": "The plants are being put outdoors."}, {"sec": "Part 5", "q": "The company and the striking workers _______ to a settlement.", "o": ["has agreed", "agrees", "have agreed", "agreeing"], "a": 2, "t": 30, "x": "Chủ ngữ là A and B (The company and the striking workers), hai danh từ nối bằng and luôn tính là số nhiều, nên cần have agreed. (A), (B) là động từ số ít. (D) V-ing không làm động từ chính của câu."}, {"sec": "Part 5", "q": "The cellphone charges for local calls _______ discounted for the first month.", "o": ["has", "was", "is", "are"], "a": 3, "t": 30, "x": "Chủ ngữ thật là charges (số nhiều), không phải calls hay cellphone. Cụm for local calls chỉ bổ nghĩa, phải “gạch bỏ” khi tìm chủ ngữ. Sau đó là V3 discounted nên cần be số nhiều: are. (A) has discounted là chủ động, sai nghĩa (phí được giảm). (B), (C) số ít."}, {"sec": "Part 5", "q": "The government _______ taking significant measures to promote the export of domestic goods.", "o": ["been", "is", "have", "has"], "a": 1, "t": 30, "x": "Sau chỗ trống là V-ing taking, nên cần be để tạo thì tiếp diễn. The government là danh từ số ít nên chọn is. (A) been phải đi sau have/has. (C), (D) have/has taking sai cấu trúc."}, {"sec": "Part 5", "q": "Several candidates _______ at least two foreign languages fluently.", "o": ["speak", "speaks", "has spoken", "was spoken"], "a": 0, "t": 30, "x": "Several + danh từ số nhiều (candidates) nên động từ số nhiều: speak. Sau chỗ trống có tân ngữ two foreign languages nên cần chủ động. (B), (C) số ít. (D) bị động và số ít."}, {"sec": "Part 5", "q": "The rest of the guests for the Best Employee Award _______ to arrive after 7:00 p.m.", "o": ["expects", "expecting", "are expected", "is expected"], "a": 2, "t": 30, "x": "The rest of the + danh từ: động từ chia theo danh từ sau of. guests số nhiều, nên cần động từ số nhiều. Khách “được dự kiến” sẽ đến nên dùng bị động: are expected to arrive. (A) chủ động + số ít. (B) V-ing không làm động từ chính. (D) số ít."}, {"sec": "Part 5", "q": "Some of the pens in the shipment _______ faulty parts and cannot be used.", "o": ["has", "is", "was", "have"], "a": 3, "t": 30, "x": "Some of the pens: chia theo pens (số nhiều). Cụm in the shipment là bổ ngữ, bỏ qua. Câu có tân ngữ faulty parts nên cần động từ “có”: have. (A) số ít. (B), (C) is/was faulty parts sai nghĩa và số ít."}, {"sec": "Part 5", "q": "Half of the employees in the system maintenance department _______ recently.", "o": ["have quit", "was quit", "quitting", "quits"], "a": 0, "t": 30, "x": "Half of the + danh từ số nhiều (employees) nên động từ số nhiều. Trạng từ recently là dấu hiệu thì hiện tại hoàn thành: have quit. (B) bị động, số ít. (C) V-ing không làm động từ chính. (D) số ít."}, {"sec": "Part 5", "q": "We think that dissatisfaction with their jobs _______ the cause.", "o": ["are", "is", "were", "have"], "a": 1, "t": 30, "x": "Chủ ngữ của mệnh đề sau that là dissatisfaction (danh từ không đếm được, tính số ít). with their jobs chỉ là bổ ngữ, đừng để jobs đánh lừa. Văn cảnh nói về hiện tại (We think) nên chọn is. (A), (C) số nhiều. (D) have the cause sai nghĩa."}];
+const KEY="toeic-quiz-"+LESSON.id;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+const vn=s=>s?s.split("-").reverse().join("/"):"";
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+
+const SECS=[...new Set(ITEMS.map(i=>i.sec))];
+$("#chips").innerHTML=[`${ITEMS.length} câu`,...LESSON.chips].map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+$("#secs").innerHTML=SECS.map(s=>`<div class="secbox"><b>${esc(s)}</b><span>${ITEMS.filter(i=>i.sec===s).length} câu</span></div>`).join("");
+$("#name").value=store.name||""; $("#name").oninput=e=>{store.name=e.target.value;persist();};
+$("#date").value=today();
+if(store.best!=null) $("#best").textContent=`Kết quả tốt nhất của bạn trên máy này: ${store.best}/${store.bestN||"?"} câu đúng (${store.bestPct}%).`;
+
+/* ---------- audio ---------- */
+let player=null, stopAt=null;
+function playItem(it,btn){
+  if(!it.au&&!it.clip) return;
+  if(player){player.pause();}
+  btn&&btn.classList.add("playing");
+  const done=()=>btn&&btn.classList.remove("playing");
+  if(it.clip){player=new Audio(it.clip.src);player.currentTime=0;
+    const go=()=>{player.currentTime=it.clip.a;player.play().catch(done);};
+    player.addEventListener("loadedmetadata",go,{once:true});
+    player.ontimeupdate=()=>{if(player.currentTime>=it.clip.b){player.pause();done();}};
+  } else {player=new Audio(`../pre-vocab/audio/${it.au}-w-us.mp3`);player.play().catch(()=>{done();try{const u=new SpeechSynthesisUtterance(it.word||"");u.lang="en-US";speechSynthesis.speak(u);}catch(e){}});}
+  player.onended=done; player.onerror=done;
+}
+
+/* ---------- quiz ---------- */
+const SEC=20; let autoNext=null,order=[],pos=0,score=0,streak=0,maxStreak=0,answers={},timerId=null,tStart=0,locked=false,useTimer=true,round=1;
+function start(list){
+  order=list; pos=0; score=0; streak=0; maxStreak=0; answers={};
+  useTimer=true;
+  $("#start").classList.add("hide"); $("#result").classList.add("hide"); $("#quiz").classList.remove("hide");
+  show(); window.scrollTo({top:$("#quiz").offsetTop-10,behavior:"smooth"});
+}
+function show(){
+  const idx=order[pos], it=ITEMS[idx]; locked=false;
+  $("#qsec").textContent=it.sec; $("#qnum").textContent=`Câu ${pos+1} / ${order.length}`;
+  $("#qprog").style.width=(pos/order.length*100)+"%";
+  $("#qscore").textContent="Đúng "+score; $("#qstreak").textContent=streak>=2?`🔥 ${streak}`:"";
+  const hasAudio=!!(it.au||it.clip);
+  $("#listen").classList.toggle("hide",!hasAudio);
+  $("#listenTxt").textContent=it.clip?"Nghe câu hỏi và 3 câu trả lời (A), (B), (C), rồi chọn câu đúng. Được nghe lại.":"Nghe cách đọc";
+  $("#qtext").textContent=it.clip?"🎧 Part 2 · Chỉ nghe, không nhìn chữ":it.q;
+  $("#tiles").className="tiles";
+  $("#tiles").innerHTML=it.o.map((o,i)=>`<button class="tile" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span class="ot">${it.clip?"":esc(o)}</span></button>`).join(""); $("#tiles").classList.toggle("aural",!!it.clip);
+  $("#tiles").querySelectorAll(".tile").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  $("#fb").className="fb"; $("#nextBtn").classList.add("hide");
+  $("#playBtn").onclick=e=>playItem(it,e.currentTarget);
+  if(it.clip) setTimeout(()=>playItem(it,$("#playBtn")),350);
+  clearInterval(timerId);
+  clearTimeout(autoNext); const T=SEC*1000; tStart=Date.now()+(it.clip?(it.clip.b-it.clip.a)*1000+900:0);
+  $("#tbar").style.width="100%"; $("#timer").classList.remove("low");
+  if(useTimer) timerId=setInterval(()=>{const left=Math.min(1,1-(Date.now()-tStart)/T); $("#tbar").style.width=Math.max(0,left*100)+"%"; $("#timer").classList.toggle("low",left<.25); if(left<=0) pick(-1);},100);
+}
+function pick(i){
+  if(locked) return; locked=true; clearInterval(timerId);
+  const idx=order[pos], it=ITEMS[idx]; const ok=i===it.a;
+  if(ok) score++; streak=ok?streak+1:0; maxStreak=Math.max(maxStreak,streak);
+  answers[idx]={c:i,ok};
+  const tiles=$("#tiles"); tiles.classList.add("locked");
+  tiles.querySelectorAll(".tile").forEach((b,k)=>{b.disabled=true; if(k===it.a) b.classList.add("right"); else if(k===i) b.classList.add("wrong"); else b.classList.add("dim");});
+  if(it.clip){$("#qtext").textContent=it.q; tiles.querySelectorAll(".tile .ot").forEach((e,k)=>e.textContent=it.o[k]);}
+  const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=`<h3>${ok?"✓ Chính xác!":i<0?"⏰ Hết giờ":"✗ Chưa đúng"} </h3>${ok?"":`<p>Đáp án đúng: <b>${esc(it.o[it.a])}</b></p>`}${it.x?`<p style="margin-top:4px">${esc(it.x)}</p>`:""}`;
+  $("#qscore").textContent="Đúng "+score; $("#qstreak").textContent=streak>=2?`🔥 ${streak}`:"";
+  const nb=$("#nextBtn"); nb.textContent=pos+1<order.length?"Câu tiếp →":"Xem kết quả →"; nb.classList.remove("hide"); nb.focus({preventScroll:true});
+  if(i<0) autoNext=setTimeout(()=>nb.click(),2500);
+}
+$("#nextBtn").onclick=()=>{clearTimeout(autoNext); if(player)player.pause(); pos++; if(pos<order.length) show(); else finish();};
+document.addEventListener("keydown",e=>{if($("#quiz").classList.contains("hide"))return;
+  if(!locked&&/^[1-4a-dA-D]$/.test(e.key)){const i=isNaN(+e.key)?"abcd".indexOf(e.key.toLowerCase()):+e.key-1; const it=ITEMS[order[pos]]; if(i<it.o.length) pick(i);}
+  else if(locked&&e.key==="Enter"){e.preventDefault();$("#nextBtn").click();}});
+
+/* ---------- result ---------- */
+function finish(){
+  $("#quiz").classList.add("hide"); $("#result").classList.remove("hide");
+  const n=order.length, right=order.filter(i=>answers[i]&&answers[i].ok).length, pct=Math.round(right/n*100);
+  $("#ring").style.setProperty("--p",pct); $("#ringTxt").textContent=pct+"%";
+  $("#rScore").textContent=`${right}/${n} câu đúng`;
+  $("#rLine").innerHTML=`Chuỗi đúng dài nhất ${maxStreak} câu${round>1?" · lượt làm lại câu sai":""}`;
+  const secs=[...new Set(order.map(i=>ITEMS[i].sec))];
+  $("#rSecs").innerHTML=secs.map(s=>{const ids=order.filter(i=>ITEMS[i].sec===s), r=ids.filter(i=>answers[i].ok).length;
+    return `<tr><td>${esc(s)}</td><td>${r}/${ids.length}</td><td><div class="bar"><i style="width:${r/ids.length*100}%"></i></div></td></tr>`;}).join("");
+  const wrong=order.filter(i=>!answers[i].ok);
+  $("#retryWrong").classList.toggle("hide",!wrong.length);
+  $("#rvTitle").textContent=wrong.length?`Xem lại (${wrong.length} câu sai được đánh dấu đỏ)`:"Xem lại · không sai câu nào 🎉";
+  $("#review").innerHTML=order.map((i,k)=>{const it=ITEMS[i],a=answers[i];
+    return `<div class="rv ${a.ok?"":"no"}"><div class="q">${k+1}. [${esc(it.sec)}] ${esc(it.q)}</div>
+      <div class="a">${a.ok?`✓ <span class="c">${esc(it.o[it.a])}</span>`:`✗ Bạn chọn: <span class="y">${a.c<0?"(hết giờ)":esc(it.o[a.c])}</span> · Đáp án: <span class="c">${esc(it.o[it.a])}</span>`}</div>
+      ${!a.ok&&it.x?`<div class="x">${esc(it.x)}</div>`:""}</div>`;}).join("");
+  if(round===1){ if(store.bestPct==null||pct>store.bestPct){store.best=right;store.bestN=n;store.bestPct=pct;} store.last={date:$("#date").value,score,pct,right,n}; persist(); }
+  store._lastWrong=wrong;
+  window.scrollTo({top:$("#result").offsetTop-10,behavior:"smooth"});
+}
+function printHead(){
+  const n=order.length, right=order.filter(i=>answers[i]&&answers[i].ok).length;
+  $("#printHead").innerHTML=`<h1 style="margin:0 0 2px;font-size:18pt;color:#16379b">${esc(LESSON.title)}</h1>
+   <div>Học viên: <b>${esc($("#name").value||"(chưa nhập tên)")}</b> · Ngày: <b>${vn($("#date").value)}</b> · Kết quả: <b>${right}/${n}</b> câu đúng${round>1?" (lượt làm lại câu sai)":""} · 20 giây/câu</div>`;
+}
+$("#printBtn").onclick=()=>{printHead();const t=document.title;document.title=`${LESSON.title} - ${$("#name").value||"hoc-vien"}`;window.print();setTimeout(()=>document.title=t,500);};
+window.addEventListener("beforeprint",printHead);
+const allIdx=()=>{const a=ITEMS.map((_,i)=>i); if($("#shuffle").checked){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}} return a;};
+$("#startBtn").onclick=()=>{round=1;start(allIdx());};
+$("#retryAll").onclick=()=>{round=1;start(allIdx());};
+$("#retryWrong").onclick=()=>{round++;start(store._lastWrong.slice());};
+</script>
+</body>
+</html>

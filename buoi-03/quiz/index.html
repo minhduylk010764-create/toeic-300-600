@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 3 · Quiz · TOEIC 300→600</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd8; --blue-dark:#16379b; --blue-soft:#e8eefc;
+  --yellow:#ffc928; --yellow-soft:#fff6d6;
+  --ink:#1a2233; --muted:#5d6779; --line:#e3e7ef; --bg:#f6f8fc; --card:#ffffff;
+  --ok:#1a9b5b; --ok-soft:#e3f6ec; --bad:#d64545; --bad-soft:#fdeaea;
+  --t1:#1f4fd8; --t2:#e0a400; --t3:#0e8c8c; --t4:#d9572b;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{background:var(--blue);color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--yellow);opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--blue-dark);display:grid;place-items:center;font-weight:800}
+.hero h1{font-size:clamp(24px,4.4vw,36px);line-height:1.2;margin:18px 0 6px;max-width:640px}
+.hero p{margin:0;opacity:.92;max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 30px rgba(22,55,155,.10);padding:20px;margin:-44px 0 24px;position:relative;z-index:2}
+.student{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:end}
+.field label,.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.field input:focus{outline:none;border-color:var(--blue)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-big{padding:14px 26px;font-size:17px}
+.btn-print{background:var(--yellow);color:var(--ink)}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.secbox{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.secbox b{display:block;font-size:15px}.secbox span{font-size:13px;color:var(--muted)}
+.opts-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px dashed var(--line)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;cursor:pointer;user-select:none}
+.switch input{width:18px;height:18px;accent-color:var(--blue)}
+.best{font-size:14px;color:var(--muted)}
+.how{background:var(--yellow-soft);border-left:5px solid var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px}
+
+/* quiz */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font-size:12.5px;font-weight:700;background:var(--blue-soft);color:var(--blue-dark);padding:4px 11px;border-radius:99px}
+.pill.y{background:var(--yellow-soft);color:#7a5a00}
+.score{font-weight:800;color:var(--blue-dark)}
+.streak{font-weight:800;color:#c27c00}
+.prog{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.timer{height:6px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;background:var(--yellow);width:100%}
+.timer.low i{background:var(--bad)}
+.qtext{font-size:clamp(19px,3.2vw,24px);font-weight:700;line-height:1.4;margin:0 0 14px;white-space:pre-line}
+.listen{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(31,79,216,.25)}
+.play svg{width:22px;height:22px}
+.play.playing{background:var(--yellow);color:var(--ink)}
+.listen span{font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:16px;padding:18px 16px;color:#fff;font-weight:700;font-size:16.5px;text-align:left;min-height:84px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s,opacity .2s}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile .k{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px}
+.tile:nth-child(1){background:var(--t1)}.tile:nth-child(2){background:var(--t2)}.tile:nth-child(3){background:var(--t3)}.tile:nth-child(4){background:var(--t4)}
+.tiles.locked .tile{cursor:default}
+.tiles.locked .tile.dim{opacity:.35}
+.tile.right{background:var(--ok)!important;opacity:1!important;box-shadow:0 0 0 4px var(--ok-soft)}
+.tile.wrong{background:var(--bad)!important;opacity:1!important}
+.tiles.aural .tile{justify-content:center;min-height:70px}.tiles.aural .tile .k{width:44px;height:44px;font-size:22px}
+.tiles.locked.aural .tile{justify-content:flex-start}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft)} .fb.no{background:var(--bad-soft)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb.ok h3{color:var(--ok)} .fb.no h3{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.fb .pts{font-weight:800;color:var(--blue-dark)}
+.nextrow{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* result */
+.big{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--bg) 0)}
+.ring div{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:24px}
+.bigtxt b{font-size:28px;color:var(--blue-dark);display:block;line-height:1.1}
+.bigtxt span{color:var(--muted);font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.4px}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.rv{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;break-inside:avoid}
+.rv.no{border-color:#f2c1c1;background:#fffafa}
+.rv .q{font-weight:700}
+.rv .a{font-size:14px;margin-top:4px}
+.rv .a .y{color:var(--bad);text-decoration:line-through}
+.rv .a .c{color:var(--ok);font-weight:700}
+.rv .x{font-size:13.5px;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+h2{font-size:20px;margin:22px 0 8px}
+.print-only{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+.hide{display:none!important}
+@media (max-width:640px){
+  .tiles{grid-template-columns:1fr}
+  .tile{min-height:60px;padding:14px}
+  .student{grid-template-columns:1fr}
+  .hero{padding-bottom:58px}
+  .hero::after{width:150px;height:150px;right:-50px;top:-50px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10.5pt}
+  .hero,#start,#quiz,.actions,footer,.no-print{display:none!important}
+  .panel{box-shadow:none;margin:0;padding:0}
+  .print-only{display:block}
+  #result{display:block!important}
+  .rv{padding:6px 10px;margin-top:6px}
+  .ring{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot">T</span> TOEIC 300 → 600</div>
+    <h1>Buổi 3 · Quiz ôn tập</h1>
+    <p>Ôn lại từ vựng, Basic Points và bài luyện của Buổi 3 (Part 2 Who/Where · Các thì cơ bản). Làm sau buổi học, trước buổi tiếp theo.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel" id="start">
+    <div class="student">
+      <div class="field"><label for="name">Họ và tên học viên</label><input id="name" placeholder="Nhập tên của bạn"></div>
+      <div class="field"><label for="date">Ngày làm bài</label><input id="date" type="date"></div>
+    </div>
+    <div class="secs" id="secs"></div>
+    <div class="opts-row">
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <label class="switch"><input type="checkbox" id="shuffle"> Xáo thứ tự câu</label>
+      </div>
+      <button class="btn btn-blue btn-big" id="startBtn">Bắt đầu ▶</button>
+    </div>
+    <div class="best" id="best"></div>
+    <div class="how"><b>Luật làm bài:</b> mỗi câu có <b>20 giây</b> (câu nghe thì tính từ lúc audio đọc xong). Hết giờ, câu đó tính là sai và bài tự chuyển sang câu tiếp theo. Kết quả tính bằng số câu đúng. Làm xong, bấm <b>In / Lưu PDF</b> và gửi file cho giáo viên. Bạn được làm lại bao nhiêu lần cũng được.</div>
+  </section>
+
+  <section class="panel hide" id="quiz">
+    <div class="topbar">
+      <span><span class="pill" id="qsec"></span> <span class="pill y" id="qnum"></span></span>
+      <span><span class="streak" id="qstreak"></span> &nbsp;<span class="score" id="qscore">Đúng 0</span></span>
+    </div>
+    <div class="prog"><i id="qprog"></i></div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <div class="listen hide" id="listen"><button class="play" id="playBtn" aria-label="Nghe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button><span id="listenTxt"></span></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="fb" id="fb"></div>
+    <div class="nextrow"><button class="btn btn-ok btn-big hide" id="nextBtn">Câu tiếp →</button></div>
+  </section>
+
+  <section class="panel hide" id="result">
+    <div class="print-only" id="printHead"></div>
+    <div class="big">
+      <div class="ring" id="ring"><div id="ringTxt"></div></div>
+      <div class="bigtxt"><b id="rScore"></b><span id="rLine"></span></div>
+    </div>
+    <table><thead><tr><th>Phần</th><th>Đúng</th><th style="width:40%"></th></tr></thead><tbody id="rSecs"></tbody></table>
+    <div class="actions">
+      <button class="btn btn-print" id="printBtn">🖨 In / Lưu PDF</button>
+      <button class="btn btn-blue" id="retryWrong">Làm lại câu sai</button>
+      <button class="btn btn-ghost" id="retryAll">Làm lại từ đầu</button>
+    </div>
+    <h2 id="rvTitle">Xem lại</h2>
+    <div id="review"></div>
+  </section>
+  <footer>Câu hỏi soạn từ Pre-Vocab, Hackers TOEIC Listening và Hackers TOEIC Start Reading</footer>
+</main>
+<script>
+const LESSON={"id": "buoi-03-quiz", "title": "Buổi 3 · Quiz ôn tập", "chips": ["Part 2 Who/Where · Các thì cơ bản", "≈ 15 phút"]};
+const ITEMS=[{"sec": "Từ vựng", "q": "Nghĩa của “supervisor” là gì?", "o": ["phó chủ tịch, phó giám đốc", "ngăn kéo", "phòng tính lương", "người giám sát, quản lý trực tiếp"], "a": 3, "t": 20, "x": "supervisor (n.) = người giám sát, quản lý trực tiếp. Ví dụ: My supervisor approved the plan.", "au": "b3-01-supervisor", "word": "supervisor"}, {"sec": "Từ vựng", "q": "Nghĩa của “receptionist” là gì?", "o": ["ngăn kéo", "hỏi ý kiến, tham khảo", "lễ tân", "hội đồng quản trị"], "a": 2, "t": 20, "x": "receptionist (n.) = lễ tân. Ví dụ: Please leave the package with the receptionist.", "au": "b3-02-receptionist", "word": "receptionist"}, {"sec": "Từ vựng", "q": "Nghĩa của “representative” là gì?", "o": ["lễ tân", "người giám sát, quản lý trực tiếp", "người đại diện, nhân viên (bán hàng, CSKH)", "phòng thu mua"], "a": 2, "t": 20, "x": "representative (n.) = người đại diện, nhân viên (bán hàng, CSKH). Ví dụ: A sales representative will call you back.", "au": "b3-03-representative", "word": "representative"}, {"sec": "Từ vựng", "q": "Nghĩa của “vice president” là gì?", "o": ["phó chủ tịch, phó giám đốc", "ngay góc đường, rất gần", "chịu trách nhiệm về", "bộ phận nhân sự (HR)"], "a": 0, "t": 20, "x": "vice president (n.) = phó chủ tịch, phó giám đốc. Ví dụ: The vice president is in charge of the new branch.", "au": "b3-04-vice-president", "word": "vice president"}, {"sec": "Từ vựng", "q": "Nghĩa của “board of directors” là gì?", "o": ["phòng thu mua", "người đại diện, nhân viên (bán hàng, CSKH)", "hội đồng quản trị", "đối diện"], "a": 2, "t": 20, "x": "board of directors (n.) = hội đồng quản trị. Ví dụ: The board of directors will decide next week.", "au": "b3-05-board-of-directors", "word": "board of directors"}, {"sec": "Từ vựng", "q": "Nghĩa của “personnel” là gì?", "o": ["phụ trách, chịu trách nhiệm", "ngay góc đường, rất gần", "phòng nhân sự; nhân viên", "quầy phía trước (quầy tiếp khách)"], "a": 2, "t": 20, "x": "personnel (n.) = phòng nhân sự; nhân viên. Ví dụ: It was Elaine from personnel.", "au": "b3-06-personnel", "word": "personnel"}, {"sec": "Từ vựng", "q": "Nghĩa của “human resources” là gì?", "o": ["đối diện", "ngay góc đường, rất gần", "bộ phận nhân sự (HR)", "phòng tính lương"], "a": 2, "t": 20, "x": "human resources (n.) = bộ phận nhân sự (HR). Ví dụ: Ask someone in human resources.", "au": "b3-07-human-resources", "word": "human resources"}, {"sec": "Từ vựng", "q": "Nghĩa của “payroll department” là gì?", "o": ["tủ đựng hồ sơ", "hội đồng quản trị", "phòng tính lương", "đối diện"], "a": 2, "t": 20, "x": "payroll department (n.) = phòng tính lương. Ví dụ: The payroll department handles our salaries.", "au": "b3-08-payroll-department", "word": "payroll department"}, {"sec": "Từ vựng", "q": "Nghĩa của “purchasing department” là gì?", "o": ["người đại diện, nhân viên (bán hàng, CSKH)", "phòng thu mua", "trụ sở chính", "phó chủ tịch, phó giám đốc"], "a": 1, "t": 20, "x": "purchasing department (n.) = phòng thu mua. Ví dụ: The purchasing department orders all the paper.", "au": "b3-09-purchasing-department", "word": "purchasing department"}, {"sec": "Từ vựng", "q": "Nghĩa của “be in charge of” là gì?", "o": ["chi nhánh", "đối diện", "phụ trách, chịu trách nhiệm", "phó chủ tịch, phó giám đốc"], "a": 2, "t": 20, "x": "be in charge of (phr.) = phụ trách, chịu trách nhiệm. Ví dụ: Ms. Lee is in charge of the project.", "au": "b3-10-be-in-charge-of", "word": "be in charge of"}, {"sec": "Từ vựng", "q": "Nghĩa của “be responsible for” là gì?", "o": ["chi nhánh", "chịu trách nhiệm về", "ngăn kéo", "đối diện"], "a": 1, "t": 20, "x": "be responsible for (phr.) = chịu trách nhiệm về. Ví dụ: Mr. Kim is responsible for training new staff.", "au": "b3-11-be-responsible-for", "word": "be responsible for"}, {"sec": "Từ vựng", "q": "Nghĩa của “consult” là gì?", "o": ["hỏi ý kiến, tham khảo", "phòng nhân sự; nhân viên", "lễ tân", "ngăn kéo"], "a": 0, "t": 20, "x": "consult (v.) = hỏi ý kiến, tham khảo. Ví dụ: The supervisor should be consulted.", "au": "b3-12-consult", "word": "consult"}, {"sec": "Từ vựng", "q": "Nghĩa của “headquarters” là gì?", "o": ["phòng tính lương", "trụ sở chính", "bên kia đường", "người giám sát, quản lý trực tiếp"], "a": 1, "t": 20, "x": "headquarters (n.) = trụ sở chính. Ví dụ: Someone from the headquarters.", "au": "b3-13-headquarters", "word": "headquarters"}, {"sec": "Từ vựng", "q": "Nghĩa của “branch” là gì?", "o": ["hội đồng quản trị", "phòng tính lương", "trụ sở chính", "chi nhánh"], "a": 3, "t": 20, "x": "branch (n.) = chi nhánh. Ví dụ: At our Middleburgh branch.", "au": "b3-14-branch", "word": "branch"}, {"sec": "Từ vựng", "q": "Nghĩa của “file cabinet” là gì?", "o": ["người giám sát, quản lý trực tiếp", "ngăn kéo", "tủ đựng hồ sơ", "quầy phía trước (quầy tiếp khách)"], "a": 2, "t": 20, "x": "file cabinet (n.) = tủ đựng hồ sơ. Ví dụ: It's in the file cabinet.", "au": "b3-15-file-cabinet", "word": "file cabinet"}, {"sec": "Từ vựng", "q": "Nghĩa của “drawer” là gì?", "o": ["phòng thu mua", "ngăn kéo", "chịu trách nhiệm về", "lễ tân"], "a": 1, "t": 20, "x": "drawer (n.) = ngăn kéo. Ví dụ: They are in the bottom drawer.", "au": "b3-16-drawer", "word": "drawer"}, {"sec": "Từ vựng", "q": "Nghĩa của “front counter” là gì?", "o": ["phụ trách, chịu trách nhiệm", "trụ sở chính", "quầy phía trước (quầy tiếp khách)", "tủ đựng hồ sơ"], "a": 2, "t": 20, "x": "front counter (n.) = quầy phía trước (quầy tiếp khách). Ví dụ: Please wait at the front counter.", "au": "b3-17-front-counter", "word": "front counter"}, {"sec": "Từ vựng", "q": "Nghĩa của “around the corner” là gì?", "o": ["quầy phía trước (quầy tiếp khách)", "ngay góc đường, rất gần", "hỏi ý kiến, tham khảo", "lễ tân"], "a": 1, "t": 20, "x": "around the corner (phr.) = ngay góc đường, rất gần. Ví dụ: There's a bank around the corner.", "au": "b3-18-around-the-corner", "word": "around the corner"}, {"sec": "Từ vựng", "q": "Nghĩa của “across the street” là gì?", "o": ["chịu trách nhiệm về", "bên kia đường", "người đại diện, nhân viên (bán hàng, CSKH)", "người giám sát, quản lý trực tiếp"], "a": 1, "t": 20, "x": "across the street (phr.) = bên kia đường. Ví dụ: The post office is across the street.", "au": "b3-19-across-the-street", "word": "across the street"}, {"sec": "Từ vựng", "q": "Nghĩa của “opposite” là gì?", "o": ["đối diện", "chi nhánh", "phụ trách, chịu trách nhiệm", "bên kia đường"], "a": 0, "t": 20, "x": "opposite (prep.) = đối diện. Ví dụ: The café is opposite the building.", "au": "b3-20-opposite", "word": "opposite"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: đối diện): The café is _______ the building.", "o": ["vice president", "supervisor", "opposite", "drawer"], "a": 2, "t": 30, "x": "The café is opposite the building. (đối diện)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: ngăn kéo): They are in the bottom _______.", "o": ["payroll department", "headquarters", "drawer", "branch"], "a": 2, "t": 30, "x": "They are in the bottom drawer. (ngăn kéo)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: người đại diện, nhân viên (bán hàng, CSKH)): A sales _______ will call you back.", "o": ["file cabinet", "front counter", "supervisor", "representative"], "a": 3, "t": 30, "x": "A sales representative will call you back. (người đại diện, nhân viên (bán hàng, CSKH))"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: ngay góc đường, rất gần): There's a bank _______.", "o": ["be responsible for", "be in charge of", "across the street", "around the corner"], "a": 3, "t": 30, "x": "There's a bank around the corner. (ngay góc đường, rất gần)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: phó chủ tịch, phó giám đốc): The _______ is in charge of the new branch.", "o": ["board of directors", "drawer", "vice president", "personnel"], "a": 2, "t": 30, "x": "The vice president is in charge of the new branch. (phó chủ tịch, phó giám đốc)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: chi nhánh): At our Middleburgh _______.", "o": ["human resources", "branch", "front counter", "headquarters"], "a": 1, "t": 30, "x": "At our Middleburgh branch. (chi nhánh)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: lễ tân): Please leave the package with the _______.", "o": ["payroll department", "receptionist", "file cabinet", "drawer"], "a": 1, "t": 30, "x": "Please leave the package with the receptionist. (lễ tân)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: tủ đựng hồ sơ): It's in the _______.", "o": ["file cabinet", "personnel", "front counter", "receptionist"], "a": 0, "t": 30, "x": "It's in the file cabinet. (tủ đựng hồ sơ)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: phòng nhân sự; nhân viên): It was Elaine from _______.", "o": ["receptionist", "personnel", "purchasing department", "drawer"], "a": 1, "t": 30, "x": "It was Elaine from personnel. (phòng nhân sự; nhân viên)"}, {"sec": "Điền từ", "q": "Chọn từ đúng (gợi ý: phòng tính lương): The _______ handles our salaries.", "o": ["file cabinet", "board of directors", "purchasing department", "payroll department"], "a": 3, "t": 30, "x": "The payroll department handles our salaries. (phòng tính lương)"}, {"sec": "Basic Points", "q": "“How much will dinner probably cost?” · câu trả lời nào phù hợp?", "o": ["The restaurant takes credit cards.", "Less than 20 dollars."], "a": 1, "t": 20, "x": "How much will dinner probably cost?"}, {"sec": "Basic Points", "q": "“Where are you going on vacation?” · câu trả lời nào phù hợp?", "o": ["For about 2 weeks.", "To the Bahamas."], "a": 1, "t": 20, "x": "Where are you going on vacation?"}, {"sec": "Basic Points", "q": "“Do you know which way it is?” · câu trả lời nào phù hợp?", "o": ["About 50 more kilometers.", "Just take a left over there."], "a": 1, "t": 20, "x": "Do you know which way it is?"}, {"sec": "Basic Points", "q": "“Why has the plant been shut down?” · câu trả lời nào phù hợp?", "o": ["For about 2 months.", "There was a possible chemical spill."], "a": 1, "t": 20, "x": "Why has the plant been shut down?"}, {"sec": "Basic Points", "q": "“When will Sharon be leaving?” · câu trả lời nào phù hợp?", "o": ["Not until Wednesday.", "On a business trip."], "a": 0, "t": 20, "x": "When will Sharon be leaving?"}, {"sec": "Basic Points", "q": "“What does she do for a living?” · câu trả lời nào phù hợp?", "o": ["She works at a publishing company.", "I work at the law firm."], "a": 0, "t": 20, "x": "What does she do for a living?"}, {"sec": "Basic Points", "q": "“Who will be making the design?” · câu trả lời nào phù hợp?", "o": ["A freelance artist.", "It's been designated as top priority."], "a": 0, "t": 20, "x": "Who will be making the design?"}, {"sec": "Basic Points", "q": "“Can you tell me where the meeting is going to be held?” · câu trả lời nào phù hợp?", "o": ["In the conference room.", "Early in the morning."], "a": 0, "t": 20, "x": "Can you tell me where the meeting is going to be held?"}, {"sec": "Basic Points", "q": "“How do you like the new desks?” · câu trả lời nào phù hợp?", "o": ["The one in the corner.", "They look all right to me."], "a": 1, "t": 20, "x": "How do you like the new desks?"}, {"sec": "Basic Points", "q": "“Why did she have to go early?” · câu trả lời nào phù hợp?", "o": ["She got an important call.", "We should catch the earlier train."], "a": 0, "t": 20, "x": "Why did she have to go early?"}, {"sec": "Part 2", "q": "Who did you ask about the project?", "o": ["The supervisor should be consulted.", "Dave Rowles in marketing.", "It will be completed in a week."], "a": 1, "t": 30, "x": "Câu hỏi Who nên đáp án là tên người hoặc chức danh: (B) Dave Rowles in marketing có cả tên và phòng ban. (A) là bẫy: có chức danh supervisor, nhưng câu hỏi ở quá khứ (did you ask) còn đáp án lại khuyên nên hỏi ý kiến. (C) trả lời When.", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 3.7300000000000004, "b": 17.209999999999997}}, {"sec": "Part 2", "q": "Whose office will be next to mine?", "o": ["It is the new manager's.", "No, it's Mr. Ford's car.", "Your speech will be next."], "a": 0, "t": 30, "x": "Whose hỏi sở hữu: the new manager's = văn phòng của quản lý mới. (B) mở đầu bằng No: câu hỏi có từ để hỏi thì không trả lời Yes/No. (C) lặp lại từ next nhưng sai nghĩa.", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 20.259999999999998, "b": 34.03}}, {"sec": "Part 2", "q": "Who put up the notice on the company bulletin board?", "o": ["At about six o'clock.", "It was Elaine from personnel.", "To let everyone know about it."], "a": 1, "t": 30, "x": "Who → người: Elaine from personnel (tên + phòng nhân sự, từ đã học ở Pre-Vocab). (A) trả lời When, (C) trả lời Why. Mẹo: nghe được từ để hỏi ở đầu câu là loại được 2/3 đáp án.", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 38.7, "b": 52.269999999999996}}, {"sec": "Part 2", "q": "Whom should I talk to about the property price?", "o": ["You can use the property if you want.", "Yes, he's the one in charge of property.", "You can discuss it with me."], "a": 2, "t": 30, "x": "Whom → người: with me (cứ nói với tôi). Đáp án đúng ở Part 2 hay dùng I / you / me thay cho tên người. (A) lặp từ property. (B) mở đầu bằng Yes nên sai ngay, dù có cụm in charge of nghe rất “Who”.", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 56.620000000000005, "b": 70.88000000000001}}, {"sec": "Part 2", "q": "Where did you pick up that handbag?", "o": ["Yes, it is quite handy.", "That's fine. I will pick you up.", "It was a birthday present."], "a": 2, "t": 30, "x": "Đáp án gián tiếp: không nói mua ở đâu mà nói đó là quà sinh nhật, tức là không tự mua. (A) có Yes, và handy gần âm với handbag. (B) lặp cụm pick up nhưng mang nghĩa “đón”.", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 136.54999999999998, "b": 149.32}}, {"sec": "Part 2", "q": "Where can I buy some cosmetics?", "o": ["You look very good.", "Try the department store.", "I don't need it anymore."], "a": 1, "t": 30, "x": "Where → nơi chốn: the department store. (A) và (C) liên tưởng tới mỹ phẩm (trông đẹp, không cần nữa) nhưng không chỉ ra địa điểm nào.", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 152.39, "b": 165.70000000000002}}, {"sec": "Part 2", "q": "Where are the program schedules for the seminar?", "o": ["I plan on being there a bit early.", "There are still a few programs available.", "On the top shelf over there."], "a": 2, "t": 30, "x": "Where → vị trí: on the top shelf over there (giới từ + nơi chốn). (B) lặp từ program. (A) nói về thời gian (đến sớm).", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 170.17999999999998, "b": 184.84}}, {"sec": "Part 2", "q": "Where is the report from the budget department?", "o": ["It won't be completed until this afternoon.", "Bring it to my desk.", "Yes, I've already finished the report."], "a": 0, "t": 30, "x": "Đáp án gián tiếp rất hay gặp: báo cáo chưa làm xong nên chưa có ở đâu cả. (B) có my desk nghe như nơi chốn, nhưng là lời nhờ mang đến chứ không trả lời “ở đâu”. (C) mở đầu bằng Yes.", "clip": {"src": "../live-board-lab/audio/b3-hackers-practice.mp3", "a": 187.85999999999999, "b": 203.33}}, {"sec": "Part 5", "q": "This time tomorrow, Chris _______ an important conference.", "o": ["is attending", "will be attending"], "a": 1, "t": 30, "x": "This time tomorrow (giờ này ngày mai) là một thời điểm cụ thể trong tương lai nên dùng tương lai tiếp diễn: will be attending. (A) hiện tại tiếp diễn gắn với now."}, {"sec": "Part 5", "q": "She _______ on her report when the fire took place.", "o": ["worked", "was working"], "a": 1, "t": 30, "x": "Một việc đang diễn ra thì việc khác xen vào (when the fire took place, quá khứ đơn) nên dùng quá khứ tiếp diễn: was working. (A) quá khứ đơn làm mất nghĩa “đang làm dở”."}, {"sec": "Part 5", "q": "Ms. Thomas _______ in the employee development session at 3 o'clock yesterday.", "o": ["participates", "to participate", "is participating", "was participating"], "a": 3, "t": 30, "x": "at 3 o'clock yesterday là một thời điểm cụ thể trong quá khứ nên dùng quá khứ tiếp diễn: was participating. (A), (C) là thì hiện tại. (B) to-V không làm động từ chính của câu."}, {"sec": "Part 5", "q": "The manufacturer _______ changes to its billing procedures now.", "o": ["implements", "implemented", "implementing", "is implementing"], "a": 3, "t": 30, "x": "Dấu hiệu now → hiện tại tiếp diễn: is implementing (chủ ngữ số ít). (A) hiện tại đơn dùng cho thói quen hoặc sự thật. (B) quá khứ. (C) V-ing đứng một mình thiếu is."}, {"sec": "Part 5", "q": "The cost of living in the country _______ by 17 percent over the last 15 years.", "o": ["will rise", "has risen", "rising", "rise"], "a": 1, "t": 30, "x": "over the last 15 years (trong 15 năm qua) là quãng thời gian từ quá khứ kéo đến hiện tại nên dùng hiện tại hoàn thành: has risen. (A) tương lai. (C) V-ing không làm động từ chính. (D) chủ ngữ the cost số ít, không đi với rise."}, {"sec": "Part 5", "q": "Mr. Jantick _______ in the military for six months by the end of the year.", "o": ["been served", "has served", "will serve", "will have served"], "a": 3, "t": 30, "x": "by the end of the year (tính đến cuối năm nay, một mốc tương lai) cộng với for six months → tương lai hoàn thành: will have served. (B) chỉ tính đến hiện tại. (C) không diễn tả được “đến mốc đó là đủ 6 tháng”. (A) sai cấu trúc."}, {"sec": "Part 5", "q": "The Business Training Program _______ the most popular of all the programs we have offered over the past two years.", "o": ["will be", "was", "had been", "has been"], "a": 3, "t": 30, "x": "over the past two years → hiện tại hoàn thành has been; mệnh đề sau cũng dùng we have offered. (C) quá khứ hoàn thành cần một mốc khác trong quá khứ. (A) tương lai, (B) quá khứ đơn không nối được tới hiện tại."}, {"sec": "Part 5", "q": "The qualified candidate _______ training programs related to marketing strategies and management starting next month.", "o": ["conducts", "conducted", "will conduct", "has conducted"], "a": 2, "t": 30, "x": "Dấu hiệu starting next month (bắt đầu từ tháng sau) → tương lai: will conduct. Ứng viên còn chưa được tuyển, nên (B) quá khứ và (D) hiện tại hoàn thành vô lý. (A) hiện tại đơn chỉ thói quen."}];
+const KEY="toeic-quiz-"+LESSON.id;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+const vn=s=>s?s.split("-").reverse().join("/"):"";
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+
+const SECS=[...new Set(ITEMS.map(i=>i.sec))];
+$("#chips").innerHTML=[`${ITEMS.length} câu`,...LESSON.chips].map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+$("#secs").innerHTML=SECS.map(s=>`<div class="secbox"><b>${esc(s)}</b><span>${ITEMS.filter(i=>i.sec===s).length} câu</span></div>`).join("");
+$("#name").value=store.name||""; $("#name").oninput=e=>{store.name=e.target.value;persist();};
+$("#date").value=today();
+if(store.best!=null) $("#best").textContent=`Kết quả tốt nhất của bạn trên máy này: ${store.best}/${store.bestN||"?"} câu đúng (${store.bestPct}%).`;
+
+/* ---------- audio ---------- */
+let player=null, stopAt=null;
+function playItem(it,btn){
+  if(!it.au&&!it.clip) return;
+  if(player){player.pause();}
+  btn&&btn.classList.add("playing");
+  const done=()=>btn&&btn.classList.remove("playing");
+  if(it.clip){player=new Audio(it.clip.src);player.currentTime=0;
+    const go=()=>{player.currentTime=it.clip.a;player.play().catch(done);};
+    player.addEventListener("loadedmetadata",go,{once:true});
+    player.ontimeupdate=()=>{if(player.currentTime>=it.clip.b){player.pause();done();}};
+  } else {player=new Audio(`../pre-vocab/audio/${it.au}-w-us.mp3`);player.play().catch(()=>{done();try{const u=new SpeechSynthesisUtterance(it.word||"");u.lang="en-US";speechSynthesis.speak(u);}catch(e){}});}
+  player.onended=done; player.onerror=done;
+}
+
+/* ---------- quiz ---------- */
+const SEC=20; let autoNext=null,order=[],pos=0,score=0,streak=0,maxStreak=0,answers={},timerId=null,tStart=0,locked=false,useTimer=true,round=1;
+function start(list){
+  order=list; pos=0; score=0; streak=0; maxStreak=0; answers={};
+  useTimer=true;
+  $("#start").classList.add("hide"); $("#result").classList.add("hide"); $("#quiz").classList.remove("hide");
+  show(); window.scrollTo({top:$("#quiz").offsetTop-10,behavior:"smooth"});
+}
+function show(){
+  const idx=order[pos], it=ITEMS[idx]; locked=false;
+  $("#qsec").textContent=it.sec; $("#qnum").textContent=`Câu ${pos+1} / ${order.length}`;
+  $("#qprog").style.width=(pos/order.length*100)+"%";
+  $("#qscore").textContent="Đúng "+score; $("#qstreak").textContent=streak>=2?`🔥 ${streak}`:"";
+  const hasAudio=!!(it.au||it.clip);
+  $("#listen").classList.toggle("hide",!hasAudio);
+  $("#listenTxt").textContent=it.clip?"Nghe câu hỏi và 3 câu trả lời (A), (B), (C), rồi chọn câu đúng. Được nghe lại.":"Nghe cách đọc";
+  $("#qtext").textContent=it.clip?"🎧 Part 2 · Chỉ nghe, không nhìn chữ":it.q;
+  $("#tiles").className="tiles";
+  $("#tiles").innerHTML=it.o.map((o,i)=>`<button class="tile" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span class="ot">${it.clip?"":esc(o)}</span></button>`).join(""); $("#tiles").classList.toggle("aural",!!it.clip);
+  $("#tiles").querySelectorAll(".tile").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  $("#fb").className="fb"; $("#nextBtn").classList.add("hide");
+  $("#playBtn").onclick=e=>playItem(it,e.currentTarget);
+  if(it.clip) setTimeout(()=>playItem(it,$("#playBtn")),350);
+  clearInterval(timerId);
+  clearTimeout(autoNext); const T=SEC*1000; tStart=Date.now()+(it.clip?(it.clip.b-it.clip.a)*1000+900:0);
+  $("#tbar").style.width="100%"; $("#timer").classList.remove("low");
+  if(useTimer) timerId=setInterval(()=>{const left=Math.min(1,1-(Date.now()-tStart)/T); $("#tbar").style.width=Math.max(0,left*100)+"%"; $("#timer").classList.toggle("low",left<.25); if(left<=0) pick(-1);},100);
+}
+function pick(i){
+  if(locked) return; locked=true; clearInterval(timerId);
+  const idx=order[pos], it=ITEMS[idx]; const ok=i===it.a;
+  if(ok) score++; streak=ok?streak+1:0; maxStreak=Math.max(maxStreak,streak);
+  answers[idx]={c:i,ok};
+  const tiles=$("#tiles"); tiles.classList.add("locked");
+  tiles.querySelectorAll(".tile").forEach((b,k)=>{b.disabled=true; if(k===it.a) b.classList.add("right"); else if(k===i) b.classList.add("wrong"); else b.classList.add("dim");});
+  if(it.clip){$("#qtext").textContent=it.q; tiles.querySelectorAll(".tile .ot").forEach((e,k)=>e.textContent=it.o[k]);}
+  const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=`<h3>${ok?"✓ Chính xác!":i<0?"⏰ Hết giờ":"✗ Chưa đúng"} </h3>${ok?"":`<p>Đáp án đúng: <b>${esc(it.o[it.a])}</b></p>`}${it.x?`<p style="margin-top:4px">${esc(it.x)}</p>`:""}`;
+  $("#qscore").textContent="Đúng "+score; $("#qstreak").textContent=streak>=2?`🔥 ${streak}`:"";
+  const nb=$("#nextBtn"); nb.textContent=pos+1<order.length?"Câu tiếp →":"Xem kết quả →"; nb.classList.remove("hide"); nb.focus({preventScroll:true});
+  if(i<0) autoNext=setTimeout(()=>nb.click(),2500);
+}
+$("#nextBtn").onclick=()=>{clearTimeout(autoNext); if(player)player.pause(); pos++; if(pos<order.length) show(); else finish();};
+document.addEventListener("keydown",e=>{if($("#quiz").classList.contains("hide"))return;
+  if(!locked&&/^[1-4a-dA-D]$/.test(e.key)){const i=isNaN(+e.key)?"abcd".indexOf(e.key.toLowerCase()):+e.key-1; const it=ITEMS[order[pos]]; if(i<it.o.length) pick(i);}
+  else if(locked&&e.key==="Enter"){e.preventDefault();$("#nextBtn").click();}});
+
+/* ---------- result ---------- */
+function finish(){
+  $("#quiz").classList.add("hide"); $("#result").classList.remove("hide");
+  const n=order.length, right=order.filter(i=>answers[i]&&answers[i].ok).length, pct=Math.round(right/n*100);
+  $("#ring").style.setProperty("--p",pct); $("#ringTxt").textContent=pct+"%";
+  $("#rScore").textContent=`${right}/${n} câu đúng`;
+  $("#rLine").innerHTML=`Chuỗi đúng dài nhất ${maxStreak} câu${round>1?" · lượt làm lại câu sai":""}`;
+  const secs=[...new Set(order.map(i=>ITEMS[i].sec))];
+  $("#rSecs").innerHTML=secs.map(s=>{const ids=order.filter(i=>ITEMS[i].sec===s), r=ids.filter(i=>answers[i].ok).length;
+    return `<tr><td>${esc(s)}</td><td>${r}/${ids.length}</td><td><div class="bar"><i style="width:${r/ids.length*100}%"></i></div></td></tr>`;}).join("");
+  const wrong=order.filter(i=>!answers[i].ok);
+  $("#retryWrong").classList.toggle("hide",!wrong.length);
+  $("#rvTitle").textContent=wrong.length?`Xem lại (${wrong.length} câu sai được đánh dấu đỏ)`:"Xem lại · không sai câu nào 🎉";
+  $("#review").innerHTML=order.map((i,k)=>{const it=ITEMS[i],a=answers[i];
+    return `<div class="rv ${a.ok?"":"no"}"><div class="q">${k+1}. [${esc(it.sec)}] ${esc(it.q)}</div>
+      <div class="a">${a.ok?`✓ <span class="c">${esc(it.o[it.a])}</span>`:`✗ Bạn chọn: <span class="y">${a.c<0?"(hết giờ)":esc(it.o[a.c])}</span> · Đáp án: <span class="c">${esc(it.o[it.a])}</span>`}</div>
+      ${!a.ok&&it.x?`<div class="x">${esc(it.x)}</div>`:""}</div>`;}).join("");
+  if(round===1){ if(store.bestPct==null||pct>store.bestPct){store.best=right;store.bestN=n;store.bestPct=pct;} store.last={date:$("#date").value,score,pct,right,n}; persist(); }
+  store._lastWrong=wrong;
+  window.scrollTo({top:$("#result").offsetTop-10,behavior:"smooth"});
+}
+function printHead(){
+  const n=order.length, right=order.filter(i=>answers[i]&&answers[i].ok).length;
+  $("#printHead").innerHTML=`<h1 style="margin:0 0 2px;font-size:18pt;color:#16379b">${esc(LESSON.title)}</h1>
+   <div>Học viên: <b>${esc($("#name").value||"(chưa nhập tên)")}</b> · Ngày: <b>${vn($("#date").value)}</b> · Kết quả: <b>${right}/${n}</b> câu đúng${round>1?" (lượt làm lại câu sai)":""} · 20 giây/câu</div>`;
+}
+$("#printBtn").onclick=()=>{printHead();const t=document.title;document.title=`${LESSON.title} - ${$("#name").value||"hoc-vien"}`;window.print();setTimeout(()=>document.title=t,500);};
+window.addEventListener("beforeprint",printHead);
+const allIdx=()=>{const a=ITEMS.map((_,i)=>i); if($("#shuffle").checked){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}} return a;};
+$("#startBtn").onclick=()=>{round=1;start(allIdx());};
+$("#retryAll").onclick=()=>{round=1;start(allIdx());};
+$("#retryWrong").onclick=()=>{round++;start(store._lastWrong.slice());};
+</script>
+</body>
+</html>
